@@ -3,6 +3,7 @@ import type * as React from 'react'
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
 import { type Section, sectionId } from '@/lib/arrange'
 import { cn } from '@/utils/cn'
+import { flash, scrollToId } from '@/utils/scroll'
 
 export interface SectionedListProps<T> {
   sections: Section<T>[]
@@ -27,7 +28,7 @@ export const SectionedList = <T,>({ sections, showHeadings, getKey, renderItem, 
               initial={reduced ? false : { opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="mb-5 flex items-baseline gap-4 border-b border-gold/40 pb-2"
+              className="-mx-2 mb-5 flex items-baseline gap-4 rounded-md border-b border-gold/40 px-2 pt-1 pb-2"
             >
               <h2 className={cn('text-ink', section.label.length <= 1 ? 'font-decorative text-4xl' : 'text-2xl')}>{section.label}</h2>
               <span className="text-sm text-muted-foreground">{section.items.length}</span>
@@ -43,21 +44,6 @@ export const SectionedList = <T,>({ sections, showHeadings, getKey, renderItem, 
       ))}
     </div>
   )
-}
-
-const scrollToSection = (id: string, bar: HTMLElement | null, smooth: boolean, tries = 30) => {
-  const target = document.getElementById(id)
-  if (!target) {
-    // The section may only render after the list grows (paging), so try again on the next frames.
-    if (tries > 0) requestAnimationFrame(() => scrollToSection(id, bar, smooth, tries - 1))
-    return
-  }
-  // Where the sticky bar will sit once scrolled, not where it is now (it may not be stuck yet).
-  const stuckTop = bar ? Number.parseFloat(getComputedStyle(bar).top) || 0 : 0
-  const offset = stuckTop + (bar?.offsetHeight ?? 0) + 16
-  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: smooth ? 'smooth' : 'auto' })
-  window.history.replaceState(window.history.state, '', `#${id}`)
-  target.focus({ preventScroll: true })
 }
 
 export interface SectionJumpBarProps<T> {
@@ -77,7 +63,7 @@ export const SectionJumpBar = <T,>({ sections, className, label = 'Jump to', onJ
     event.preventDefault()
     onJump?.(key)
     const bar = event.currentTarget.closest('nav')
-    requestAnimationFrame(() => scrollToSection(sectionId(key), bar, !reduced))
+    requestAnimationFrame(() => scrollToId(sectionId(key), { bar, smooth: !reduced, onArrive: (el) => !reduced && flash(el.querySelector('header')) }))
   }
   return (
     <nav aria-label={label} className={cn('flex flex-wrap gap-1', className)}>

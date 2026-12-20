@@ -4,9 +4,10 @@ import type * as React from 'react'
 import { SectionHeading } from '@/components/decor/Ornament'
 import { PageContainer } from '@/components/lore/chips'
 import { EventCard } from '@/components/timeline/EventCard'
-import { EraRail } from '@/components/timeline/EraRail'
+import { EraNav } from '@/components/timeline/EraRail'
 import { Input, Segmented, Select } from '@/components/ui/misc'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
+import { useActiveSection } from '@/hooks/use-active-section'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useEras, useEvents, useHouses } from '@/hooks/use-lore'
 import { groupEventsByEra, type TimelineDepth, filterEvents } from '@/lib/timeline'
@@ -38,6 +39,8 @@ export const TimelinePage: React.FC = () => {
     [events.data, depth, deferredQuery, houseId],
   )
   const grouped = useMemo(() => groupEventsByEra(filtered, eras.data ?? []), [filtered, eras.data])
+  const shownEras = useMemo(() => grouped.map((g) => g.era), [grouped])
+  const { active, pin } = useActiveSection(useMemo(() => shownEras.map((e) => e.slug), [shownEras]))
 
   if (eras.isError || events.isError) {
     return (
@@ -63,7 +66,7 @@ export const TimelinePage: React.FC = () => {
         }
       />
 
-      <div className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 -mx-4 mt-10 border-y border-gold/30 bg-background/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-lg sm:border">
+      <div data-sticky-bar className="z-30 lg:sticky lg:top-[calc(4rem+env(safe-area-inset-top))] -mx-4 mt-10 border-y border-gold/30 bg-background/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-lg sm:border">
         <div className="flex flex-wrap items-center gap-3">
           <Segmented label="Detail" value={depth} options={DEPTH_OPTIONS} onChange={setDepth} />
           <label className="relative min-w-48 flex-1">
@@ -90,6 +93,14 @@ export const TimelinePage: React.FC = () => {
           </p>
         </div>
       </div>
+      {shownEras.length > 1 && (
+        <div
+          data-sticky-bar
+          className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 -mx-4 border-b border-gold/30 bg-background/90 py-2 backdrop-blur lg:hidden"
+        >
+          <EraNav variant="strip" eras={shownEras} active={active} onJump={pin} />
+        </div>
+      )}
 
       {eras.isPending || events.isPending ? (
         <LoadingState className="mt-10" />
@@ -97,11 +108,11 @@ export const TimelinePage: React.FC = () => {
         <EmptyState className="mt-10" title="The maesters have no record of that" message="Try a broader search, or show everything." />
       ) : (
         <div className="mt-10 grid gap-10 lg:grid-cols-[13rem_1fr]">
-          <EraRail eras={grouped.map((g) => g.era)} />
+          <EraNav variant="rail" eras={shownEras} active={active} onJump={pin} />
           <div>
             {grouped.map(({ era, events: list }) => (
-              <section key={era.id} id={era.slug} aria-labelledby={`era-${era.id}`} className="scroll-mt-36">
-                <header className="mb-6 border-b border-gold/40 pb-3">
+              <section key={era.id} id={era.slug} tabIndex={-1} aria-labelledby={`era-${era.id}`} className="scroll-mt-48 outline-none">
+                <header className="-mx-3 mb-6 rounded-lg border-b border-gold/40 px-3 pt-2 pb-3">
                   <p className="font-display text-xs font-semibold tracking-widest text-primary uppercase">
                     {formatSpan({ start: era.start_year, end: era.end_year }, (era.start_year ?? 0) < -2000)}
                   </p>
