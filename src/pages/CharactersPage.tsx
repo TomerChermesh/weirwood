@@ -7,7 +7,7 @@ import { SectionHeading } from '@/components/decor/Ornament'
 import { HouseSigil } from '@/components/heraldry/HouseSigil'
 import { CanonBadge, PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
-import { Badge, Card, Input, Segmented } from '@/components/ui/misc'
+import { Badge, Card, Input, Segmented, Select } from '@/components/ui/misc'
 import { SectionJumpBar, SectionedList } from '@/components/ui/sections'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
 import { Link } from '@/components/ui/link'
@@ -80,10 +80,10 @@ export const CharactersPage: React.FC = () => {
         <Segmented label="Arrange" value={arrangement} options={CHARACTER_ARRANGEMENTS} onChange={(v) => set('arrange', v === 'featured' ? '' : v)} />
         <label className="flex items-center gap-2">
           <span className="small-caps font-display text-sm text-muted-foreground">House</span>
-          <select
+          <Select
+            wrapperClassName="max-w-56"
             value={houseSlug}
             onChange={(e) => set('house', e.target.value)}
-            className="h-10 max-w-56 rounded-md border border-input bg-card/70 px-2 font-serif outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
           >
             <option value="">All houses</option>
             {houseOptions.map((h) => (
@@ -91,7 +91,7 @@ export const CharactersPage: React.FC = () => {
                 {h.name}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="relative min-w-48 flex-1">
           <span className="sr-only">Search characters</span>

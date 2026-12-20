@@ -1,4 +1,5 @@
 import type { VariantProps } from 'class-variance-authority'
+import { ChevronDownIcon } from 'lucide-react'
 import type * as React from 'react'
 import { badgeVariants } from '@/components/ui/variants'
 import { cn } from '@/utils/cn'
@@ -16,6 +17,27 @@ export const Card: React.FC<React.ComponentProps<'div'>> = ({ className, ...prop
 
 export const Skeleton: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => (
   <div className={cn('animate-pulse rounded-md bg-muted', className)} aria-hidden {...props} />
+)
+
+export interface SelectProps extends React.ComponentProps<'select'> {
+  /** Classes for the wrapper (width, max-width); `className` styles the select itself. */
+  wrapperClassName?: string
+}
+
+/** Native select with our own chevron, so the arrow keeps clear of the border in every browser and theme. */
+export const Select: React.FC<SelectProps> = ({ className, wrapperClassName, children, ...props }) => (
+  <span className={cn('relative inline-flex', wrapperClassName)}>
+    <select
+      className={cn(
+        'h-10 w-full min-w-0 cursor-pointer appearance-none truncate rounded-md border border-input bg-card/70 ps-3 pe-10 font-serif text-base outline-none transition-[box-shadow,border-color] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30',
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </select>
+    <ChevronDownIcon className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+  </span>
 )
 
 export const Input: React.FC<React.ComponentProps<'input'>> = ({ className, ...props }) => (

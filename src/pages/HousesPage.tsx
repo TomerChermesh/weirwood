@@ -7,7 +7,7 @@ import { SectionHeading } from '@/components/decor/Ornament'
 import { HouseSigil } from '@/components/heraldry/HouseSigil'
 import { PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
-import { Badge, Card, Input, Segmented } from '@/components/ui/misc'
+import { Badge, Card, Input, Segmented, Select } from '@/components/ui/misc'
 import { SectionJumpBar, SectionedList } from '@/components/ui/sections'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
 import { Link } from '@/components/ui/link'
@@ -69,10 +69,9 @@ export const HousesPage: React.FC = () => {
         <Segmented label="Arrange" value={arrangement} options={HOUSE_ARRANGEMENTS} onChange={(v) => update('arrange', v === 'featured' ? '' : v)} />
         <label className="flex items-center gap-2">
           <span className="small-caps font-display text-sm text-muted-foreground">Region</span>
-          <select
+          <Select
             value={region}
             onChange={(e) => update('region', e.target.value)}
-            className="h-10 rounded-md border border-input bg-card/70 px-2 font-serif outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
           >
             <option value="">All regions</option>
             {(regions.data ?? []).map((r) => (
@@ -80,7 +79,7 @@ export const HousesPage: React.FC = () => {
                 {r.name}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="relative min-w-48 flex-1">
           <span className="sr-only">Search houses</span>

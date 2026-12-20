@@ -5,7 +5,7 @@ import { SectionHeading } from '@/components/decor/Ornament'
 import { PageContainer } from '@/components/lore/chips'
 import { EventCard } from '@/components/timeline/EventCard'
 import { EraRail } from '@/components/timeline/EraRail'
-import { Input, Segmented } from '@/components/ui/misc'
+import { Input, Segmented, Select } from '@/components/ui/misc'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useEras, useEvents, useHouses } from '@/hooks/use-lore'
@@ -55,7 +55,12 @@ export const TimelinePage: React.FC = () => {
         as="h1"
         eyebrow="The chronicle"
         title="Timeline of the Known World"
-        description="From the coming of the First Men to the War of the Five Kings. Years are counted from Aegon's Conquest: BC before it, AC after."
+        description={
+          <>
+            From the coming of the First Men to the War of the Five Kings.
+            <span className="block">Years are counted from Aegon&rsquo;s Conquest: BC before it, AC after.</span>
+          </>
+        }
       />
 
       <div className="sticky top-16 z-30 -mx-4 mt-10 border-y border-gold/30 bg-background/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-lg sm:border">
@@ -68,10 +73,9 @@ export const TimelinePage: React.FC = () => {
           </label>
           <label className="flex items-center gap-2">
             <span className="small-caps font-display text-sm text-muted-foreground">House</span>
-            <select
+            <Select
               value={houseSlug}
               onChange={(e) => setHouseSlug(e.target.value)}
-              className="h-10 rounded-md border border-input bg-card/70 px-2 font-serif outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
             >
               <option value="">All houses</option>
               {greatHouses.map((h) => (
@@ -79,7 +83,7 @@ export const TimelinePage: React.FC = () => {
                   {h.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <p className="text-sm text-muted-foreground" aria-live="polite">
             {filtered.length} events
