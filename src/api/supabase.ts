@@ -1,21 +1,18 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/types/database'
 
+/**
+ * The browser never talks to Supabase directly and holds no key. supabase-js is pointed at our own
+ * /api/db proxy (server/db-proxy.ts), which adds the secret key server-side and only allows reads.
+ * supabase-js requires a non-empty key, so a placeholder is sent; the proxy ignores it.
+ */
+const PROXY_PLACEHOLDER_KEY = 'proxied'
+
 let client: SupabaseClient<Database> | null = null
 
-export const isSupabaseConfigured = (): boolean =>
-  Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
-
-/**
- * The app only reads public lore. The publishable key is safe in the client bundle:
- * every table is protected by RLS that allows SELECT and nothing else.
- */
 export const getSupabase = (): SupabaseClient<Database> => {
   if (client) return client
-  const url = import.meta.env.VITE_SUPABASE_URL
-  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
-  if (!url || !key) throw new Error('Supabase is not configured. Copy .env.example to .env.local and fill it in.')
-  client = createClient<Database>(url, key, {
+  client = createClient<Database>(`${window.location.origin}/api/db`, PROXY_PLACEHOLDER_KEY, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   })
   return client

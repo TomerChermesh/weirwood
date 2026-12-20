@@ -8,10 +8,14 @@ These are Tomer's standards for every project. Follow them on every change.
 ## Stack
 
 - React 19 + TypeScript (strict) + Vite. Tailwind CSS v4 with CSS variables for theming; Radix primitives where needed.
-- Data: Supabase (Postgres) read through `@supabase/supabase-js` with the **publishable** key, cached with TanStack Query.
+- Data: Supabase (Postgres). The browser holds **no key**: `@supabase/supabase-js` points at our own `/api/db` proxy
+  (`server/db-proxy.ts`), which adds `SUPABASE_SECRET_KEY` server-side and allows only reads of whitelisted tables.
+  Results are cached with TanStack Query.
 - Animation: `motion`. Every animation must stop under `prefers-reduced-motion` (`usePrefersReducedMotion`).
 - Icons: `lucide-react`. If `react-icons` is ever used, only MIT/Apache-2.0 sets (see `.cursor/rules/react-icons-licenses.mdc`).
-- Tests: Vitest + Testing Library. Hosting: Vercel (static SPA, see `vercel.json`).
+- Tests: Vitest + Testing Library. Hosting: Cloudflare Pages (static SPA + Pages Functions in `functions/`), auto-deployed
+  from `main`, served at https://weirwood.tomerchermesh.com. Headers and CSP live in `public/_headers`.
+- Server code lives in `server/` and runs unchanged as Pages Functions in production and as Vite middleware in `npm run dev`.
 - Only free tools and services.
 
 ## Code conventions
@@ -25,8 +29,10 @@ These are Tomer's standards for every project. Follow them on every change.
 - No `setState` inside `useEffect`; derive state instead.
 - Accessibility: semantic landmarks, visible focus rings, labels on every control, `aria-live` for result counts,
   skip link, keyboard-operable everything. Colour contrast must hold in light and dark themes.
-- Security: no secrets in the client (only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`, which are public).
-  Every table has RLS with **read-only** public access. Keep the CSP in `vercel.json` in sync when adding hosts.
+- Security: no secrets in the client and no `VITE_*` variable may hold a key (they are bundled into the browser code).
+  Secrets live in Cloudflare (Variables and Secrets) and in the git-ignored `.env.local`. RLS is on for every table and
+  the `anon`/`authenticated` roles have no access: only the server-side secret key can read. New tables must also be
+  added to `READABLE_TABLES` in `server/db-proxy.ts`. Keep the CSP in `public/_headers` in sync when adding hosts.
   External links use `target="_blank" rel="noopener noreferrer"`. Never `dangerouslySetInnerHTML` on data.
 
 ## Canon and content rules

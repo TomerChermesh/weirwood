@@ -136,7 +136,7 @@ def main():
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.on('console', lambda m: m.type == 'error' and errors.append(m.text))
-            page.route(re.compile(r'.*supabase\.co/rest/v1/.*'), handle)
+            page.route(re.compile(r'.*/api/db/rest/v1/.*'), handle)
             page.route(re.compile(r'.*awoiaf.*'), lambda r: r.abort())
             page.goto('http://localhost:4173' + path, wait_until='networkidle')
             page.wait_for_timeout(1800)

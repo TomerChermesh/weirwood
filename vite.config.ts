@@ -2,10 +2,36 @@
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { type Plugin, defineConfig, loadEnv } from 'vite'
+import { type Env, handleDbProxy } from './server/db-proxy.ts'
 
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
+// Serves /api/db/* during `npm run dev`; in production Cloudflare runs functions/api/db/[[path]].ts.
+const devApi = (env: Env): Plugin => ({
+  name: 'dev-api',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use('/api/db', (req, res) => {
+      const headers = new Headers()
+      for (const [key, value] of Object.entries(req.headers)) {
+        if (typeof value === 'string') headers.set(key, value)
+      }
+      void handleDbProxy(new Request(`http://${req.headers.host}${req.originalUrl ?? req.url}`, { method: req.method, headers }), env)
+        .then(async (response) => {
+          res.statusCode = response.status
+          response.headers.forEach((value, key) => res.setHeader(key, value))
+          res.end(Buffer.from(await response.arrayBuffer()))
+        })
+        .catch((error: unknown) => {
+          console.error('dev api error', error)
+          res.statusCode = 500
+          res.end()
+        })
+    })
+  },
+})
+
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), tailwindcss(), devApi(loadEnv(mode, process.cwd(), ''))],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
@@ -23,9 +49,9 @@ export default defineConfig({
     },
   },
   test: {
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts'],
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
   },
-})
+}))

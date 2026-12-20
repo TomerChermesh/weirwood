@@ -5,11 +5,11 @@ alwaysApply: true
 
 # Weirwood standards (summary — full text in CLAUDE.md)
 
-- React 19 + strict TypeScript + Vite, Tailwind v4, Supabase via publishable key + TanStack Query, `motion`, `lucide-react`, Vitest, Vercel.
+- React 19 + strict TypeScript + Vite, Tailwind v4, Supabase through the server-side `/api/db` proxy + TanStack Query, `motion`, `lucide-react`, Vitest, Cloudflare Pages + Functions.
 - `React.FC` arrow components, named exports, `@/` imports, no semicolons, single quotes.
 - Pure logic in `src/lib/` with `*.test.ts`. Component files export only components.
 - Every animation respects `prefers-reduced-motion`. Every control is labelled and keyboard-operable.
-- RLS read-only on every table; no secrets in the client; keep `vercel.json` CSP in sync.
+- No keys in the browser and never in `VITE_*` vars; secrets only in Cloudflare and `.env.local`. Public DB roles have no access; the proxy whitelists tables. Keep `public/_headers` CSP in sync.
 - Books are canon; TV-only facts are flagged (`tv_only_titles`, `canon = 'tv_only'`). Years: positive AC, negative BC.
 - Our own words for summaries. Art only with a known free licence, credited in `public/sigils/ATTRIBUTION.md`. Portraits must match the books, not the show.
 - Schema changes = new file in `supabase/migrations/` + regenerate `src/types/database.ts`.
