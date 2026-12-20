@@ -233,15 +233,17 @@ PORTRAIT_FILE_ALIASES = {
 }
 # Face centre (x, y) in the 864x1152 original, used to crop head and shoulders for the small frames.
 PORTRAIT_FACES = {
-    'arya-stark': (331, 317),
-    'brienne-tarth': (447, 288),
+    'arya-stark': (317, 317),
+    'brienne-tarth': (418, 288),
     'cersei-lannister': (418, 317),
     'daenerys-targaryen': (418, 317),
     'eddard-stark': (403, 317),
-    'jaime-lannister': (418, 302),
+    'jaime-lannister': (389, 331),
+    'oberyn-martell': (450, 288),
+    'renly-baratheon': (446, 288),
     'robert-i-baratheon': (250, 331),
     'sansa-stark': (317, 317),
-    'stannis-baratheon': (418, 288),
-    'tyrion-lannister': (403, 389),
-    'tywin-lannister': (403, 317),
+    'stannis-baratheon': (432, 259),
+    'tyrion-lannister': (302, 360),
+    'tywin-lannister': (346, 306),
 }

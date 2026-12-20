@@ -115,7 +115,7 @@ export const CharactersPage: React.FC = () => {
             <SectionJumpBar
               onJump={(key) => setLimit((l) => Math.max(l, countThrough(sections, key) + PAGE))}
               sections={sections}
-              className={arrangement === 'house' ? 'mt-6 max-h-28 overflow-y-auto' : 'sticky top-16 z-20 mt-6 -mx-1 bg-background/85 py-2 backdrop-blur'}
+              className={arrangement === 'house' ? 'mt-6 max-h-28 overflow-y-auto' : 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-20 mt-6 -mx-1 bg-background/85 py-2 backdrop-blur'}
             />
           )}
           <div className="mt-8" />

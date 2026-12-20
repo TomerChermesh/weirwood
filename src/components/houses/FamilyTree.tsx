@@ -7,7 +7,7 @@ import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
 import type { FamilyNode } from '@/lib/family-tree'
 import { cn } from '@/utils/cn'
 
-const Branch: React.FC<{ node: FamilyNode; depth: number }> = ({ node, depth }) => {
+const Branch: React.FC<{ node: FamilyNode; depth: number; morph: boolean }> = ({ node, depth, morph }) => {
   const reduced = usePrefersReducedMotion()
   const [open, setOpen] = useState(depth < 2)
   const hasChildren = node.children.length > 0
@@ -28,7 +28,7 @@ const Branch: React.FC<{ node: FamilyNode; depth: number }> = ({ node, depth }) 
         ) : (
           <span className="size-7 shrink-0" aria-hidden />
         )}
-        <CharacterChip character={node.person} className="min-w-0 flex-1" morph />
+        <CharacterChip character={node.person} className="min-w-0 flex-1" morph={morph} />
       </div>
       <AnimatePresence initial={false}>
         {hasChildren && open && (
@@ -40,7 +40,7 @@ const Branch: React.FC<{ node: FamilyNode; depth: number }> = ({ node, depth }) 
             className="ms-3.5 overflow-hidden border-s border-gold/50 ps-4"
           >
             {node.children.map((c) => (
-              <Branch key={c.person.id} node={c} depth={depth + 1} />
+              <Branch key={c.person.id} node={c} depth={depth + 1} morph={morph} />
             ))}
           </motion.ul>
         )}
@@ -49,10 +49,11 @@ const Branch: React.FC<{ node: FamilyNode; depth: number }> = ({ node, depth }) 
   )
 }
 
-export const FamilyTree: React.FC<{ trees: FamilyNode[] }> = ({ trees }) => (
+/** The whole descent, expandable branch by branch. `morph` names portraits for view transitions (off when another view on the page already does). */
+export const FamilyTree: React.FC<{ trees: FamilyNode[]; morph?: boolean }> = ({ trees, morph = true }) => (
   <ul className="space-y-1" aria-label="Family tree">
     {trees.map((t) => (
-      <Branch key={t.person.id} node={t} depth={0} />
+      <Branch key={t.person.id} node={t} depth={0} morph={morph} />
     ))}
   </ul>
 )

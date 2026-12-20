@@ -43,6 +43,10 @@ These are Tomer's standards for every project. Follow them on every change.
   theme is optional; the wordmark gets an ink filter there (`.wordmark`).
 - Punctuation: no em dashes (—) anywhere, in UI text, data or docs; use a plain hyphen with spaces (" - ").
 - Section dividers use `Ornament` (the weirwood between two gold rules).
+- Facts with several values use `FactItems` (one per line, gold lozenge), never comma-joined strings.
+- House members open on `BloodlineExplorer` (key figures, then a chart around one person, `?member=`); the full tree
+  sits below in a collapsible section.
+- Mobile and the installed web app: keep sticky bars and the header clear of the notch with `env(safe-area-inset-*)`.
 - Type: Cinzel for headings and labels (brand lettering: uppercase, `letter-spacing` 5–7px - `.brand-caps`),
   Cinzel Decorative for flourishes, EB Garamond for text.
 - Every list page offers sorting/grouping (A–Z, Z–A, and a domain grouping such as region, era or house) through

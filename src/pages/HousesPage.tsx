@@ -99,7 +99,7 @@ export const HousesPage: React.FC = () => {
         <EmptyState className="mt-10" title="No such house is recorded" message="Try another name or region." />
       ) : (
         <>
-          {sectioned && <SectionJumpBar sections={sections} onJump={(key) => setLimit((l) => Math.max(l, countThrough(sections, key) + PAGE))} className="sticky top-16 z-20 mt-6 -mx-1 bg-background/85 py-2 backdrop-blur" />}
+          {sectioned && <SectionJumpBar sections={sections} onJump={(key) => setLimit((l) => Math.max(l, countThrough(sections, key) + PAGE))} className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-20 mt-6 -mx-1 bg-background/85 py-2 backdrop-blur" />}
           <div className="mt-8" />
           <SectionedList
             sections={shown}

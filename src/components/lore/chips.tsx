@@ -70,6 +70,17 @@ export interface Fact {
   value: React.ReactNode
 }
 
+/** Several values for one fact, one per line, each marked with a small gold lozenge so they read as separate items. */
+export const FactItems: React.FC<{ items: React.ReactNode[]; className?: string }> = ({ items, className }) => (
+  <ul className={cn('space-y-1', className)}>
+    {items.map((item, i) => (
+      <li key={i} className="relative ps-4 before:absolute before:start-0.5 before:top-[0.62em] before:size-1.5 before:rotate-45 before:bg-gold/80">
+        {item}
+      </li>
+    ))}
+  </ul>
+)
+
 export const FactList: React.FC<{ facts: Fact[]; className?: string }> = ({ facts, className }) => {
   const shown = facts.filter((f) => f.value !== null && f.value !== undefined && f.value !== '' && !(Array.isArray(f.value) && f.value.length === 0))
   if (!shown.length) return null
@@ -97,7 +108,7 @@ export const SourceList: React.FC<{ sources: string[]; wikiUrl?: string | null; 
         <ul className="flex flex-wrap gap-1.5">
           {sources.map((s) => (
             <li key={s}>
-              <Badge variant="muted" className="normal-case tracking-normal font-serif text-xs">
+              <Badge variant="muted" className="h-auto max-w-full py-1 text-start font-serif text-xs leading-snug tracking-normal whitespace-normal normal-case">
                 {sourceName(s)}
               </Badge>
             </li>

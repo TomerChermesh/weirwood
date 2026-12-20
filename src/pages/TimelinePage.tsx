@@ -63,7 +63,7 @@ export const TimelinePage: React.FC = () => {
         }
       />
 
-      <div className="sticky top-16 z-30 -mx-4 mt-10 border-y border-gold/30 bg-background/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-lg sm:border">
+      <div className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 -mx-4 mt-10 border-y border-gold/30 bg-background/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-lg sm:border">
         <div className="flex flex-wrap items-center gap-3">
           <Segmented label="Detail" value={depth} options={DEPTH_OPTIONS} onChange={setDepth} />
           <label className="relative min-w-48 flex-1">

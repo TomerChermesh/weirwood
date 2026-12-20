@@ -59,7 +59,7 @@ export const AppLayout: React.FC = () => {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
         Skip to content
       </a>
-      <header style={{ viewTransitionName: 'site-header' }} className="sticky top-0 z-40 border-b border-gold/30 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+      <header style={{ viewTransitionName: 'site-header' }} className="sticky top-0 z-40 border-b border-gold/30 bg-background/85 pt-[env(safe-area-inset-top)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Brand />
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -151,7 +151,7 @@ export const AppLayout: React.FC = () => {
         </motion.div>
       </main>
 
-      <footer className="mt-24 border-t border-gold/30 bg-card/40">
+      <footer className="mt-24 border-t border-gold/30 bg-card/40 pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 text-sm text-muted-foreground sm:px-6 md:grid-cols-[1fr_auto]">
           <div className="space-y-2">
             <img src="/wordmark-320.webp" srcSet="/wordmark-320.webp 1x, /wordmark-640.webp 2x" alt="Weirwood" width={160} height={32} className="wordmark mb-3 h-8 w-auto" loading="lazy" />

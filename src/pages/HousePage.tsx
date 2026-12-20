@@ -4,8 +4,9 @@ import type * as React from 'react'
 import { useParams } from 'react-router-dom'
 import { Ornament } from '@/components/decor/Ornament'
 import { HouseBanner } from '@/components/heraldry/HouseBanner'
+import { BloodlineExplorer } from '@/components/houses/Bloodline'
 import { FamilyTree } from '@/components/houses/FamilyTree'
-import { CharacterChip, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
+import { CharacterChip, FactItems, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
 import { EventCard } from '@/components/timeline/EventCard'
 import { Badge, Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
@@ -81,24 +82,33 @@ export const HousePage: React.FC = () => {
       <Ornament className="my-12" />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_22rem]">
-        <div className="space-y-12">
+        <div className="min-w-0 space-y-12">
           {h.summary && <p className="drop-cap text-lg">{h.summary}</p>}
 
           {(family.trees.length > 0 || family.others.length > 0) && (
             <Section title={`Members (${h.members.length})`}>
-              {family.trees.length > 0 && <FamilyTree trees={family.trees} />}
-              {family.others.length > 0 && (
-                <>
-                  {family.trees.length > 0 && <h3 className="mt-8 mb-2 text-lg text-muted-foreground">Others of the house</h3>}
-                  <ul className="grid gap-1 sm:grid-cols-2">
-                    {family.others.map((m) => (
-                      <li key={m.id}>
-                        <CharacterChip character={m} />
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
+              <BloodlineExplorer members={h.members} houseName={h.name} />
+              <details className="group mt-8 rounded-lg border border-gold/30 bg-card/30 open:pb-4">
+                <summary className="cursor-pointer list-none rounded-lg px-4 py-3 font-display text-ink marker:hidden hover:text-primary [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none">
+                  <span className="me-2 inline-block transition-transform group-open:rotate-90" aria-hidden>›</span>
+                  Every member of the house ({h.members.length})
+                </summary>
+                <div className="px-2 sm:px-4">
+                  {family.trees.length > 0 && <FamilyTree trees={family.trees} morph={false} />}
+                  {family.others.length > 0 && (
+                    <>
+                      {family.trees.length > 0 && <h3 className="mt-8 mb-2 text-lg text-muted-foreground">Others of the house</h3>}
+                      <ul className="grid gap-1 sm:grid-cols-2">
+                        {family.others.map((m) => (
+                          <li key={m.id}>
+                            <CharacterChip character={m} />
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              </details>
             </Section>
           )}
 
@@ -126,7 +136,7 @@ export const HousePage: React.FC = () => {
                 { label: 'Religion', value: h.religion },
                 { label: 'Founded', value: h.founded },
                 { label: 'Ancestral weapon', value: h.ancestral_weapon },
-                { label: 'Titles', value: h.titles.length ? <ul className="space-y-0.5">{h.titles.map((t) => <li key={t}>{t}</li>)}</ul> : null },
+                { label: 'Titles', value: h.titles.length ? <FactItems items={h.titles} /> : null },
                 { label: 'Fate', value: h.notes },
               ]}
             />

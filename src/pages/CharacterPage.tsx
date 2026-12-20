@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom'
 import { Portrait } from '@/components/characters/Portrait'
 import { PortraitPainting } from '@/components/characters/PortraitPainting'
 import { Ornament } from '@/components/decor/Ornament'
-import { CanonBadge, CharacterChip, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
+import { CanonBadge, CharacterChip, FactItems, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
 import { EventCard } from '@/components/timeline/EventCard'
 import { Badge, Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
@@ -89,7 +89,7 @@ export const CharacterPage: React.FC = () => {
       <Ornament className="my-10" />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_22rem]">
-        <div className="space-y-10">
+        <div className="min-w-0 space-y-10">
           {c.summary && <p className="drop-cap text-lg">{c.summary}</p>}
           {c.notes && (
             <p className="flex gap-2 rounded-lg border border-gold/50 bg-accent/40 p-4 text-sm">
@@ -135,7 +135,7 @@ export const CharacterPage: React.FC = () => {
                 { label: 'Born', value: joinFacts(c.birth_year !== null ? formatYear(c.birth_year, c.birth_year_approx) : null, c.birth_place) },
                 { label: 'Died', value: joinFacts(c.death_year !== null ? formatYear(c.death_year, c.death_year_approx) : null, c.death_place) },
                 { label: 'Culture', value: c.culture },
-                { label: 'Titles', value: c.titles.length ? <ul className="space-y-0.5">{c.titles.map((t) => <li key={t}>{t}</li>)}</ul> : null },
+                { label: 'Titles', value: c.titles.length ? <FactItems items={c.titles} /> : null },
                 {
                   label: 'TV-only titles',
                   value: c.tv_only_titles.length ? (
@@ -153,19 +153,17 @@ export const CharacterPage: React.FC = () => {
                 {
                   label: 'Dragons',
                   value: c.dragons.length ? (
-                    <ul>
-                      {c.dragons.map((d) => (
-                        <li key={d.id}>
-                          <Link to={`/dragons/${d.slug}`} className="font-display font-semibold hover:text-primary">
-                            {d.name}
-                          </Link>
-                        </li>
+                    <FactItems
+                      items={c.dragons.map((d) => (
+                        <Link key={d.id} to={`/dragons/${d.slug}`} className="font-display font-semibold hover:text-primary">
+                          {d.name}
+                        </Link>
                       ))}
-                    </ul>
+                    />
                   ) : null,
                 },
-                { label: 'Allegiances', value: c.allegiances.length > 1 ? c.allegiances.join(', ') : null },
-                { label: 'Appears in', value: c.book_appearances.length ? c.book_appearances.map(sourceName).join(', ') : null },
+                { label: 'Allegiances', value: c.allegiances.length > 1 ? <FactItems items={c.allegiances} /> : null },
+                { label: 'Appears in', value: c.book_appearances.length ? <FactItems items={c.book_appearances.map(sourceName)} /> : null },
               ]}
             />
           </Card>
