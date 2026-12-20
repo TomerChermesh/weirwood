@@ -68,6 +68,6 @@ export const handleDbProxy = async (request: Request, env: Env, fetcher: typeof 
     if (value) out.set(name, value)
   }
   // Lore changes rarely: let browsers keep it briefly and the edge a little longer.
-  if (upstream.ok) out.set('cache-control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400')
+  if (upstream.ok) out.set('cache-control', 'public, max-age=60, stale-while-revalidate=300')
   return new Response(upstream.body, { status: upstream.status, headers: out })
 }
