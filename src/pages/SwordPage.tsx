@@ -38,7 +38,7 @@ export const SwordPage: React.FC = () => {
         <ArrowLeftIcon className="size-4" aria-hidden /> All swords
       </Link>
       <header className="mt-6 text-center">
-        <SwordGlyph valyrian={s.is_valyrian_steel} className="mx-auto h-16 w-full max-w-xl" style={{ viewTransitionName: transitionName('sword', s.slug) }} />
+        <SwordGlyph slug={s.slug} valyrian={s.is_valyrian_steel} className="rounded-xl bg-[radial-gradient(closest-side,rgb(216_201_174/0.16),transparent)] mx-auto h-24 w-full max-w-2xl" style={{ viewTransitionName: transitionName('sword', s.slug) }} />
         <div className="mt-4 flex justify-center gap-2">
           {s.is_valyrian_steel ? <Badge variant="gold">Valyrian steel</Badge> : <Badge variant="muted">Not Valyrian steel</Badge>}
           <CanonBadge canon={s.canon} />

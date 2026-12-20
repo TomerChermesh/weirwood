@@ -12,19 +12,24 @@ import { cn } from '@/utils/cn'
 import { isLinkNavigation } from '@/utils/navigation'
 
 const Brand: React.FC = () => (
-  <Link to="/" className="group flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
-    <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
-      <circle cx="16" cy="16" r="15" fill="var(--bark)" stroke="var(--gold)" strokeWidth="1.5" />
-      <path d="M16 27 V14 M16 18 L10 12 M16 16 L22 10 M16 21 L21 17" stroke="#8f877a" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-      <g fill="var(--weirwood)">
-        <circle cx="10" cy="10" r="3.2" />
-        <circle cx="22" cy="8.5" r="3.4" />
-        <circle cx="16" cy="7" r="3" />
-        <circle cx="22" cy="15" r="2.6" />
-        <circle cx="9" cy="15" r="2.4" />
-      </g>
-    </svg>
-    <span className="font-decorative text-xl font-bold tracking-wider text-ink transition-colors group-hover:text-primary">Weirwood</span>
+  <Link to="/" className="group flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50" aria-label="Weirwood — home">
+    <img
+      src="/logo-96.webp"
+      srcSet="/logo-96.webp 1x, /logo-192.webp 2x"
+      alt=""
+      width={36}
+      height={36}
+      className="size-9 transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-105 motion-reduce:transition-none"
+      style={{ viewTransitionName: 'site-logo' }}
+    />
+    <img
+      src="/wordmark-320.webp"
+      srcSet="/wordmark-320.webp 1x, /wordmark-640.webp 2x"
+      alt=""
+      width={142}
+      height={28}
+      className="wordmark hidden h-7 w-auto sm:block"
+    />
   </Link>
 )
 
@@ -63,7 +68,7 @@ export const AppLayout: React.FC = () => {
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    'relative rounded-md px-3 py-2 font-display text-sm font-semibold tracking-wider uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+                    'relative rounded-md px-2.5 py-2 font-display text-[0.8rem] font-semibold tracking-[5px] uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
                     isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                   )
                 }
@@ -121,7 +126,7 @@ export const AppLayout: React.FC = () => {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  cn('block rounded-md px-3 py-2.5 font-display text-sm font-semibold tracking-wider uppercase', isActive ? 'text-primary' : 'text-foreground')
+                  cn('block rounded-md px-3 py-2.5 font-display text-sm font-semibold tracking-[6px] uppercase', isActive ? 'text-primary' : 'text-foreground')
                 }
               >
                 {item.label}
@@ -148,8 +153,9 @@ export const AppLayout: React.FC = () => {
       <footer className="mt-24 border-t border-gold/30 bg-card/40">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 text-sm text-muted-foreground sm:px-6 md:grid-cols-[1fr_auto]">
           <div className="space-y-2">
+            <img src="/wordmark-320.webp" srcSet="/wordmark-320.webp 1x, /wordmark-640.webp 2x" alt="Weirwood" width={160} height={32} className="wordmark mb-3 h-8 w-auto" loading="lazy" />
             <p>
-              <span className="font-display text-ink">Weirwood</span> is an unofficial fan chronicle of George R. R. Martin&rsquo;s{' '}
+              Weirwood is an unofficial fan chronicle of George R. R. Martin&rsquo;s{' '}
               <i>A Song of Ice and Fire</i>. The books are the canon; material found only in the TV series is marked as such.
             </p>
             <p>
@@ -164,7 +170,7 @@ export const AppLayout: React.FC = () => {
               .
             </p>
           </div>
-          <p className="self-end font-display text-xs tracking-widest uppercase">What is dead may never die</p>
+          <p className="brand-caps self-end text-xs text-ivory/70">Winter is coming</p>
         </div>
       </footer>
       <ScrollRestoration />

@@ -14,3 +14,4 @@ alwaysApply: true
 - Our own words for summaries. Art only with a known free licence, credited in `public/sigils/ATTRIBUTION.md`. Portraits must match the books, not the show.
 - Schema changes = new file in `supabase/migrations/` + regenerate `src/types/database.ts`.
 - Commit through the `commit-push` skill: typecheck, lint and tests green first.
+- Brand: dark default, ivory #D8C9AE, Cinzel caps with 5–7px tracking (`.brand-caps`). Use `@/components/ui/link` for view transitions. List pages sort/group via `lib/arrange.ts`.

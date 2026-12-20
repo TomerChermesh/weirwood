@@ -1,5 +1,5 @@
 import type { HouseSummary } from '@/types/lore'
-import { filterHouses } from './houses'
+import { arrangeHouses, filterHouses } from './houses'
 
 const house = (over: Partial<HouseSummary>): HouseSummary => ({
   id: 1,
@@ -39,5 +39,30 @@ describe('filterHouses', () => {
   it('searches words and sigils', () => {
     expect(filterHouses(houses, { scope: 'all', query: 'direwolf' }).map((h) => h.id)).toEqual([2])
     expect(filterHouses(houses, { scope: 'all', query: 'never yield' }).map((h) => h.id)).toEqual([1])
+  })
+})
+
+describe('arrangeHouses', () => {
+  const regions = [
+    { id: 2, name: 'The Reach', sort: 1 },
+    { id: 1, name: 'The North', sort: 0 },
+  ]
+  const list = [
+    house({ id: 1, name: 'House Umber', region_id: 1 }),
+    house({ id: 2, name: 'House Stark', region_id: 1, is_great: true }),
+    house({ id: 3, name: 'House Tyrell', region_id: 2, is_great: true }),
+    house({ id: 4, name: 'House Nowhere', region_id: null }),
+  ]
+
+  it('groups by region in map order, great houses first, unknown last', () => {
+    const sections = arrangeHouses(list, 'region', regions)
+    expect(sections.map((s) => s.label)).toEqual(['The North', 'The Reach', 'Region unknown'])
+    expect(sections[0].items.map((h) => h.name)).toEqual(['House Stark', 'House Umber'])
+  })
+
+  it('splits A–Z by initial and keeps featured flat', () => {
+    expect(arrangeHouses(list, 'az', regions).map((s) => s.key)).toEqual(['N', 'S', 'T', 'U'])
+    expect(arrangeHouses(list, 'za', regions).map((s) => s.key)).toEqual(['U', 'T', 'S', 'N'])
+    expect(arrangeHouses(list, 'featured', regions)).toHaveLength(1)
   })
 })

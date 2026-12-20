@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { useMemo } from 'react'
 import type * as React from 'react'
 import { Ornament, SectionHeading } from '@/components/decor/Ornament'
-import { WeirwoodTree } from '@/components/decor/WeirwoodTree'
+import { HeroEmblem } from '@/components/decor/HeroEmblem'
 import { HouseBanner } from '@/components/heraldry/HouseBanner'
 import { PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
@@ -43,8 +43,18 @@ export const HomePage: React.FC = () => {
       <section className="relative overflow-hidden">
         <PageContainer className="grid items-center gap-10 py-12 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <p className="small-caps font-display text-primary">A chronicle of ice and fire</p>
-            <h1 className="mt-2 font-decorative text-5xl leading-tight sm:text-7xl">Weirwood</h1>
+            <p className="brand-caps text-sm text-primary">A chronicle of ice and fire</p>
+            <h1 className="mt-4" style={{ viewTransitionName: 'site-title' }}>
+              <img
+                src="/wordmark-640.webp"
+                srcSet="/wordmark-640.webp 640w, /wordmark-1200.webp 1200w"
+                sizes="(min-width: 1024px) 560px, 90vw"
+                alt="Weirwood"
+                width={640}
+                height={126}
+                className="wordmark h-auto w-full max-w-[560px]"
+              />
+            </h1>
             <p className="mt-5 max-w-xl text-xl text-muted-foreground">
               The heart trees remember everything. Walk twelve thousand years of Westeros — from the Dawn Age to the War of the
               Five Kings — through its great houses, its people, its dragons and its blades.
@@ -61,7 +71,7 @@ export const HomePage: React.FC = () => {
             </div>
           </motion.div>
           <div className="mx-auto w-full max-w-md">
-            <WeirwoodTree />
+            <HeroEmblem />
           </div>
         </PageContainer>
       </section>

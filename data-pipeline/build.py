@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from curated import CURATED_ALIASES, ERAS, NOTES, REGIONS, SHEET_NAME_FIX, SOURCES, SWORDS, TV_ONLY_CHARACTERS, TV_ONLY_TITLES  # noqa: E402
+from curated import CURATED_ALIASES, DRAGON_COLOURS, DRAGON_SUMMARIES, ERAS, EXTRA_CHARACTERS, EXTRA_DRAGON_RIDERS, EXTRA_DRAGONS, NOTES, REGIONS, SHEET_NAME_FIX, SOURCES, SWORDS, TV_ONLY_CHARACTERS, TV_ONLY_TITLES  # noqa: E402
 from events_curated import EVENTS  # noqa: E402
 from summaries import CHARACTERS as CHARACTER_SUMMARIES, HOUSES as HOUSE_SUMMARIES  # noqa: E402
 from wiki import books, links, page_name, parse_infobox, parse_year, refs, slugify, split_lines, strip_markup  # noqa: E402
@@ -155,7 +155,7 @@ for title, (kind, params, p) in parsed.items():
         continue
     name = strip_markup(params.get('house_name', '')) or title
     image = re.search(r'([^\[\]|:=\n]+\.svg)', params.get('image', ''))
-    img_file = image.group(1).strip() if image else None
+    img_file = image.group(1).strip().replace('_', ' ') if image else None
     if img_file and img_file not in svg_meta:
         img_file = None
     if img_file and 'nonfree' in svg_meta[img_file]['license']:
@@ -371,6 +371,22 @@ for c in chars.values():
     if c['house'] and c['house'] not in houses:
         c['house'] = None
 
+# Characters the crawl missed (see curated.EXTRA_CHARACTERS).
+for title, extra in EXTRA_CHARACTERS.items():
+    if title in chars:
+        chars[title].update({k: v for k, v in extra.items() if k == 'summary' or not chars[title].get(k)})
+        continue
+    chars[title] = {
+        'slug': slugify(title), 'name': title, 'aliases': extra.get('aliases', []), 'gender': extra.get('gender', 'unknown'),
+        'house': None, 'allegiances': [], 'culture': extra.get('culture'), 'father': None, 'mother': None, 'father_text': None,
+        'mother_text': None, 'spouses': [], 'spouse_texts': [], 'is_westeros_monarch': False, 'is_local_monarch': False,
+        'is_lord': False, 'is_bastard': False, 'is_pov': False, 'titles': [], 'tv_only_titles': [],
+        'birth_year': extra.get('birth_year'), 'birth_year_approx': False, 'birth_place': extra.get('birth_place'),
+        'death_year': None, 'death_year_approx': False, 'death_place': None, 'is_alive_in_books': None, 'book_appearances': ['FAB'],
+        'tv_series': False, 'sources': ['FAB'], 'wiki_url': wiki_url(title), 'canon': 'books', 'notes': None,
+        'legacy_sheet_id': None, 'sword': None, 'summary': extra.get('summary'),
+    }
+
 # Gender from family links: fathers are men, mothers women; a spouse of a known gender implies the other.
 for _ in range(2):
     for c in chars.values():
@@ -420,11 +436,23 @@ for title, (kind, params, p) in parsed.items():
     dy, _ = parse_year(params.get('date_of_death', ''))
     riders = [canon(t) for t in links(params.get('rider', '') or params.get('owner', '')) if canon(t) in chars]
     dragons.append({
-        'slug': slugify(title), 'name': page_name(title), 'colors': ', '.join(split_lines(params.get('color', ''))) or None,
+        'slug': slugify(title), 'name': page_name(title),
+        'colors': ', '.join(split_lines(params.get('color', ''))) or DRAGON_COLOURS.get(page_name(title)),
         'hatched_year': hy, 'death_year': dy, 'death_place': ', '.join(split_lines(params.get('place_of_death', ''))) or None,
         'epithet': strip_markup(params.get('epithet', '')) or None, 'riders': riders, 'wiki_url': wiki_url(title),
         'sources': sorted(set(refs(p['infobox'])))[:10], 'canon': 'books',
+        'summary': DRAGON_SUMMARIES.get(page_name(title)),
     })
+for slug, name, colours, hatched, died, place, wiki, summ in EXTRA_DRAGONS:
+    if not any(d['slug'] == slug for d in dragons):
+        dragons.append({'slug': slug, 'name': name, 'colors': colours, 'hatched_year': hatched, 'death_year': died, 'death_place': place,
+                        'epithet': None, 'riders': [], 'wiki_url': wiki_url(wiki), 'sources': [], 'canon': 'books', 'summary': summ})
+for dragon_page, rider in EXTRA_DRAGON_RIDERS:
+    d = next((x for x in dragons if x['wiki_url'] == wiki_url(dragon_page)), None)
+    if d and canon(rider) in chars and canon(rider) not in d['riders']:
+        d['riders'].append(canon(rider))
+    elif d and rider in chars and rider not in d['riders']:
+        d['riders'].append(rider)
 
 # ---------------------------------------------------------------- events
 era_ranges = [(s, a, b) for s, _, a, b, _ in ERAS]

@@ -84,9 +84,9 @@ write('swords', [{
 write('sword_wielders', [{'sword_slug': s['slug'], 'character_slug': cslug[w], 'from_year': a, 'to_year': b} for s in swords for w, a, b in s['wielders']])
 
 write('dragons', [{
-    'slug': d['slug'], 'name': d['name'] + (f" {d['epithet']}" if d['epithet'] and not d['epithet'].lower().startswith('the') else ''),
+    'slug': d['slug'], 'name': d['name'] + (f" {d['epithet']}" if d['epithet'] and d['epithet'] != d['name'] and not d['epithet'].lower().startswith('the') else ''),
     'colors': d['colors'], 'hatched_year': d['hatched_year'], 'death_year': d['death_year'], 'death_place': d['death_place'],
-    'summary': (f"Called {d['epithet']}." if d['epithet'] else None), 'wiki_url': d['wiki_url'], 'sources': d['sources'], 'canon': d['canon'],
+    'summary': d.get('summary') or (f"Called {d['epithet']}." if d['epithet'] and d['epithet'] != d['name'] else None), 'wiki_url': d['wiki_url'], 'sources': d['sources'], 'canon': d['canon'],
 } for d in dragons])
 write('dragon_riders', [{'dragon_slug': d['slug'], 'character_slug': cslug[r], 'from_year': None, 'to_year': None} for d in dragons for r in dict.fromkeys(d['riders'])])
 

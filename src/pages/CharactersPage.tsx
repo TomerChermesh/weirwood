@@ -8,11 +8,13 @@ import { HouseSigil } from '@/components/heraldry/HouseSigil'
 import { CanonBadge, PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
 import { Badge, Card, Input, Segmented } from '@/components/ui/misc'
+import { SectionJumpBar, SectionedList } from '@/components/ui/sections'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
 import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
-import { useCharacters, useHouses } from '@/hooks/use-lore'
-import { type CharacterScope, filterCharacters } from '@/lib/characters'
+import { useCharacters, useEras, useHouses } from '@/hooks/use-lore'
+import { limitSections } from '@/lib/arrange'
+import { CHARACTER_ARRANGEMENTS, type CharacterArrangement, type CharacterScope, arrangeCharacters, filterCharacters } from '@/lib/characters'
 import { transitionName } from '@/lib/navigation'
 import { lifespanLabel } from '@/lib/years'
 import type { HouseSummary } from '@/types/lore'
@@ -33,6 +35,8 @@ export const CharactersPage: React.FC = () => {
   const [params, setParams] = useSearchParams()
   const scope = (params.get('scope') as CharacterScope | null) ?? 'all'
   const houseSlug = params.get('house') ?? ''
+  const arrangement = (params.get('arrange') as CharacterArrangement | null) ?? 'featured'
+  const eras = useEras()
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(PAGE)
   const deferred = useDeferredValue(query)
@@ -51,6 +55,12 @@ export const CharactersPage: React.FC = () => {
     () => filterCharacters(characters.data ?? [], { scope, houseId, query: deferred }),
     [characters.data, scope, houseId, deferred],
   )
+  const sections = useMemo(
+    () => arrangeCharacters(list, arrangement, { eras: eras.data ?? [], houses: houses.data ?? [] }),
+    [list, arrangement, eras.data, houses.data],
+  )
+  const shown = useMemo(() => limitSections(sections, limit), [sections, limit])
+  const sectioned = arrangement !== 'featured'
   const houseOptions = useMemo(() => {
     const used = new Set((characters.data ?? []).map((c) => c.house_id))
     return (houses.data ?? []).filter((h) => used.has(h.id)).sort((a, b) => Number(b.is_great) - Number(a.is_great) || a.name.localeCompare(b.name))
@@ -67,6 +77,7 @@ export const CharactersPage: React.FC = () => {
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <Segmented label="Which characters" value={scope} options={SCOPES} onChange={(v) => set('scope', v === 'all' ? '' : v)} />
+        <Segmented label="Arrange" value={arrangement} options={CHARACTER_ARRANGEMENTS} onChange={(v) => set('arrange', v === 'featured' ? '' : v)} />
         <label className="flex items-center gap-2">
           <span className="small-caps font-display text-sm text-muted-foreground">House</span>
           <select
@@ -100,35 +111,44 @@ export const CharactersPage: React.FC = () => {
         <EmptyState className="mt-10" title="No one by that name" message="Perhaps they were only ever a rumour in a tavern." />
       ) : (
         <>
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {list.slice(0, limit).map((c) => {
+          {sectioned && (
+            <SectionJumpBar
+              sections={sections}
+              className={arrangement === 'house' ? 'mt-6 max-h-28 overflow-y-auto' : 'sticky top-16 z-20 mt-6 -mx-1 bg-background/85 py-2 backdrop-blur'}
+            />
+          )}
+          <div className="mt-8" />
+          <SectionedList
+            sections={shown}
+            showHeadings={sectioned}
+            getKey={(c) => c.id}
+            listClassName="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            renderItem={(c) => {
               const house = c.house_id ? houseById.get(c.house_id) : undefined
               return (
-                <li key={c.id}>
-                  <Link to={`/characters/${c.slug}`} className="group block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
-                    <Card className="flex h-full items-center gap-4 p-4 transition-transform group-hover:-translate-y-0.5">
-                      <Portrait character={c} size="md" className="w-16" transitionName={transitionName('portrait', c.slug)} />
-                      <div className="min-w-0 flex-1">
-                        <h2 className="truncate text-lg leading-tight group-hover:text-primary" style={{ viewTransitionName: transitionName('character-name', c.slug) }}>
-                          {c.name}
-                        </h2>
-                        <p className="text-sm text-muted-foreground">
-                          {lifespanLabel(c.birth_year, c.death_year, { birthApprox: c.birth_year_approx, deathApprox: c.death_year_approx })}
-                        </p>
-                        {c.titles[0] && <p className="mt-0.5 truncate text-sm italic">{c.titles[0]}</p>}
-                        <div className="mt-1.5 flex flex-wrap gap-1">
-                          {c.is_pov && <Badge variant="gold">POV</Badge>}
-                          {c.is_westeros_monarch && <Badge>Monarch</Badge>}
-                          <CanonBadge canon={c.canon} />
-                        </div>
+                <Link to={`/characters/${c.slug}`} className="group block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
+                  <Card className="flex h-full items-center gap-4 p-4 transition-transform group-hover:-translate-y-0.5">
+                    <Portrait character={c} size="md" className="w-16" transitionName={transitionName('portrait', c.slug)} />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate text-lg leading-tight group-hover:text-primary" style={{ viewTransitionName: transitionName('character-name', c.slug) }}>
+                        {c.name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {lifespanLabel(c.birth_year, c.death_year, { birthApprox: c.birth_year_approx, deathApprox: c.death_year_approx })}
+                      </p>
+                      {c.titles[0] && <p className="mt-0.5 truncate text-sm italic">{c.titles[0]}</p>}
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {c.is_pov && <Badge variant="gold">POV</Badge>}
+                        {c.is_westeros_monarch && <Badge>Monarch</Badge>}
+                        <CanonBadge canon={c.canon} />
                       </div>
-                      {house && <HouseSigil house={house} size="sm" className="w-9 self-start" />}
-                    </Card>
-                  </Link>
-                </li>
+                    </div>
+                    {house && arrangement !== 'house' && <HouseSigil house={house} size="sm" className="w-9 self-start" />}
+                  </Card>
+                </Link>
               )
-            })}
-          </ul>
+            }}
+          />
           {list.length > limit && (
             <div className="mt-10 text-center">
               <Button variant="outline" onClick={() => setLimit((l) => l + PAGE)}>

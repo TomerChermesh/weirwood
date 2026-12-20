@@ -63,7 +63,7 @@ export const AboutPage: React.FC = () => {
           <li>
             Character portraits are placeholders. Book-accurate portraits will be added only where the artist&rsquo;s licence allows it.
           </li>
-          <li>The weirwood, swords and dragons are original illustrations made for this project.</li>
+          <li>The Weirwood emblem belongs to the project. The sword and dragon drawings are original illustrations made for it.</li>
         </ul>
         <p className="text-base text-muted-foreground">
           A Song of Ice and Fire and all related names are the property of George R. R. Martin. Game of Thrones and House of the Dragon are

@@ -38,7 +38,9 @@ export const DragonPage: React.FC = () => {
         <ArrowLeftIcon className="size-4" aria-hidden /> All dragons
       </Link>
       <header className="mt-6 text-center">
-        <DragonGlyph colours={d.colors} className="mx-auto w-56" style={{ viewTransitionName: transitionName('dragon', d.slug) }} />
+        <div className="mx-auto w-fit rounded-full bg-[radial-gradient(closest-side,rgb(216_201_174/0.22),transparent)] p-6">
+          <DragonGlyph colours={d.colors} className="w-72" style={{ viewTransitionName: transitionName('dragon', d.slug) }} />
+        </div>
         <CanonBadge canon={d.canon} className="mt-2" />
         <h1 className="mt-2 text-5xl">{d.name}</h1>
         {d.summary && <p className="mx-auto mt-3 max-w-2xl text-lg italic">{d.summary}</p>}
@@ -48,7 +50,7 @@ export const DragonPage: React.FC = () => {
         <Card className="p-5">
           <FactList
             facts={[
-              { label: 'Scales', value: d.colors },
+              { label: 'Colours', value: d.colors ?? 'Not described in the books' },
               { label: 'Hatched', value: d.hatched_year !== null ? formatYear(d.hatched_year) : null },
               { label: 'Died', value: d.death_year !== null ? [formatYear(d.death_year), d.death_place].filter(Boolean).join(', ') : null },
             ]}

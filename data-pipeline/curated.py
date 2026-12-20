@@ -147,3 +147,79 @@ SHEET_NAME_FIX = {
     'Duncan the Tall': 'Duncan the Tall', 'Aegon V Targaryen': 'Aegon V Targaryen', 'Hodor': 'Hodor',
     'Ermesande Hayford': 'Ermesande Hayford', 'Criston Cole': 'Criston Cole', 'Cregan Stark': 'Cregan Stark',
 }
+
+# ---- dragons -------------------------------------------------------------------------------------------------
+# Dragons the crawl missed (legends) — slug, name, colours, hatched, died, death place, wiki page, summary
+EXTRA_DRAGONS = [
+    ('nagga', 'Nagga', None, None, None, 'Old Wyk', 'Nagga',
+     'A sea dragon of ironborn legend from the Age of Heroes, said to have been slain by the Grey King. Her great bones are claimed to form the Grey King\'s Hall on Old Wyk, where the Kingsmoot meets.'),
+    ('urrax', 'Urrax', None, None, None, None, 'Urrax',
+     'A dragon of the First Men\'s legends, killed by Serwyn of the Mirror Shield, who crept up behind a mirrored shield and drove a spear through its eye.'),
+]
+
+# Riders the infoboxes do not link: (dragon page, character page)
+EXTRA_DRAGON_RIDERS = [
+    ('Stormcloud', 'Aegon III Targaryen'),
+    ('Sheepstealer', 'Nettles'),
+    ('Terrax', 'Jaenara Belaerys'),
+]
+
+# Characters the crawl missed but the chronicle needs: page title → fields
+EXTRA_CHARACTERS = {
+    'Nettles': dict(gender='female', birth_year=113, birth_place='Driftmark', culture='Crownlands', aliases=['Netty'],
+                    summary='A dark-skinned dragonseed girl of Driftmark who tamed the wild Sheepstealer with daily gifts of mutton and rode for Rhaenyra in the Dance. Accused of bewitching Prince Daemon, she flew away and was never seen again.'),
+    'Jaenara Belaerys': dict(gender='female', culture='Valyrian',
+                             summary='A dragonrider of the Valyrian Freehold who flew her dragon Terrax deeper into Sothoryos than anyone before her, returning after three years to report a land as vast as Essos.'),
+}
+
+DRAGON_SUMMARIES = {
+    'Balerion': 'The Black Dread, the largest dragon ever seen in Westeros, whose fire melted the towers of Harrenhal. Aegon the Conqueror rode him; he outlived three riders and died of old age in 94 AC.',
+    'Vhagar': 'Visenya\'s dragon in the Conquest and, two centuries later, the oldest and largest dragon alive. Ridden by Aemond in the Dance, she killed Arrax and died above the Gods Eye locked with Caraxes.',
+    'Meraxes': 'Queen Rhaenys\'s silver-scaled, golden-eyed dragon, killed over Hellholt by a scorpion bolt through the eye in the First Dornish War.',
+    'Caraxes': 'The Blood Wyrm: a long, lean red dragon ridden by Prince Daemon, who died with his rider killing Vhagar above the Gods Eye.',
+    'Syrax': 'Rhaenyra\'s yellow she-dragon, pampered and battle-shy, killed by the mob during the Storming of the Dragonpit.',
+    'Sunfyre': 'Aegon II\'s golden dragon, said to be the most beautiful ever seen. Crippled in battle, he ate Rhaenyra on Dragonstone and died of his wounds soon after.',
+    'Meleys': 'The Red Queen, ridden by Princess Rhaenys, who died fighting Sunfyre and Vhagar at Rook\'s Rest.',
+    'Dreamfyre': 'A pale blue she-dragon ridden by Rhaena and later Queen Helaena, killed when the Dragonpit dome collapsed during the riot.',
+    'Seasmoke': 'The pale grey dragon of the Velaryons, ridden by Laenor and then by the dragonseed Addam of Hull; he fell at the Second Battle of Tumbleton.',
+    'Vermithor': 'The Bronze Fury, King Jaehaerys\'s great dragon, claimed by the dragonseed Hugh Hammer and killed at Tumbleton.',
+    'Silverwing': 'Good Queen Alysanne\'s gentle dragon, later ridden by the dragonseed Ulf the White. After the Dance she went wild near Red Lake.',
+    'Sheepstealer': 'A wild brown dragon of Dragonstone with a taste for mutton, tamed by the dragonseed girl Nettles.',
+    'Cannibal': 'A wild black dragon of Dragonstone that fed on carrion and young dragons. No one ever rode him, and he vanished after the Dance.',
+    'Grey Ghost': 'A shy, smoke-pale wild dragon of Dragonstone who fed on fish and was killed by Sunfyre.',
+    'Tessarion': 'The Blue Queen, ridden by young Daeron the Daring, who fell at the Second Battle of Tumbleton.',
+    'Moondancer': 'A slender pale green dragon ridden by Baela Targaryen, killed fighting Sunfyre over Dragonstone.',
+    'Arrax': 'Prince Lucerys Velaryon\'s young dragon, torn apart by Vhagar over Shipbreaker Bay — the first dragon to die in the Dance.',
+    'Vermax': 'Jacaerys Velaryon\'s dragon, brought down in the Battle of the Gullet.',
+    'Stormcloud': 'The young dragon of Aegon III, who carried the boy out of the Battle of the Gullet and died of his wounds.',
+    'Quicksilver': 'King Aenys I\'s dragon, later ridden by his son Aegon, whom Maegor killed on Balerion at the Gods Eye.',
+    'Drogon': 'The largest and fiercest of Daenerys\'s three dragons, black and red, named for Khal Drogo. He carried her out of Daznak\'s Pit.',
+    'Rhaegal': 'Daenerys\'s green and bronze dragon, named for her brother Rhaegar, chained beneath Meereen.',
+    'Viserion': 'Daenerys\'s cream and gold dragon, named for her brother Viserys, chained beneath Meereen.',
+    'Last dragon': 'The last dragon of the Targaryen line, a small, sickly green she-dragon who died in 153 AC. None hatched again until Daenerys.',
+    'Terrax': 'A dragon of the Valyrian Freehold, ridden by Jaenara Belaerys on her three-year flight into Sothoryos.',
+}
+
+# Colours as the books describe them (wiki page title → description). Body colour first, then wings/markings.
+# Dragons whose colours the books never give are left out rather than guessed.
+DRAGON_COLOURS = {
+    'Balerion': 'Black scales and wings, black flame swirled with red',
+    'Vhagar': 'Bronze with greenish-blue highlights, bright green eyes',
+    'Meraxes': 'Silver scales, golden eyes',
+    'Quicksilver': 'Silver-white scales',
+    'Caraxes': 'Blood red, long and lean',
+    'Syrax': 'Yellow scales',
+    'Sunfyre': 'Gold scales, pink wing membranes',
+    'Dreamfyre': 'Pale blue scales with silver markings',
+    'Meleys': 'Scarlet scales, pink wings, copper crest and horns',
+    'Seasmoke': 'Pale silver-grey',
+    'Vermithor': 'Bronze scales, tan wings',
+    'Silverwing': 'Silver scales',
+    'Tessarion': 'Cobalt blue wings, copper claws, crest and belly',
+    'Moondancer': 'Pale green, pearl horns, crest and wing bones',
+    'Grey Ghost': 'Pale grey-white, the colour of morning mist',
+    'Sheepstealer': 'Mud brown',
+    'Rhaegal': 'Green and bronze',
+    'Viserion': 'Cream and gold',
+    'Last dragon': 'Green, small and sickly',
+}

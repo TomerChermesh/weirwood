@@ -23,7 +23,7 @@ export interface SectionHeadingProps {
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({ eyebrow, title, description, className, as: Tag = 'h2' }) => (
   <header className={cn('mx-auto max-w-3xl text-center', className)}>
-    {eyebrow && <p className="small-caps font-display text-sm text-primary">{eyebrow}</p>}
+    {eyebrow && <p className="brand-caps text-xs text-primary">{eyebrow}</p>}
     <Tag className={cn('mt-1', Tag === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl')}>{title}</Tag>
     <Ornament className="mt-4" />
     {description && <p className="mt-4 text-lg text-muted-foreground italic">{description}</p>}

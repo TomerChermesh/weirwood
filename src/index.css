@@ -39,6 +39,7 @@
   --color-weirwood: var(--weirwood);
   --color-bark: var(--bark);
   --color-ink: var(--ink);
+  --color-ivory: #d8c9ae;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -74,10 +75,10 @@
   --paper-grain: 0.055;
 }
 
-/* Dark: the Wall at night — black wool, ice, embers. */
+/* Dark (default): the brand — black stone, ivory weirwood bark, blood-red leaves. */
 .dark {
-  --background: #121010;
-  --foreground: #e9dfcb;
+  --background: #0e0d0c;
+  --foreground: #e6dcc8;
   --card: #1b1716;
   --card-foreground: #e9dfcb;
   --popover: #1f1a18;
@@ -97,7 +98,7 @@
   --gold: #c9a45c;
   --weirwood: #d2402f;
   --bark: #d9d3c7;
-  --ink: #f3ead8;
+  --ink: #d8c9ae;
   --paper-grain: 0.03;
 }
 
@@ -131,7 +132,8 @@
   h2,
   h3,
   h4 {
-    @apply font-display tracking-wide text-ink;
+    @apply font-display text-ink;
+    letter-spacing: 0.06em;
     text-wrap: balance;
   }
 
@@ -168,6 +170,18 @@
   .small-caps {
     font-variant: small-caps;
     letter-spacing: 0.04em;
+  }
+
+  /* Brand lettering: Cinzel, widely spaced (5–7px), ivory on dark. */
+  .brand-caps {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 6px;
+  }
+
+  /* The wordmark artwork is ivory; on parchment it is inked darker so it stays legible. */
+  html:not(.dark) .wordmark {
+    filter: brightness(0.38) sepia(0.5) saturate(1.6);
   }
 }
 

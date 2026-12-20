@@ -17,7 +17,9 @@ const readStored = (): Theme | null => {
 
 const currentTheme = (): Theme =>
   memoryTheme ??
-  readStored() ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  readStored() ??
+  // The brand is ivory on black, so night is the default; parchment is one click away.
+  'dark'
 
 export const applyTheme = (theme: Theme = currentTheme()): void => {
   document.documentElement.classList.toggle('dark', theme === 'dark')
@@ -30,7 +32,7 @@ export const useTheme = (): { theme: Theme; toggle: () => void } => {
       return () => listeners.delete(onChange)
     },
     currentTheme,
-    () => 'light' as Theme,
+    () => 'dark' as Theme,
   )
 
   const toggle = useCallback(() => {

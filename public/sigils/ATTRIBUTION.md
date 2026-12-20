@@ -38,6 +38,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-brax.svg` | House Brax | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Brax.svg) |
 | `house-bridges.svg` | House Bridges | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Bridges_2.svg) |
 | `house-broom.svg` | House Broom | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Broom.svg) |
+| `house-brune-brownhollow.svg` | House Brune of Brownhollow | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Brune_of_Brownhollow.svg) |
 | `house-buckler.svg` | House Buckler | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Buckler.svg) |
 | `house-buckwell.svg` | House Buckwell | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Buckwell.svg) |
 | `house-bulwer.svg` | House Bulwer | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Bulwer.svg) |
@@ -63,6 +64,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-coldwater.svg` | House Coldwater | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Coldwater.svg) |
 | `house-cole.svg` | House Cole | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Cole.svg) |
 | `house-condon.svg` | House Condon | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Condon.svg) |
+| `house-connington.svg` | House Connington | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Connington.svg) |
 | `house-corbray.svg` | House Corbray | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Corbray.svg) |
 | `house-cordwayner.svg` | House Cordwayner | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Cordwayner.svg) |
 | `house-costayne.svg` | House Costayne | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Costayne.svg) |
@@ -73,6 +75,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-dalt.svg` | House Dalt | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Dalt.svg) |
 | `house-darklyn.svg` | House Darklyn | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Darklyn.svg) |
 | `house-darry.svg` | House Darry | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Darry.svg) |
+| `house-dayne.svg` | House Dayne | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Dayne.svg) |
 | `house-doggett.svg` | House Doggett | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Doggett.svg) |
 | `house-dondarrion.svg` | House Dondarrion | Mindset | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Dondarrion.svg) |
 | `house-donniger.svg` | House Donniger | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Donniger.svg) |
@@ -80,6 +83,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-drumm.svg` | House Drumm | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Drumm.svg) |
 | `house-dunn.svg` | House Dunn | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Dunn.svg) |
 | `house-durrandon.svg` | House Durrandon | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Baratheon.svg) |
+| `house-dustin.svg` | House Dustin | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Dustin.svg) |
 | `house-edgerton.svg` | House Edgerton | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Edgerton.svg) |
 | `house-egen.svg` | House Egen | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Egen.svg) |
 | `house-elesham.svg` | House Elesham | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Elesham.svg) |
@@ -115,6 +119,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-goodbrother.svg` | House Goodbrother | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Goodbrother.svg) |
 | `house-gower.svg` | House Gower | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Gower.svg) |
 | `house-graceford.svg` | House Graceford | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Graceford.svg) |
+| `house-grafton.svg` | House Grafton | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Grafton.svg) |
 | `house-grandison.svg` | House Grandison | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Grandison.svg) |
 | `house-graves.svg` | House Graves | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Graves.svg) |
 | `house-greenfield.svg` | House Greenfield | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Greenfield.svg) |
@@ -130,6 +135,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-harlaw-harridan-hill.svg` | House Harlaw of Harridan Hill | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Harlaw_of_Harridan_Hill.svg) |
 | `house-harlaw-tower-of-glimmering.svg` | House Harlaw of the Tower of Glimmering | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Harlaw_of_the_Tower_of_Glimmering.svg) |
 | `house-harlaw.svg` | House Harlaw | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Harlaw.svg) |
+| `house-harlton.svg` | House Harlton | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Harlton.svg) |
 | `house-harroway.svg` | House Harroway | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Harroway.svg) |
 | `house-harte.svg` | House Harte | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Harte.svg) |
 | `house-hastwyck.svg` | House Hastwyck | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Hastwyck.svg) |
@@ -143,6 +149,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-hightower.svg` | House Hightower | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Hightower.svg) |
 | `house-hoare.svg` | House Hoare | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Hoare_2.svg) |
 | `house-hollard.svg` | House Hollard | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Hollard.svg) |
+| `house-hornwood.svg` | House Hornwood | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Hornwood.svg) |
 | `house-horpe.svg` | House Horpe | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Horpe.svg) |
 | `house-hunt.svg` | House Hunt | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Hunt.svg) |
 | `house-hunter.svg` | House Hunter | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Hunter.svg) |
@@ -180,6 +187,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-magnar.svg` | House Magnar | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Magnar.svg) |
 | `house-mallery.svg` | House Mallery | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Mallery.svg) |
 | `house-mallister.svg` | House Mallister | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Mallister.svg) |
+| `house-manderly.svg` | House Manderly | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Manderly.svg) |
 | `house-manning.svg` | House Manning | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Manning.svg) |
 | `house-manwoody.svg` | House Manwoody | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Manwoody.svg) |
 | `house-marbrand.svg` | House Marbrand | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Marbrand.svg) |
@@ -204,7 +212,9 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-myatt.svg` | House Myatt | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Myatt.svg) |
 | `house-myre.svg` | House Myre | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Myre_2.svg) |
 | `house-norcross.svg` | House Norcross | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Norcross.svg) |
+| `house-norrey.svg` | House Norrey | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Norrey.svg) |
 | `house-norridge.svg` | House Norridge | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Norridge.svg) |
+| `house-oakheart.svg` | House Oakheart | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Oakheart.svg) |
 | `house-oldflowers.svg` | House Oldflowers | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Oldflowers.svg) |
 | `house-orme.svg` | House Orme | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Orme.svg) |
 | `house-osgrey.svg` | House Osgrey | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Osgrey.svg) |
@@ -229,6 +239,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-rambton.svg` | House Rambton | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Rambton.svg) |
 | `house-redding.svg` | House Redding | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Redding.svg) |
 | `house-redfort.svg` | House Redfort | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Redfort.svg) |
+| `house-redwyne.svg` | House Redwyne | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Redwyne.svg) |
 | `house-reed.svg` | House Reed | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Reed.svg) |
 | `house-reyne.svg` | House Reyne | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Reyne.svg) |
 | `house-rhysling.svg` | House Rhysling | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Rhysling.svg) |
@@ -249,10 +260,12 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-saltcliffe.svg` | House Saltcliffe | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Saltcliffe.svg) |
 | `house-santagar.svg` | House Santagar | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Santagar.svg) |
 | `house-sarsfield.svg` | House Sarsfield | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Sarsfield.svg) |
+| `house-sarwyck.svg` | House Sarwyck | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Sarwyck.svg) |
 | `house-seaworth.svg` | House Seaworth | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Seaworth.svg) |
 | `house-selmy.svg` | House Selmy | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Selmy.svg) |
 | `house-serrett.svg` | House Serrett | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Serrett.svg) |
 | `house-serry.svg` | House Serry | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Serry.svg) |
+| `house-shawney.svg` | House Shawney | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Shawney.svg) |
 | `house-shermer.svg` | House Shermer | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Shermer.svg) |
 | `house-shett-gull-tower.svg` | House Shett of Gull Tower | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Shett_of_Gull_Tower.svg) |
 | `house-shett-gulltown.svg` | House Shett of Gulltown | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Shett_of_Gulltown.svg) |
@@ -261,6 +274,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-slynt.svg` | House Slynt | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Slynt.svg) |
 | `house-smallwood.svg` | House Smallwood | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Smallwood.svg) |
 | `house-sparr.svg` | House Sparr | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Sparr.svg) |
+| `house-spicer.svg` | House Spicer | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Spicer.svg) |
 | `house-stackspear.svg` | House Stackspear | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Stackspear.svg) |
 | `house-staedmon.svg` | House Staedmon | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Staedmon.svg) |
 | `house-stane.svg` | House Stane | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Stane.svg) |
@@ -287,6 +301,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-templeton.svg` | House Templeton | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Templeton.svg) |
 | `house-terrick.svg` | House Terrick | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Terrick.svg) |
 | `house-thenn.svg` | House Thenn | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Thenn.svg) |
+| `house-thorne.svg` | House Thorne | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Thorne.svg) |
 | `house-toland.svg` | House Toland | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Toland.svg) |
 | `house-tollett.svg` | House Tollett | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Tollett.svg) |
 | `house-towers-harrenhal.svg` | House Towers of Harrenhal | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Towers_of_Harrenhal.svg) |
@@ -322,6 +337,7 @@ George R. R. Martin's *A Song of Ice and Fire*.
 | `house-westbrook.svg` | House Westbrook | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Westbrook.svg) |
 | `house-westerling.svg` | House Westerling | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Westerling.svg) |
 | `house-westford.svg` | House Westford | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Westford.svg) |
+| `house-whent.svg` | House Whent | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Whent.svg) |
 | `house-whitehill.svg` | House Whitehill (Telltale) | Robot Baratheon | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Whitehill.svg) |
 | `house-willum.svg` | House Willum | Abjiklam | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Willum.svg) |
 | `house-wode.svg` | House Wode | Lord Evermore | CC BY-SA 3.0 | [file page](https://awoiaf.westeros.org/index.php/File:House_Wode.svg) |

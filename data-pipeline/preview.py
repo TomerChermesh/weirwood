@@ -132,6 +132,8 @@ def main():
             mobile = 'mobile' in opts
             ctx = b.new_context(viewport={'width': 390, 'height': 844} if mobile else {'width': 1360, 'height': 900},
                                 color_scheme='dark' if dark else 'light', reduced_motion='reduce' if 'still' in opts else 'no-preference')
+            if 'light' in opts:
+                ctx.add_init_script("localStorage.setItem('weirwood-theme', 'light')")
             page = ctx.new_page()
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))

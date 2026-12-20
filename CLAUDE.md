@@ -35,6 +35,21 @@ These are Tomer's standards for every project. Follow them on every change.
   added to `READABLE_TABLES` in `server/db-proxy.ts`. Keep the CSP in `public/_headers` in sync when adding hosts.
   External links use `target="_blank" rel="noopener noreferrer"`. Never `dangerouslySetInnerHTML` on data.
 
+## Brand and design
+
+- Logo: `public/logo-*.webp` (emblem), `public/wordmark-*.webp` (wordmark). Icons and manifest are generated from the
+  emblem; keep `index.html`, `site.webmanifest` and `og-image.jpg` in sync when the logo changes.
+- Dark ("night") is the default theme: black stone, ivory `#D8C9AE` (`text-ivory` / `--ink`), weirwood red. The parchment
+  theme is optional; the wordmark gets an ink filter there (`.wordmark`).
+- Type: Cinzel for headings and labels (brand lettering: uppercase, `letter-spacing` 5–7px — `.brand-caps`),
+  Cinzel Decorative for flourishes, EB Garamond for text.
+- Every list page offers sorting/grouping (A–Z, Z–A, and a domain grouping such as region, era or house) through
+  `lib/arrange.ts` + `components/ui/sections.tsx`, with a jump bar and the choice kept in the URL (`?arrange=`).
+- Screen changes use the View Transitions API through `components/ui/link.tsx` (always use it, not react-router's
+  `Link`); route loaders preload data so shared elements can morph. Shared elements get unique `viewTransitionName`s.
+- Dragons and swords are original illustrations driven by data (`lib/dragons.ts` colours from the books,
+  `lib/swords.ts` designs from the books). Never copy TV designs or product photos.
+
 ## Canon and content rules
 
 - **The books are the source of truth** (ASOIAF, Dunk & Egg, Fire & Blood, TWOIAF, the novellas). The TV series are a
@@ -52,6 +67,12 @@ These are Tomer's standards for every project. Follow them on every change.
 - Content changes: edit `data-pipeline/curated.py` / `events_curated.py`, run `build.py` then `gen_seed.py`, and reload with
   `supabase/seed/load.sql`. See `data-pipeline/README.md`.
 - The Google Sheet "GOT DB" mirrors the tables for browsing; Supabase is the source of truth.
+- After a data change run `data-pipeline/gaps.py` to refresh `docs/DATA_GAPS.md`.
+
+## Releases
+
+- Every push to `main` runs CI (`.github/workflows/ci.yml`) and publishes a GitHub Release with the next patch version
+  (`.github/workflows/release.yml`). Cloudflare Pages deploys `main` automatically.
 
 ## Before committing
 
