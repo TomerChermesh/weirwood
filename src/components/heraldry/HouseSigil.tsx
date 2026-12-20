@@ -11,6 +11,8 @@ export interface HouseSigilProps {
   house: Pick<HouseSummary, 'name' | 'colors' | 'sigil' | 'sigil_image_url'>
   size?: 'sm' | 'md' | 'lg' | 'xl'
   className?: string
+  /** view-transition-name, so the sigil morphs between screens. Must be unique on the page. */
+  transitionName?: string
 }
 
 const SIZES: Record<NonNullable<HouseSigilProps['size']>, string> = {
@@ -29,7 +31,7 @@ const initialOf = (name: string): string => {
  * Renders the house's sigil artwork when we have licensed art for it, and otherwise a heraldic placeholder:
  * a shield in the house's tinctures with its initial, so every house still reads at a glance.
  */
-export const HouseSigil: React.FC<HouseSigilProps> = ({ house, size = 'md', className }) => {
+export const HouseSigil: React.FC<HouseSigilProps> = ({ house, size = 'md', className, transitionName }) => {
   const uid = useId().replace(/:/g, '')
   const field = house.colors[0] ?? DEFAULT_FIELD
   const charge = house.colors[1] ?? (readableOn(field) === 'light' ? DEFAULT_CHARGE : '#2a2118')
@@ -40,6 +42,7 @@ export const HouseSigil: React.FC<HouseSigilProps> = ({ house, size = 'md', clas
       viewBox="0 0 100 120"
       role="img"
       aria-label={label}
+      style={transitionName ? { viewTransitionName: transitionName } : undefined}
       className={cn('h-auto shrink-0 drop-shadow-[0_2px_3px_rgb(0_0_0/0.35)]', SIZES[size], className)}
     >
       <title>{house.sigil_image_url ? label : `${label} (artwork placeholder)`}</title>

@@ -28,7 +28,7 @@ const Branch: React.FC<{ node: FamilyNode; depth: number }> = ({ node, depth }) 
         ) : (
           <span className="size-7 shrink-0" aria-hidden />
         )}
-        <CharacterChip character={node.person} className="min-w-0 flex-1" />
+        <CharacterChip character={node.person} className="min-w-0 flex-1" morph />
       </div>
       <AnimatePresence initial={false}>
         {hasChildren && open && (

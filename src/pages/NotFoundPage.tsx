@@ -1,7 +1,7 @@
 import type * as React from 'react'
-import { Link } from 'react-router-dom'
 import { PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 
 export const NotFoundPage: React.FC = () => {

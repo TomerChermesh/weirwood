@@ -6,11 +6,11 @@ import { cn } from '@/utils/cn'
 
 
 /** An original winged-dragon silhouette, tinted by the dragon's scales, with a slow wingbeat. */
-export const DragonGlyph: React.FC<{ colours: string | null; className?: string }> = ({ colours, className }) => {
+export const DragonGlyph: React.FC<{ colours: string | null; className?: string; style?: React.CSSProperties }> = ({ colours, className, style }) => {
   const reduced = usePrefersReducedMotion()
   const fill = dragonColour(colours)
   return (
-    <svg viewBox="0 0 120 80" className={cn('h-auto', className)} aria-hidden>
+    <svg viewBox="0 0 120 80" className={cn('h-auto', className)} style={style} aria-hidden>
       <motion.g
         style={{ originX: '60px', originY: '40px' }}
         animate={reduced ? undefined : { scaleY: [1, 0.82, 1] }}

@@ -1,7 +1,7 @@
 import { ArrowLeftIcon } from 'lucide-react'
 import { useMemo } from 'react'
 import type * as React from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Ornament } from '@/components/decor/Ornament'
 import { HouseBanner } from '@/components/heraldry/HouseBanner'
 import { FamilyTree } from '@/components/houses/FamilyTree'
@@ -9,9 +9,11 @@ import { CharacterChip, FactList, HouseChip, PageContainer, SourceList } from '@
 import { EventCard } from '@/components/timeline/EventCard'
 import { Badge, Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useHouse, useHouses } from '@/hooks/use-lore'
 import { buildFamilyTrees } from '@/lib/family-tree'
+import { transitionName } from '@/lib/navigation'
 import type { HouseSummary } from '@/types/lore'
 import { errorMessage, isNotFound } from '@/utils/error'
 
@@ -49,12 +51,12 @@ export const HousePage: React.FC = () => {
 
   return (
     <PageContainer>
-      <Link to="/houses" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
+      <Link to="/houses" direction="back" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
         <ArrowLeftIcon className="size-4" aria-hidden /> All houses
       </Link>
 
       <header className="mt-6 grid items-center gap-8 md:grid-cols-[auto_1fr]">
-        <HouseBanner house={h} size="lg" className="mx-auto" />
+        <HouseBanner house={h} size="lg" className="mx-auto" transitionName={transitionName('sigil', h.slug)} />
         <div className="text-center md:text-start">
           <div className="flex flex-wrap justify-center gap-1.5 md:justify-start">
             {h.is_great && <Badge variant="gold">Great house</Badge>}
@@ -62,7 +64,9 @@ export const HousePage: React.FC = () => {
             {h.is_extinct && <Badge variant="muted">Extinct</Badge>}
             {h.region && <Badge variant="muted">{h.region.name}</Badge>}
           </div>
-          <h1 className="mt-3 text-4xl sm:text-5xl">{h.name}</h1>
+          <h1 className="mt-3 text-4xl sm:text-5xl" style={{ viewTransitionName: transitionName('house-name', h.slug) }}>
+            {h.name}
+          </h1>
           {h.words && (
             <p className="mt-3 font-display text-2xl text-primary italic">
               &ldquo;{h.words}&rdquo;

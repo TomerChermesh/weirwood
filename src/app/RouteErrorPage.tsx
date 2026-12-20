@@ -1,7 +1,8 @@
 import type * as React from 'react'
-import { Link, isRouteErrorResponse, useRouteError } from 'react-router-dom'
+import { isRouteErrorResponse, useRouteError } from 'react-router-dom'
 import { ErrorState } from '@/components/ui/states'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { Link } from '@/components/ui/link'
 
 export const RouteErrorPage: React.FC = () => {
   const error = useRouteError()

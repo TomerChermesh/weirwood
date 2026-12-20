@@ -2,16 +2,17 @@ import { ArrowRightIcon } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useMemo } from 'react'
 import type * as React from 'react'
-import { Link } from 'react-router-dom'
 import { Ornament, SectionHeading } from '@/components/decor/Ornament'
 import { WeirwoodTree } from '@/components/decor/WeirwoodTree'
 import { HouseBanner } from '@/components/heraldry/HouseBanner'
 import { PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
 import { Card, Skeleton } from '@/components/ui/misc'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useCharacters, useEras, useEvents, useHouses } from '@/hooks/use-lore'
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
+import { transitionName } from '@/lib/navigation'
 import { formatSpan } from '@/lib/years'
 
 const GREAT_HOUSE_ORDER = ['stark', 'arryn', 'tully', 'greyjoy', 'lannister', 'tyrell', 'baratheon', 'martell', 'targaryen']
@@ -76,7 +77,7 @@ export const HomePage: React.FC = () => {
             ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-60 w-28 shrink-0" />)
             : greatHouses.map((h, i) => (
                 <Link key={h.id} to={`/houses/${h.slug}`} className="group shrink-0 rounded-lg text-center outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
-                  <HouseBanner house={h} delay={i * 0.4} />
+                  <HouseBanner house={h} delay={i * 0.4} transitionName={transitionName('sigil', h.slug)} />
                   <p className="mt-3 font-display text-sm font-semibold text-ink group-hover:text-primary">{h.name.replace('House ', '')}</p>
                   {h.words && <p className="max-w-32 text-xs text-muted-foreground italic">&ldquo;{h.words}&rdquo;</p>}
                 </Link>

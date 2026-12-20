@@ -1,10 +1,11 @@
 import { BookOpenIcon, ExternalLinkIcon, TvIcon } from 'lucide-react'
 import type * as React from 'react'
-import { Link } from 'react-router-dom'
 import { Portrait } from '@/components/characters/Portrait'
 import { HouseSigil } from '@/components/heraldry/HouseSigil'
 import { Badge } from '@/components/ui/misc'
+import { Link } from '@/components/ui/link'
 import { CANON_DESCRIPTIONS, CANON_LABELS } from '@/constants/labels'
+import { transitionName } from '@/lib/navigation'
 import { sourceName } from '@/lib/sources'
 import { lifespanLabel } from '@/lib/years'
 import type { CanonStatus, CharacterSummary, HouseSummary } from '@/types/lore'
@@ -24,7 +25,15 @@ export const HouseChip: React.FC<{ house: HouseSummary; className?: string }> = 
   </Link>
 )
 
-export const CharacterChip: React.FC<{ character: CharacterSummary; note?: string; className?: string }> = ({ character, note, className }) => (
+export interface CharacterChipProps {
+  character: CharacterSummary
+  note?: string
+  className?: string
+  /** Name the portrait for a shared-element transition. Only where each character appears once on the page. */
+  morph?: boolean
+}
+
+export const CharacterChip: React.FC<CharacterChipProps> = ({ character, note, className, morph = false }) => (
   <Link
     to={`/characters/${character.slug}`}
     className={cn(
@@ -32,7 +41,7 @@ export const CharacterChip: React.FC<{ character: CharacterSummary; note?: strin
       className,
     )}
   >
-    <Portrait character={character} size="sm" />
+    <Portrait character={character} size="sm" transitionName={morph ? transitionName('portrait', character.slug) : undefined} />
     <span className="min-w-0">
       <span className="block truncate font-display font-semibold text-ink group-hover:text-primary">{character.name}</span>
       <span className="block truncate text-sm text-muted-foreground">

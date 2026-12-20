@@ -6,10 +6,10 @@ import { cn } from '@/utils/cn'
  * A horizontal longsword drawn in SVG. Valyrian steel gets the smoky, rippled blade the books describe;
  * other blades are plain bright steel.
  */
-export const SwordGlyph: React.FC<{ valyrian?: boolean; className?: string }> = ({ valyrian = false, className }) => {
+export const SwordGlyph: React.FC<{ valyrian?: boolean; className?: string; style?: React.CSSProperties }> = ({ valyrian = false, className, style }) => {
   const id = useId().replace(/:/g, '')
   return (
-    <svg viewBox="0 0 300 40" className={cn('text-gold', className)} aria-hidden preserveAspectRatio="xMidYMid meet">
+    <svg viewBox="0 0 300 40" className={cn('text-gold', className)} style={style} aria-hidden preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id={`blade-${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={valyrian ? '#6b6e73' : '#e7e9ea'} />

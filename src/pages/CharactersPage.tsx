@@ -1,7 +1,7 @@
 import { SearchIcon } from 'lucide-react'
 import { useDeferredValue, useMemo, useState } from 'react'
 import type * as React from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { Portrait } from '@/components/characters/Portrait'
 import { SectionHeading } from '@/components/decor/Ornament'
 import { HouseSigil } from '@/components/heraldry/HouseSigil'
@@ -9,9 +9,11 @@ import { CanonBadge, PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
 import { Badge, Card, Input, Segmented } from '@/components/ui/misc'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useCharacters, useHouses } from '@/hooks/use-lore'
 import { type CharacterScope, filterCharacters } from '@/lib/characters'
+import { transitionName } from '@/lib/navigation'
 import { lifespanLabel } from '@/lib/years'
 import type { HouseSummary } from '@/types/lore'
 import { errorMessage } from '@/utils/error'
@@ -105,9 +107,11 @@ export const CharactersPage: React.FC = () => {
                 <li key={c.id}>
                   <Link to={`/characters/${c.slug}`} className="group block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
                     <Card className="flex h-full items-center gap-4 p-4 transition-transform group-hover:-translate-y-0.5">
-                      <Portrait character={c} size="md" className="w-16" />
+                      <Portrait character={c} size="md" className="w-16" transitionName={transitionName('portrait', c.slug)} />
                       <div className="min-w-0 flex-1">
-                        <h2 className="truncate text-lg leading-tight group-hover:text-primary">{c.name}</h2>
+                        <h2 className="truncate text-lg leading-tight group-hover:text-primary" style={{ viewTransitionName: transitionName('character-name', c.slug) }}>
+                          {c.name}
+                        </h2>
                         <p className="text-sm text-muted-foreground">
                           {lifespanLabel(c.birth_year, c.death_year, { birthApprox: c.birth_year_approx, deathApprox: c.death_year_approx })}
                         </p>

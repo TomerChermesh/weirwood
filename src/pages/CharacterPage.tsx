@@ -1,15 +1,17 @@
 import { ArrowLeftIcon, InfoIcon, TvIcon } from 'lucide-react'
 import { useMemo } from 'react'
 import type * as React from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Portrait } from '@/components/characters/Portrait'
 import { Ornament } from '@/components/decor/Ornament'
 import { CanonBadge, CharacterChip, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
 import { EventCard } from '@/components/timeline/EventCard'
 import { Badge, Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useCharacter, useHouses } from '@/hooks/use-lore'
+import { transitionName } from '@/lib/navigation'
 import { sourceName } from '@/lib/sources'
 import { formatYear, lifespanLabel } from '@/lib/years'
 import type { CharacterSummary, HouseSummary } from '@/types/lore'
@@ -60,12 +62,12 @@ export const CharacterPage: React.FC = () => {
 
   return (
     <PageContainer>
-      <Link to="/characters" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
+      <Link to="/characters" direction="back" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
         <ArrowLeftIcon className="size-4" aria-hidden /> All characters
       </Link>
 
       <header className="mt-6 flex flex-col items-center gap-8 text-center sm:flex-row sm:items-end sm:text-start">
-        <Portrait character={c} size="lg" />
+        <Portrait character={c} size="lg" transitionName={transitionName('portrait', c.slug)} />
         <div className="min-w-0">
           <div className="flex flex-wrap justify-center gap-1.5 sm:justify-start">
             {c.is_pov && <Badge variant="gold">Point-of-view character</Badge>}
@@ -74,7 +76,9 @@ export const CharacterPage: React.FC = () => {
             {c.is_bastard && <Badge variant="muted">Bastard born</Badge>}
             <CanonBadge canon={c.canon} />
           </div>
-          <h1 className="mt-3 text-4xl sm:text-5xl">{c.name}</h1>
+          <h1 className="mt-3 text-4xl sm:text-5xl" style={{ viewTransitionName: transitionName('character-name', c.slug) }}>
+            {c.name}
+          </h1>
           {c.aliases.length > 0 && <p className="mt-2 text-lg text-muted-foreground italic">{c.aliases.slice(0, 4).join(' · ')}</p>}
           <p className="mt-2 font-display text-primary">{lifespan}</p>
           {c.house && <HouseChip house={c.house} className="mt-3" />}

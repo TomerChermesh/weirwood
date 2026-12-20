@@ -1,18 +1,20 @@
 import { SearchIcon } from 'lucide-react'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useDeferredValue, useMemo, useState } from 'react'
 import type * as React from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { SectionHeading } from '@/components/decor/Ornament'
 import { HouseSigil } from '@/components/heraldry/HouseSigil'
 import { PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
 import { Badge, Card, Input, Segmented } from '@/components/ui/misc'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useHouses, useRegions } from '@/hooks/use-lore'
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
 import { type HouseScope, filterHouses } from '@/lib/houses'
+import { transitionName } from '@/lib/navigation'
 import { errorMessage } from '@/utils/error'
 
 const PAGE = 48
@@ -92,19 +94,24 @@ export const HousesPage: React.FC = () => {
       ) : (
         <>
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <AnimatePresence mode="popLayout" initial={false}>
             {list.slice(0, limit).map((h, i) => (
               <motion.li
                 key={h.id}
+                layout={reduced ? false : 'position'}
                 initial={reduced ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                exit={reduced ? undefined : { opacity: 0, scale: 0.96, transition: { duration: 0.15 } }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: (i % 4) * 0.05 }}
               >
                 <Link to={`/houses/${h.slug}`} className="group block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
                   <Card className="flex h-full gap-4 p-4 transition-transform group-hover:-translate-y-0.5">
-                    <HouseSigil house={h} size="md" />
+                    <HouseSigil house={h} size="md" transitionName={transitionName('sigil', h.slug)} />
                     <div className="min-w-0">
-                      <h2 className="text-lg leading-tight group-hover:text-primary">{h.name}</h2>
+                      <h2 className="text-lg leading-tight group-hover:text-primary" style={{ viewTransitionName: transitionName('house-name', h.slug) }}>
+                        {h.name}
+                      </h2>
                       {h.words && <p className="mt-1 text-sm italic">&ldquo;{h.words}&rdquo;</p>}
                       <p className="mt-1 truncate text-sm text-muted-foreground">
                         {[h.seat, h.region_id ? regionName.get(h.region_id) : null].filter(Boolean).join(' · ')}
@@ -119,6 +126,7 @@ export const HousesPage: React.FC = () => {
                 </Link>
               </motion.li>
             ))}
+            </AnimatePresence>
           </ul>
           {list.length > limit && (
             <div className="mt-10 text-center">

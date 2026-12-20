@@ -6,6 +6,8 @@ export interface PortraitProps {
   character: Pick<CharacterSummary, 'name' | 'portrait_url' | 'gender'>
   size?: 'sm' | 'md' | 'lg'
   className?: string
+  /** view-transition-name, so the portrait morphs between screens. Must be unique on the page. */
+  transitionName?: string
 }
 
 const SIZES: Record<NonNullable<PortraitProps['size']>, string> = {
@@ -28,8 +30,9 @@ const initials = (name: string): string =>
  * An arched, gilt frame like a painted miniature. Book-accurate portraits are added per character once we
  * have art we may use; until then the frame shows a hooded silhouette with the character's initials.
  */
-export const Portrait: React.FC<PortraitProps> = ({ character, size = 'md', className }) => (
+export const Portrait: React.FC<PortraitProps> = ({ character, size = 'md', className, transitionName }) => (
   <figure
+    style={transitionName ? { viewTransitionName: transitionName } : undefined}
     className={cn(
       'relative aspect-[3/4] shrink-0 overflow-hidden rounded-t-full border-[3px] border-gold bg-gradient-to-b from-[#5b4a39] to-[#2a2118] shadow-[inset_0_0_0_2px_rgb(0_0_0/0.35),0_4px_14px_-4px_rgb(0_0_0/0.5)]',
       SIZES[size],

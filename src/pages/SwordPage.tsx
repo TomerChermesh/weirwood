@@ -1,13 +1,15 @@
 import { ArrowLeftIcon } from 'lucide-react'
 import type * as React from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Ornament } from '@/components/decor/Ornament'
 import { SwordGlyph } from '@/components/decor/SwordGlyph'
 import { CanonBadge, CharacterChip, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
 import { Badge, Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useSword } from '@/hooks/use-lore'
+import { transitionName } from '@/lib/navigation'
 import { formatSpan } from '@/lib/years'
 import { errorMessage, isNotFound } from '@/utils/error'
 
@@ -32,11 +34,11 @@ export const SwordPage: React.FC = () => {
 
   return (
     <PageContainer className="max-w-4xl">
-      <Link to="/swords" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
+      <Link to="/swords" direction="back" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
         <ArrowLeftIcon className="size-4" aria-hidden /> All swords
       </Link>
       <header className="mt-6 text-center">
-        <SwordGlyph valyrian={s.is_valyrian_steel} className="mx-auto h-16 w-full max-w-xl" />
+        <SwordGlyph valyrian={s.is_valyrian_steel} className="mx-auto h-16 w-full max-w-xl" style={{ viewTransitionName: transitionName('sword', s.slug) }} />
         <div className="mt-4 flex justify-center gap-2">
           {s.is_valyrian_steel ? <Badge variant="gold">Valyrian steel</Badge> : <Badge variant="muted">Not Valyrian steel</Badge>}
           <CanonBadge canon={s.canon} />

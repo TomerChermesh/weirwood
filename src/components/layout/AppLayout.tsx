@@ -1,11 +1,15 @@
 import { MenuIcon, MoonIcon, SunIcon, XIcon } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import type * as React from 'react'
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useLocation, useNavigation, useNavigationType } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import { Link, NavLink } from '@/components/ui/link'
 import { NAV_ITEMS } from '@/constants/navigation'
+import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
 import { useTheme } from '@/hooks/use-theme'
 import { cn } from '@/utils/cn'
+import { isLinkNavigation } from '@/utils/navigation'
 
 const Brand: React.FC = () => (
   <Link to="/" className="group flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
@@ -36,6 +40,9 @@ const ThemeToggle: React.FC = () => {
 
 export const AppLayout: React.FC = () => {
   const location = useLocation()
+  const navigationType = useNavigationType()
+  const loading = useNavigation().state !== 'idle'
+  const reduced = usePrefersReducedMotion()
   // The menu belongs to the page it was opened on, so navigating closes it without an effect.
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === location.pathname
@@ -46,7 +53,7 @@ export const AppLayout: React.FC = () => {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-gold/30 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+      <header style={{ viewTransitionName: 'site-header' }} className="sticky top-0 z-40 border-b border-gold/30 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Brand />
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -56,12 +63,23 @@ export const AppLayout: React.FC = () => {
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-md px-3 py-2 font-display text-sm font-semibold tracking-wider uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+                    'relative rounded-md px-3 py-2 font-display text-sm font-semibold tracking-wider uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
                     isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                   )
                 }
               >
-                {item.label}
+                {({ isActive }) => (
+                  <>
+                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary"
+                        transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
             ))}
             <ThemeToggle />
@@ -73,8 +91,31 @@ export const AppLayout: React.FC = () => {
             </Button>
           </div>
         </div>
+        {/* A raven's-flight progress line while the next page's records are fetched. */}
+        <AnimatePresence>
+          {loading && (
+            <motion.div
+              role="progressbar"
+              aria-label="Loading page"
+              className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-gradient-to-r from-primary via-gold to-primary"
+              initial={{ scaleX: 0, opacity: 1 }}
+              animate={{ scaleX: 0.85, transition: { duration: reduced ? 0 : 2.4, ease: 'easeOut' } }}
+              exit={{ scaleX: 1, opacity: 0, transition: { duration: 0.25 } }}
+            />
+          )}
+        </AnimatePresence>
+        <AnimatePresence initial={false}>
         {open && (
-          <nav id="mobile-nav" aria-label="Main" className="border-t border-gold/30 px-4 py-2 md:hidden">
+          <motion.nav
+            id="mobile-nav"
+            aria-label="Main"
+            className="overflow-hidden border-t border-gold/30 px-4 md:hidden"
+            initial={reduced ? false : { height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={reduced ? undefined : { height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+          >
+            <div className="py-2">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -86,12 +127,22 @@ export const AppLayout: React.FC = () => {
                 {item.label}
               </NavLink>
             ))}
-          </nav>
+            </div>
+          </motion.nav>
         )}
+        </AnimatePresence>
       </header>
 
       <main id="main" className="flex-1">
-        <Outlet />
+        {/* Link clicks animate through the View Transitions API; this covers the browser's back/forward buttons. */}
+        <motion.div
+          key={location.pathname}
+          initial={reduced || navigationType !== 'POP' || isLinkNavigation() ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <footer className="mt-24 border-t border-gold/30 bg-card/40">

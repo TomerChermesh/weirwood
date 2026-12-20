@@ -1,13 +1,15 @@
 import { ArrowLeftIcon } from 'lucide-react'
 import type * as React from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { DragonGlyph } from '@/components/decor/DragonGlyph'
 import { Ornament } from '@/components/decor/Ornament'
 import { CanonBadge, CharacterChip, FactList, PageContainer, SourceList } from '@/components/lore/chips'
 import { Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useDragon } from '@/hooks/use-lore'
+import { transitionName } from '@/lib/navigation'
 import { formatYear } from '@/lib/years'
 import { errorMessage, isNotFound } from '@/utils/error'
 
@@ -32,11 +34,11 @@ export const DragonPage: React.FC = () => {
 
   return (
     <PageContainer className="max-w-4xl">
-      <Link to="/dragons" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
+      <Link to="/dragons" direction="back" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
         <ArrowLeftIcon className="size-4" aria-hidden /> All dragons
       </Link>
       <header className="mt-6 text-center">
-        <DragonGlyph colours={d.colors} className="mx-auto w-56" />
+        <DragonGlyph colours={d.colors} className="mx-auto w-56" style={{ viewTransitionName: transitionName('dragon', d.slug) }} />
         <CanonBadge canon={d.canon} className="mt-2" />
         <h1 className="mt-2 text-5xl">{d.name}</h1>
         {d.summary && <p className="mx-auto mt-3 max-w-2xl text-lg italic">{d.summary}</p>}

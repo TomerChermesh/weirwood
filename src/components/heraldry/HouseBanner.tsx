@@ -12,13 +12,14 @@ export interface HouseBannerProps {
   delay?: number
   size?: 'md' | 'lg'
   className?: string
+  transitionName?: string
 }
 
 /**
  * A hanging cloth banner with a swallow-tail hem that sways as if in a draught through the great hall.
  * The motion stops entirely for visitors who prefer reduced motion.
  */
-export const HouseBanner: React.FC<HouseBannerProps> = ({ house, delay = 0, size = 'md', className }) => {
+export const HouseBanner: React.FC<HouseBannerProps> = ({ house, delay = 0, size = 'md', className, transitionName }) => {
   const reduced = usePrefersReducedMotion()
   const cloth = house.colors[0] ?? DEFAULT_FIELD
   const trim = house.colors[1] ?? 'var(--gold)'
@@ -50,7 +51,7 @@ export const HouseBanner: React.FC<HouseBannerProps> = ({ house, delay = 0, size
           <path d="M5 4 H95 V140 L50 117 L5 140 Z" fill="none" stroke={trim} strokeWidth="2" opacity="0.85" />
         </svg>
         <div className="absolute inset-x-0 top-[13%] flex justify-center">
-          <HouseSigil house={house} size={size === 'lg' ? 'lg' : 'md'} />
+          <HouseSigil house={house} size={size === 'lg' ? 'lg' : 'md'} transitionName={transitionName} />
         </div>
       </motion.div>
     </div>
