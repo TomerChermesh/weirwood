@@ -34,7 +34,7 @@ export const DragonsPage: React.FC = () => {
         as="h1"
         eyebrow="Fire made flesh"
         title="The Dragons"
-        description="From Balerion the Black Dread to Daenerys's three children — the great beasts of House Targaryen, in order of their hatching."
+        description="From Balerion the Black Dread to Daenerys's three children - the great beasts of House Targaryen, in order of their hatching."
       />
       <div className="mt-10 flex justify-center">
         <Segmented

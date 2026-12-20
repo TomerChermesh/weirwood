@@ -1,9 +1,9 @@
 ---
-description: Tomer's project standards for Weirwood — stack, conventions, canon and data rules. Read CLAUDE.md for the full version.
+description: Tomer's project standards for Weirwood - stack, conventions, canon and data rules. Read CLAUDE.md for the full version.
 alwaysApply: true
 ---
 
-# Weirwood standards (summary — full text in CLAUDE.md)
+# Weirwood standards (summary - full text in CLAUDE.md)
 
 - React 19 + strict TypeScript + Vite, Tailwind v4, Supabase through the server-side `/api/db` proxy + TanStack Query, `motion`, `lucide-react`, Vitest, Cloudflare Pages + Functions.
 - `React.FC` arrow components, named exports, `@/` imports, no semicolons, single quotes.
@@ -15,3 +15,4 @@ alwaysApply: true
 - Schema changes = new file in `supabase/migrations/` + regenerate `src/types/database.ts`.
 - Commit through the `commit-push` skill: typecheck, lint and tests green first.
 - Brand: dark default, ivory #D8C9AE, Cinzel caps with 5–7px tracking (`.brand-caps`). Use `@/components/ui/link` for view transitions. List pages sort/group via `lib/arrange.ts`.
+- No em dashes anywhere (UI, data, docs): use " - ".

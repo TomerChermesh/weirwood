@@ -72,7 +72,7 @@ export const CharactersPage: React.FC = () => {
         as="h1"
         eyebrow="The dramatis personae"
         title="Characters"
-        description="Kings and queens, knights and maesters, bastards and broken things — with their dates as the books record them."
+        description="Kings and queens, knights and maesters, bastards and broken things - with their dates as the books record them."
       />
 
       <div className="mt-10 flex flex-wrap items-center gap-3">

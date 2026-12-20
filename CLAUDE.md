@@ -1,4 +1,4 @@
-# Weirwood — working agreement
+# Weirwood - working agreement
 
 Weirwood is an English-language React app that chronicles the world of *A Song of Ice and Fire*: houses, characters,
 dragons, swords and a 12,000-year timeline. Data lives in Supabase (project `weirwood`, ref `xlmjlnfianitmvbcninw`).
@@ -41,7 +41,9 @@ These are Tomer's standards for every project. Follow them on every change.
   emblem; keep `index.html`, `site.webmanifest` and `og-image.jpg` in sync when the logo changes.
 - Dark ("night") is the default theme: black stone, ivory `#D8C9AE` (`text-ivory` / `--ink`), weirwood red. The parchment
   theme is optional; the wordmark gets an ink filter there (`.wordmark`).
-- Type: Cinzel for headings and labels (brand lettering: uppercase, `letter-spacing` 5–7px — `.brand-caps`),
+- Punctuation: no em dashes (—) anywhere, in UI text, data or docs; use a plain hyphen with spaces (" - ").
+- Section dividers use `Ornament` (the weirwood between two gold rules).
+- Type: Cinzel for headings and labels (brand lettering: uppercase, `letter-spacing` 5–7px - `.brand-caps`),
   Cinzel Decorative for flourishes, EB Garamond for text.
 - Every list page offers sorting/grouping (A–Z, Z–A, and a domain grouping such as region, era or house) through
   `lib/arrange.ts` + `components/ui/sections.tsx`, with a jump bar and the choice kept in the URL (`?arrange=`).

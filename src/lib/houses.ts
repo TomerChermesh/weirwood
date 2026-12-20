@@ -15,7 +15,7 @@ export interface HouseFilter {
   query?: string
 }
 
-/** Great houses first, then alphabetical — the order a herald would read them out. */
+/** Great houses first, then alphabetical - the order a herald would read them out. */
 export const filterHouses = (houses: HouseSummary[], { scope, regionId = null, query = '' }: HouseFilter): HouseSummary[] => {
   const q = fold(query.trim())
   return houses

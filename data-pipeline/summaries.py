@@ -1,6 +1,6 @@
 """Original Weirwood summaries (book canon) for major houses and characters, keyed by wiki page title.
 
-Written fresh for this project — never copy text from the wiki or the books into this file.
+Written fresh for this project - never copy text from the wiki or the books into this file.
 """
 
 HOUSES = {
@@ -8,7 +8,7 @@ HOUSES = {
     'House Lannister': 'Descended from the trickster Lann the Clever, the Lannisters grew rich on the gold of Casterly Rock and the Westerlands. Under Tywin they became the most feared house in the realm: they always pay their debts, and the Rains of Castamere is sung to prove it.',
     'House Targaryen': 'Dragonlords of Old Valyria who escaped the Doom to Dragonstone, then conquered six of the Seven Kingdoms with three dragons. They ruled from the Iron Throne for nearly three centuries, married brother to sister, and tore themselves apart in the Dance of the Dragons. Robert\'s Rebellion drove the last of them into exile.',
     'House Baratheon': 'Founded by Orys Baratheon, Aegon the Conqueror\'s bastard half-brother, who took Storm\'s End, the daughter and the arms of the last Storm King. Through a Targaryen grandmother Robert Baratheon claimed the throne after his rebellion, and his brothers\' rival claims after his death split the realm.',
-    "House Baratheon of King's Landing": 'The royal branch created when Robert I took the Iron Throne in 283 AC. Its "princes" Joffrey and Tommen are in truth Cersei Lannister\'s children by her brother Jaime — the secret that cost Jon Arryn and Eddard Stark their lives.',
+    "House Baratheon of King's Landing": 'The royal branch created when Robert I took the Iron Throne in 283 AC. Its "princes" Joffrey and Tommen are in truth Cersei Lannister\'s children by her brother Jaime - the secret that cost Jon Arryn and Eddard Stark their lives.',
     'House Baratheon of Dragonstone': 'The branch of Stannis Baratheon, granted Dragonstone by his brother Robert. On Robert\'s death Stannis claimed the crown as rightful heir, burned the Seven for the red god R\'hllor and took his war first to King\'s Landing and then to the Wall.',
     'House Tully': 'Lords of Riverrun, raised to rule the Riverlands by Aegon after the fall of Harren the Black. Their words put family first; their daughters married Stark and Arryn, which drew the Tullys into Robert\'s Rebellion and the War of the Five Kings.',
     'House Arryn': 'The oldest Andal nobility in Westeros, Kings of Mountain and Vale until Queen Sharra yielded to Aegon. From the Eyrie they rule the Vale, guarded by the Bloody Gate. Jon Arryn raised both Robert and Ned and served as Hand until his sudden death.',
@@ -52,7 +52,7 @@ CHARACTERS = {
     'Cregan Stark': 'The Lord of Winterfell who marched south at the end of the Dance of the Dragons and ruled briefly as Hand during the Hour of the Wolf.',
     'Tywin Lannister': 'Lord of Casterly Rock and twice Hand of the King. Cold, brilliant and merciless, he restored his house\'s fear and fortune, destroyed the Reynes, sacked King\'s Landing and planned the Red Wedding. His dwarf son killed him on the privy.',
     'Cersei Lannister': 'Robert\'s queen and Tywin\'s daughter, whose children are secretly fathered by her twin Jaime. As queen regent she mistrusts everyone, arms the Faith and is undone by it, ending with a walk of atonement through the city.',
-    'Jaime Lannister': 'Kingsguard knight who killed the Mad King, earning the name Kingslayer. Losing his sword hand while captive changes him, and he tries — with Brienne\'s help — to become a better man.',
+    'Jaime Lannister': 'Kingsguard knight who killed the Mad King, earning the name Kingslayer. Losing his sword hand while captive changes him, and he tries - with Brienne\'s help - to become a better man.',
     'Tyrion Lannister': 'The dwarf youngest son of Tywin, a sharp-tongued lover of books and wine. He saves King\'s Landing at the Blackwater, is accused of Joffrey\'s murder, kills his father and flees across the sea to join the Targaryen cause.',
     'Kevan Lannister': 'Tywin\'s loyal younger brother and right hand. Briefly regent after Cersei\'s fall, he is murdered by Varys to keep the realm in chaos.',
     'Joffrey Baratheon': 'Robert\'s heir in name, Jaime and Cersei\'s son in fact. A cruel boy king whose execution of Eddard Stark ignited the war, he is poisoned at his own wedding feast.',
@@ -60,7 +60,7 @@ CHARACTERS = {
     'Myrcella Baratheon': 'Cersei\'s daughter, sent to Dorne as the betrothed of Trystane Martell, where she becomes a pawn in Arianne\'s plot.',
     'Robert I Baratheon': 'Lord of Storm\'s End who won the Iron Throne in his rebellion, killing Rhaegar at the Trident. A great warrior and a poor king, he drinks and hunts his reign away and dies of a boar\'s goring.',
     'Stannis Baratheon': 'Robert\'s stern middle brother, Lord of Dragonstone, who claims the throne by right of law. Advised by the red priestess Melisandre, he loses at the Blackwater, saves the Wall from the wildlings and marches on Winterfell in the snow.',
-    'Renly Baratheon': 'Robert\'s charming youngest brother, who crowns himself with Tyrell support and gathers the largest army of the war — until a shadow kills him in his tent.',
+    'Renly Baratheon': 'Robert\'s charming youngest brother, who crowns himself with Tyrell support and gathers the largest army of the war - until a shadow kills him in his tent.',
     'Shireen Baratheon': 'Stannis\'s only child, scarred by greyscale in infancy, left at Castle Black with her mother.',
     'Orys Baratheon': 'Aegon the Conqueror\'s bastard half-brother and first Hand, who defeated the last Storm King and founded House Baratheon.',
     'Gendry': 'Robert\'s unacknowledged bastard, apprenticed to a smith in King\'s Landing. He flees north with Arya and stays with the brotherhood without banners at the crossroads inn.',
@@ -74,7 +74,7 @@ CHARACTERS = {
     'Maegor I Targaryen': 'Maegor the Cruel, who seized the throne from his nephews, crushed the Faith Militant in blood and was found dead on the Iron Throne.',
     'Jaehaerys I Targaryen': 'The Old King, whose fifty-five-year reign gave the realm roads, a unified code of law and lasting peace with the Faith.',
     'Alysanne Targaryen': 'Good Queen Alysanne, Jaehaerys\'s wife and partner in rule, who travelled the realm, championed the rights of women and gave the Night\'s Watch the New Gift.',
-    'Viserys I Targaryen': 'The peaceable king chosen at the Great Council of 101. He named his daughter Rhaenyra heir but married again and had sons — leaving a divided court that erupted after his death.',
+    'Viserys I Targaryen': 'The peaceable king chosen at the Great Council of 101. He named his daughter Rhaenyra heir but married again and had sons - leaving a divided court that erupted after his death.',
     'Rhaenyra Targaryen': 'Viserys I\'s named heir, the Realm\'s Delight, who fought her half-brother Aegon II for the throne in the Dance of the Dragons. She held King\'s Landing for half a year before being fed to her rival\'s dragon.',
     'Daemon Targaryen': 'The Rogue Prince: dashing, ruthless and adored by Rhaenyra, whom he married. Rider of Caraxes and wielder of Dark Sister, he died killing Aemond above the Gods Eye.',
     'Aegon II Targaryen': 'Viserys I\'s eldest son, crowned by the greens in defiance of his father\'s wishes. He won the throne by killing Rhaenyra and was poisoned soon after.',
@@ -82,7 +82,7 @@ CHARACTERS = {
     'Alicent Hightower': 'Viserys I\'s second queen, mother of Aegon II, and leader of the greens against her stepdaughter Rhaenyra.',
     'Otto Hightower': 'Hand to three kings and Alicent\'s father, the architect of Aegon II\'s seizure of the throne.',
     'Corlys Velaryon': 'The Sea Snake, the greatest seafarer in Westerosi history, whose nine voyages made House Velaryon richer than the Lannisters.',
-    'Aegon III Targaryen': 'Rhaenyra\'s son, who watched his mother die and grew into the Dragonbane — a sad, withdrawn king in whose reign the last dragon died.',
+    'Aegon III Targaryen': 'Rhaenyra\'s son, who watched his mother die and grew into the Dragonbane - a sad, withdrawn king in whose reign the last dragon died.',
     'Daeron I Targaryen': 'The Young Dragon, who conquered Dorne at fourteen and died there at eighteen when the Dornish rose again.',
     'Baelor I Targaryen': 'Baelor the Blessed, a pious king who walked barefoot to Dorne, built the Great Sept and starved himself to death.',
     'Aegon IV Targaryen': 'Aegon the Unworthy, a gluttonous, lecherous king whose deathbed legitimising of his bastards seeded the Blackfyre Rebellions.',

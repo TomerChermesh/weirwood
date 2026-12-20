@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.jpg" alt="Weirwood — a pale weirwood tree with blood-red leaves inside a ring, above the Weirwood wordmark" width="100%">
+  <img src="docs/banner.jpg" alt="Weirwood - a pale weirwood tree with blood-red leaves inside a ring, above the Weirwood wordmark" width="100%">
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 **Weirwood** is an illustrated, animated chronicle of George R. R. Martin's *A Song of Ice and Fire*. Twelve thousand years of
-Westeros on one timeline — from the Dawn Age to the War of the Five Kings — told through its great and minor houses,
+Westeros on one timeline - from the Dawn Age to the War of the Five Kings - told through its great and minor houses,
 its people, its dragons and its Valyrian steel. The heart trees remember everything; so does this app.
 
 > Unofficial fan project. **The books are canon.** Anything that exists only in the HBO series is kept apart and labelled *TV only*.
@@ -25,12 +25,12 @@ its people, its dragons and its Valyrian steel. The heart trees remember everyth
 
 | | |
 |---|---|
-| **Timeline** — twelve ages, from the First Men to the War of the Five Kings, with 205 dated events. Landmarks, major or everything; search; filter by house; a sticky table of ages. | <img src="docs/screenshots/timeline.jpg" alt="Timeline page"> |
-| **Houses** — 513 houses, 351 with their coat of arms. Featured, A–Z, Z–A or grouped by region. Each house has its words, seat, liege lord, sworn houses, cadet branches, an expandable family tree and its events. | <img src="docs/screenshots/houses-by-region.jpg" alt="Houses grouped by region"> |
-| **A house** — a hanging banner that sways, the house's story, and its members as a family tree. | <img src="docs/screenshots/house.jpg" alt="House Targaryen"> |
-| **Characters** — 839 people with book-sourced dates, titles (TV-only titles kept apart), parents, siblings, spouses, children, blades, dragons and the books they appear in. Arrange by name, by era or by house. | <img src="docs/screenshots/character.jpg" alt="Rhaenyra Targaryen"> |
-| **Dragons** — 32 dragons, each drawn in the colours the books give it, with riders across the centuries. | <img src="docs/screenshots/dragons.jpg" alt="Dragons page"> |
-| **Swords** — Valyrian steel and storied blades, each drawn from its book description, with wielders and reforgings (Ice → Oathkeeper & Widow's Wail). | <img src="docs/screenshots/swords.jpg" alt="Swords page"> |
+| **Timeline** - twelve ages, from the First Men to the War of the Five Kings, with 205 dated events. Landmarks, major or everything; search; filter by house; a sticky table of ages. | <img src="docs/screenshots/timeline.jpg" alt="Timeline page"> |
+| **Houses** - 513 houses, 351 with their coat of arms. Featured, A–Z, Z–A or grouped by region. Each house has its words, seat, liege lord, sworn houses, cadet branches, an expandable family tree and its events. | <img src="docs/screenshots/houses-by-region.jpg" alt="Houses grouped by region"> |
+| **A house** - a hanging banner that sways, the house's story, and its members as a family tree. | <img src="docs/screenshots/house.jpg" alt="House Targaryen"> |
+| **Characters** - 839 people with book-sourced dates, titles (TV-only titles kept apart), parents, siblings, spouses, children, blades, dragons and the books they appear in. Arrange by name, by era or by house. | <img src="docs/screenshots/character.jpg" alt="Rhaenyra Targaryen"> |
+| **Dragons** - 32 dragons, each drawn in the colours the books give it, with riders across the centuries. | <img src="docs/screenshots/dragons.jpg" alt="Dragons page"> |
+| **Swords** - Valyrian steel and storied blades, each drawn from its book description, with wielders and reforgings (Ice → Oathkeeper & Widow's Wail). | <img src="docs/screenshots/swords.jpg" alt="Swords page"> |
 
 **Motion everywhere, but never in the way.** Screens slide in the direction you travel; sigils, portraits, names,
 dragons and swords morph from a list into their page; banners sway; leaves fall past the weirwood. Pages load their data
@@ -50,7 +50,7 @@ installs to the home screen, and shares with a proper preview card.
 |---|---|
 | App | React 19, TypeScript (strict), Vite, React Router (data router with loaders), TanStack Query |
 | Design | Tailwind CSS v4, Cinzel / Cinzel Decorative / EB Garamond, `motion`, View Transitions API, `lucide-react` |
-| Data | Supabase (Postgres) — 13 tables, RLS on, no public access |
+| Data | Supabase (Postgres) - 13 tables, RLS on, no public access |
 | Server | One Cloudflare Pages Function: a read-only proxy that holds the Supabase secret key |
 | Hosting | Cloudflare Pages at `weirwood.tomerchermesh.com`, deployed from `main` |
 | Quality | Vitest + Testing Library, ESLint, CI on every push, a GitHub release on every push to `main` |
@@ -104,7 +104,7 @@ Years are integers on the AC calendar (negative = BC). What is still missing is 
 
 - **Facts** were gathered with the help of [A Wiki of Ice and Fire](https://awoiaf.westeros.org) (CC BY-SA 3.0). Every
   record links back to its wiki page. Summaries are written for Weirwood.
-- **House arms** are fan-drawn SVGs by the wiki's heraldry artists, used under CC BY-SA 3.0 —
+- **House arms** are fan-drawn SVGs by the wiki's heraldry artists, used under CC BY-SA 3.0 - 
   see [public/sigils/ATTRIBUTION.md](public/sigils/ATTRIBUTION.md).
 - **Fonts**: Cinzel, Cinzel Decorative and EB Garamond (SIL Open Font License).
 - **Character portraits** are placeholders until book-accurate art with a suitable licence is available.
@@ -115,5 +115,5 @@ trademarks of Home Box Office, Inc. Weirwood is not affiliated with either.
 
 ## License
 
-Copyright © 2026 Tomer Chermesh. All rights reserved, except third-party material, which keeps its own licence —
+Copyright © 2026 Tomer Chermesh. All rights reserved, except third-party material, which keeps its own licence - 
 see [LICENSE](LICENSE).

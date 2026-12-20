@@ -56,8 +56,8 @@ export const HomePage: React.FC = () => {
               />
             </h1>
             <p className="mt-5 max-w-xl text-xl text-muted-foreground">
-              The heart trees remember everything. Walk twelve thousand years of Westeros — from the Dawn Age to the War of the
-              Five Kings — through its great houses, its people, its dragons and its blades.
+              The heart trees remember everything. Walk twelve thousand years of Westeros - from the Dawn Age to the War of the
+              Five Kings - through its great houses, its people, its dragons and its blades.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -124,7 +124,7 @@ export const HomePage: React.FC = () => {
           {stats.map((s) => (
             <Link key={s.label} to={s.to} className="rounded-lg p-2 outline-none hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring/50">
               <dt className="small-caps font-display text-sm text-muted-foreground">{s.label}</dt>
-              <dd className="mt-1 font-decorative text-4xl text-ink">{s.value ?? '—'}</dd>
+              <dd className="mt-1 font-decorative text-4xl text-ink">{s.value ?? '-'}</dd>
             </Link>
           ))}
         </dl>

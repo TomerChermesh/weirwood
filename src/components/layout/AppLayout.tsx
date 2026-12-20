@@ -12,7 +12,7 @@ import { cn } from '@/utils/cn'
 import { isLinkNavigation } from '@/utils/navigation'
 
 const Brand: React.FC = () => (
-  <Link to="/" className="group flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50" aria-label="Weirwood — home">
+  <Link to="/" className="group flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50" aria-label="Weirwood - home">
     <img
       src="/logo-96.webp"
       srcSet="/logo-96.webp 1x, /logo-192.webp 2x"

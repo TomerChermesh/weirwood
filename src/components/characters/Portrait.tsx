@@ -44,7 +44,7 @@ export const Portrait: React.FC<PortraitProps> = ({ character, size = 'md', clas
     ) : (
       <>
         <svg viewBox="0 0 60 80" className="absolute inset-x-0 bottom-0 w-full text-[#1a140f]/80" aria-hidden>
-          {/* Generic hooded figure — an original placeholder, not a likeness of any character. */}
+          {/* Generic hooded figure - an original placeholder, not a likeness of any character. */}
           <path
             fill="currentColor"
             d="M30 14c-9 0-15 7-15 17 0 5 1.5 9 4 12-8 3-14 9-16 17l-1 20h56l-1-20c-2-8-8-14-16-17 2.5-3 4-7 4-12 0-10-6-17-15-17z"

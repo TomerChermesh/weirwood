@@ -40,7 +40,7 @@ ERAS = [
     ('reign-of-the-old-king', 'The Reign of the Old King', 37, 103,
      'Aenys the weak and Maegor the Cruel give way to Jaehaerys the Conciliator and Good Queen Alysanne, whose long peace builds roads, laws and the realm itself.'),
     ('dance-of-the-dragons', 'The Dance of the Dragons', 103, 131,
-     'Viserys I\'s golden reign leaves two heirs — his daughter Rhaenyra and his son Aegon. Their civil war sets dragon against dragon and ends with most of the dragons dead.'),
+     'Viserys I\'s golden reign leaves two heirs - his daughter Rhaenyra and his son Aegon. Their civil war sets dragon against dragon and ends with most of the dragons dead.'),
     ('dragonless-kings', 'The Dragonless Kings', 131, 196,
      'A broken dynasty rules without dragons: the boy king Aegon III, Daeron the Young Dragon\'s conquest of Dorne, Baelor the Blessed\'s piety and Aegon the Unworthy\'s legitimised bastards.'),
     ('blackfyre-rebellions', 'The Blackfyre Rebellions', 196, 260,
@@ -64,7 +64,7 @@ REGIONS = [
     ('the-stormlands', 'The Stormlands', "Storm's End", 'Rain-lashed coast and deep forest between the Reach and the narrow sea, seat of the Storm Kings and later of House Baratheon.'),
     ('dorne', 'Dorne', 'Sunspear', 'The sun-baked south, never conquered by dragons. Rhoynish customs give women equal inheritance; the Martells rule as princes.'),
     ('the-crownlands', 'The Crownlands', "King's Landing", 'The lands around Blackwater Bay held directly by the crown, with King\'s Landing, Dragonstone and the islands of the narrow sea.'),
-    ('beyond-the-wall', 'Beyond the Wall', None, 'The haunted forest, the Frostfangs and the Lands of Always Winter: home of the free folk, giants, the children of the forest — and the Others.'),
+    ('beyond-the-wall', 'Beyond the Wall', None, 'The haunted forest, the Frostfangs and the Lands of Always Winter: home of the free folk, giants, the children of the forest - and the Others.'),
     ('essos', 'Essos', None, 'The great eastern continent: the Free Cities, the Dothraki sea, Slaver\'s Bay and the ruins of the Valyrian Freehold.'),
     ('valyria', 'Valyria', None, 'The smoking ruin of the dragonlord Freehold, destroyed in the Doom about a century before the Conquest.'),
     ('sothoryos', 'Sothoryos', None, 'The jungle continent south of the Summer Sea, largely unexplored and deadly to those who try.'),
@@ -149,7 +149,7 @@ SHEET_NAME_FIX = {
 }
 
 # ---- dragons -------------------------------------------------------------------------------------------------
-# Dragons the crawl missed (legends) — slug, name, colours, hatched, died, death place, wiki page, summary
+# Dragons the crawl missed (legends) - slug, name, colours, hatched, died, death place, wiki page, summary
 EXTRA_DRAGONS = [
     ('nagga', 'Nagga', None, None, None, 'Old Wyk', 'Nagga',
      'A sea dragon of ironborn legend from the Age of Heroes, said to have been slain by the Grey King. Her great bones are claimed to form the Grey King\'s Hall on Old Wyk, where the Kingsmoot meets.'),
@@ -189,7 +189,7 @@ DRAGON_SUMMARIES = {
     'Grey Ghost': 'A shy, smoke-pale wild dragon of Dragonstone who fed on fish and was killed by Sunfyre.',
     'Tessarion': 'The Blue Queen, ridden by young Daeron the Daring, who fell at the Second Battle of Tumbleton.',
     'Moondancer': 'A slender pale green dragon ridden by Baela Targaryen, killed fighting Sunfyre over Dragonstone.',
-    'Arrax': 'Prince Lucerys Velaryon\'s young dragon, torn apart by Vhagar over Shipbreaker Bay — the first dragon to die in the Dance.',
+    'Arrax': 'Prince Lucerys Velaryon\'s young dragon, torn apart by Vhagar over Shipbreaker Bay - the first dragon to die in the Dance.',
     'Vermax': 'Jacaerys Velaryon\'s dragon, brought down in the Battle of the Gullet.',
     'Stormcloud': 'The young dragon of Aegon III, who carried the boy out of the Battle of the Gullet and died of his wounds.',
     'Quicksilver': 'King Aenys I\'s dragon, later ridden by his son Aegon, whom Maegor killed on Balerion at the Gods Eye.',
