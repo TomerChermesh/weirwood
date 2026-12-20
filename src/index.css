@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource/cinzel/400.css';
+@import '@fontsource/cinzel/600.css';
+@import '@fontsource/cinzel/700.css';
+@import '@fontsource/cinzel-decorative/700.css';
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/400-italic.css';
+@import '@fontsource/eb-garamond/500.css';
+@import '@fontsource/eb-garamond/600.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-serif: 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-display: 'Cinzel', 'Trajan Pro', 'EB Garamond', Georgia, serif;
+  --font-decorative: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-weirwood: var(--weirwood);
+  --color-bark: var(--bark);
+  --color-ink: var(--ink);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+/* Light: a maester's ledger — parchment, iron-gall ink, weirwood red, old gold. */
+:root {
+  --radius: 0.375rem;
+  --background: #efe4cc;
+  --foreground: #2a2118;
+  --card: #f6eedb;
+  --card-foreground: #2a2118;
+  --popover: #f8f1e1;
+  --popover-foreground: #2a2118;
+  --primary: #8e1b1b;
+  --primary-foreground: #f8f1e1;
+  --secondary: #e4d6b8;
+  --secondary-foreground: #2a2118;
+  --muted: #e8dcc1;
+  --muted-foreground: #6b5a45;
+  --accent: #ead7ad;
+  --accent-foreground: #5a3d12;
+  --destructive: #a61b1b;
+  --border: #cdb98f;
+  --input: #c4ad80;
+  --ring: #8e1b1b;
+  --gold: #a07a32;
+  --weirwood: #b3261e;
+  --bark: #ece6da;
+  --ink: #1b1510;
+  --paper-grain: 0.055;
+}
+
+/* Dark: the Wall at night — black wool, ice, embers. */
+.dark {
+  --background: #121010;
+  --foreground: #e9dfcb;
+  --card: #1b1716;
+  --card-foreground: #e9dfcb;
+  --popover: #1f1a18;
+  --popover-foreground: #e9dfcb;
+  --primary: #c8432f;
+  --primary-foreground: #fff7ea;
+  --secondary: #2a2321;
+  --secondary-foreground: #e9dfcb;
+  --muted: #241e1c;
+  --muted-foreground: #a8977f;
+  --accent: #33281d;
+  --accent-foreground: #e8c77e;
+  --destructive: #e0533e;
+  --border: #3b302a;
+  --input: #4a3c33;
+  --ring: #c8432f;
+  --gold: #c9a45c;
+  --weirwood: #d2402f;
+  --bark: #d9d3c7;
+  --ink: #f3ead8;
+  --paper-grain: 0.03;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background font-serif text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: 'liga', 'onum';
+    background-image:
+      radial-gradient(ellipse at top, transparent 40%, color-mix(in oklab, var(--ink) 10%, transparent) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    background-blend-mode: normal, multiply;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-wide text-ink;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--weirwood) 30%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* An illuminated drop cap for the first paragraph of a chronicle entry. */
+  .drop-cap::first-letter {
+    @apply font-decorative text-primary;
+    float: left;
+    font-size: 3.4em;
+    line-height: 0.85;
+    padding: 0.08em 0.12em 0 0;
+  }
+
+  .parchment {
+    @apply bg-card text-card-foreground;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--gold) 35%, transparent),
+      inset 0 0 40px color-mix(in oklab, var(--ink) 8%, transparent),
+      0 1px 2px color-mix(in oklab, var(--ink) 12%, transparent),
+      0 8px 24px -12px color-mix(in oklab, var(--ink) 30%, transparent);
+  }
+
+  .small-caps {
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+  }
+}
