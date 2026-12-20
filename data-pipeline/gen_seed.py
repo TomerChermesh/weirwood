@@ -48,7 +48,7 @@ write('houses', [{
     'region_slug': h['region'], 'is_great': h['is_great'], 'is_royal': h['is_royal'], 'is_extinct': h['is_extinct'],
     'religion': h['religion'], 'culture': h['culture'], 'founded': h['founded'], 'founder_slug': cslug.get(h['founder']),
     'overlord_slug': hslug.get(h['overlord']), 'cadet_of_slug': hslug.get(h['cadet_of']), 'titles': h['titles'],
-    'ancestral_weapon': h['ancestral_weapon'], 'summary': None, 'sigil_image_url': h['sigil_image'], 'wiki_url': h['wiki_url'],
+    'ancestral_weapon': h['ancestral_weapon'], 'summary': h.get('summary'), 'sigil_image_url': h['sigil_image'], 'wiki_url': h['wiki_url'],
     'sources': h['sources'], 'notes': (f"Died out: {h['died_out']}" if h['died_out'] else None), 'legacy_sheet_id': h['legacy_sheet_id'],
 } for h in houses.values()])
 
@@ -60,7 +60,7 @@ write('characters', [{
     'is_bastard': c['is_bastard'], 'is_pov': c['is_pov'], 'titles': c['titles'], 'tv_only_titles': c['tv_only_titles'],
     'sword_slug': c['sword'], 'birth_year': c['birth_year'], 'birth_year_approx': c['birth_year_approx'], 'birth_place': c['birth_place'],
     'death_year': c['death_year'], 'death_year_approx': c['death_year_approx'], 'death_place': c['death_place'],
-    'is_alive_in_books': c['is_alive_in_books'], 'summary': None, 'portrait_url': None, 'wiki_url': c['wiki_url'],
+    'is_alive_in_books': c['is_alive_in_books'], 'summary': c.get('summary'), 'portrait_url': None, 'wiki_url': c['wiki_url'],
     'book_appearances': c['book_appearances'], 'sources': c['sources'], 'canon': c['canon'], 'notes': c['notes'],
     'legacy_sheet_id': c['legacy_sheet_id'],
 } for c in chars.values()])

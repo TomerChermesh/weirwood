@@ -129,6 +129,15 @@ NOTES = {
 # Characters that exist only in the TV series and were in the original sheet.
 TV_ONLY_CHARACTERS = {'Alton Lannister'}
 
+# Names used in this file's lists → the wiki page title they live under.
+CURATED_ALIASES = {
+    'Brienne of Tarth': 'Brienne Tarth',
+    'Ramsay Bolton': 'Ramsay Snow',
+    'Aemon Targaryen': 'Aemon Targaryen (son of Maekar I)',
+    'Daemon Blackfyre': 'Daemon I Blackfyre',
+    'Tormund Giantsbane': 'Tormund',
+}
+
 # Sheet name → wiki page title where they differ.
 SHEET_NAME_FIX = {
     'Meestre Pycelle': 'Pycelle', "Jaeqen H'ghar": "Jaqen H'ghar", 'Jaharys II Targaryen': 'Jaehaerys II Targaryen',

@@ -10,8 +10,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from curated import ERAS, NOTES, REGIONS, SHEET_NAME_FIX, SOURCES, SWORDS, TV_ONLY_CHARACTERS, TV_ONLY_TITLES  # noqa: E402
+from curated import CURATED_ALIASES, ERAS, NOTES, REGIONS, SHEET_NAME_FIX, SOURCES, SWORDS, TV_ONLY_CHARACTERS, TV_ONLY_TITLES  # noqa: E402
 from events_curated import EVENTS  # noqa: E402
+from summaries import CHARACTERS as CHARACTER_SUMMARIES, HOUSES as HOUSE_SUMMARIES  # noqa: E402
 from wiki import books, links, page_name, parse_infobox, parse_year, refs, slugify, split_lines, strip_markup  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent / 'work'
@@ -34,6 +35,7 @@ for title, p in pages.items():
 def canon(t):
     if not t:
         return None
+    t = CURATED_ALIASES.get(t, t)
     t = t.replace('_', ' ').strip()
     t = t[0].upper() + t[1:]
     return alias.get(t, t if t in pages else None)
@@ -192,6 +194,7 @@ for title, (kind, params, p) in parsed.items():
         'wiki_url': wiki_url(title),
         'sources': sorted(set(refs(p['infobox'])))[:12],
         'legacy_sheet_id': int(sheet['id']) if sheet else None,
+        'summary': HOUSE_SUMMARIES.get(title),
     }
 
 # sheet houses with no wiki page
@@ -206,7 +209,7 @@ for r in sheet_houses:
         'seat_location': None, 'region': SHEET_REGION.get(r['region']), 'is_great': r['is_great'] == 'TRUE', 'is_royal': False,
         'is_extinct': False, 'religion': r['religion'], 'culture': None, 'founded': None, 'founder': None, 'overlord': None,
         'cadets': [], 'titles': [], 'ancestral_weapon': None, 'died_out': None, 'sigil_file': None, 'wiki_url': None, 'sources': [],
-        'legacy_sheet_id': int(r['id']),
+        'legacy_sheet_id': int(r['id']), 'summary': None,
     }
 
 cadet_of = {}
@@ -311,6 +314,7 @@ for title, (kind, params, p) in parsed.items():
         'sources': sorted(set(refs(p['infobox'])))[:20],
         'wiki_url': wiki_url(title),
         'canon': 'books',
+        'summary': CHARACTER_SUMMARIES.get(title),
         'notes': NOTES.get(title),
         'legacy_sheet_id': None,
         'sword': None,
@@ -355,7 +359,7 @@ for r in unmatched_sheet:
             'tv_only_titles': [], 'birth_year': None, 'birth_year_approx': False, 'birth_place': None, 'death_year': None, 'death_year_approx': False,
             'death_place': None, 'is_alive_in_books': None, 'book_appearances': [], 'tv_series': True, 'sources': ['GOT_TV'], 'wiki_url': None,
             'canon': 'tv_only' if r['name'] in TV_ONLY_CHARACTERS else 'books_disputed', 'notes': 'Only in the TV series; not found in the books.' if r['name'] in TV_ONLY_CHARACTERS else 'From the original sheet; not yet matched to a book source.',
-            'legacy_sheet_id': int(r['id']), 'sword': None,
+            'legacy_sheet_id': int(r['id']), 'sword': None, 'summary': None,
         }
 
 for c in chars.values():
@@ -473,12 +477,11 @@ for title, (kind, params, p) in parsed.items():
     for side in range(1, 9):
         for t in links(params.get(f'combatant{side}', '')) + links(params.get(f'commander{side}', '')):
             ct = canon(t)
-            if ct in houses and ct not in ev['houses']:
-                ev['houses'].append(ct)
-                ev.setdefault('sides', {})[ct] = side
-            elif ct in chars and ct not in ev['characters']:
-                ev['characters'].append(ct)
-                ev.setdefault('sides', {})[ct] = side
+            if ct in houses or ct in chars:
+                bucket = ev['houses'] if ct in houses else ev['characters']
+                if ct not in bucket:
+                    bucket.append(ct)
+                ev.setdefault('sides', {}).setdefault(ct, side)
         # House sigils in battleboxes are files named "House X.svg": infer houses from them too.
         for f in re.findall(r'File:(House [^|\]]+?)\.svg', params.get(f'combatant{side}', '') + params.get(f'commander{side}', '')):
             ct = canon(f)
