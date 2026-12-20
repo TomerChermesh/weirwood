@@ -223,3 +223,25 @@ DRAGON_COLOURS = {
     'Viserion': 'Cream and gold',
     'Last dragon': 'Green, small and sickly',
 }
+
+
+# Portraits made for Weirwood (AI-generated for the project, owned by Tomer Chermesh; see LICENSE).
+# File names from the artist that differ from our slugs.
+PORTRAIT_FILE_ALIASES = {
+    'brienne-of-tarth': 'brienne-tarth',
+    'robert-baratheon': 'robert-i-baratheon',
+}
+# Face centre (x, y) in the 864x1152 original, used to crop head and shoulders for the small frames.
+PORTRAIT_FACES = {
+    'arya-stark': (331, 317),
+    'brienne-tarth': (447, 288),
+    'cersei-lannister': (418, 317),
+    'daenerys-targaryen': (418, 317),
+    'eddard-stark': (403, 317),
+    'jaime-lannister': (418, 302),
+    'robert-i-baratheon': (250, 331),
+    'sansa-stark': (317, 317),
+    'stannis-baratheon': (418, 288),
+    'tyrion-lannister': (403, 389),
+    'tywin-lannister': (403, 317),
+}

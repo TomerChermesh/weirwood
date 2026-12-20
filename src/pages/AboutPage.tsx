@@ -61,7 +61,8 @@ export const AboutPage: React.FC = () => {
             Baratheon), used under CC BY-SA 3.0. The full per-file list is in <code>public/sigils/ATTRIBUTION.md</code> in the source code.
           </li>
           <li>
-            Character portraits are placeholders. Book-accurate portraits will be added only where the artist&rsquo;s licence allows it.
+            Character portraits were painted for Weirwood with AI image tools, following the books&rsquo; descriptions rather than the
+            TV series, and belong to the project. Characters without one show a placeholder.
           </li>
           <li>The Weirwood emblem belongs to the project. The sword and dragon drawings are original illustrations made for it.</li>
         </ul>

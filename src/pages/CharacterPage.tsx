@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import type * as React from 'react'
 import { useParams } from 'react-router-dom'
 import { Portrait } from '@/components/characters/Portrait'
+import { PortraitPainting } from '@/components/characters/PortraitPainting'
 import { Ornament } from '@/components/decor/Ornament'
 import { CanonBadge, CharacterChip, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
 import { EventCard } from '@/components/timeline/EventCard'
@@ -127,6 +128,7 @@ export const CharacterPage: React.FC = () => {
         </div>
 
         <aside className="space-y-8">
+          <PortraitPainting name={c.name} portraitUrl={c.portrait_url} />
           <Card className="p-5">
             <FactList
               facts={[

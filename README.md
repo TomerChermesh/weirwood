@@ -107,7 +107,8 @@ Years are integers on the AC calendar (negative = BC). What is still missing is 
 - **House arms** are fan-drawn SVGs by the wiki's heraldry artists, used under CC BY-SA 3.0 - 
   see [public/sigils/ATTRIBUTION.md](public/sigils/ATTRIBUTION.md).
 - **Fonts**: Cinzel, Cinzel Decorative and EB Garamond (SIL Open Font License).
-- **Character portraits** are placeholders until book-accurate art with a suitable licence is available.
+- **Character portraits** were painted for Weirwood with AI image tools, from the books' descriptions, and belong to the
+  project. Characters without one show a placeholder.
 - The Weirwood logo, wordmark and the dragon and sword illustrations belong to the project.
 
 *A Song of Ice and Fire* and everything in it belong to George R. R. Martin. Game of Thrones and House of the Dragon are
