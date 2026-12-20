@@ -77,7 +77,7 @@ export const SwordsPage: React.FC = () => {
                       {s.is_valyrian_steel ? <Badge variant="gold">Valyrian steel</Badge> : <Badge variant="muted">Castle-forged / other</Badge>}
                       <CanonBadge canon={s.canon} />
                     </div>
-                    {s.summary && <p className="mt-2 line-clamp-4 text-muted-foreground">{s.summary}</p>}
+                    {s.summary && <p className="mt-2 text-muted-foreground">{s.summary}</p>}
                   </Card>
                 </Link>
               </motion.div>

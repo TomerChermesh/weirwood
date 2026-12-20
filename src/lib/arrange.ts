@@ -67,5 +67,15 @@ export const limitSections = <T>(sections: Section<T>[], limit: number): Section
   return out
 }
 
+/** How many items must be shown so that section `key` appears in full (for jumping past the paging limit). */
+export const countThrough = <T>(sections: Section<T>[], key: string): number => {
+  let total = 0
+  for (const s of sections) {
+    total += s.items.length
+    if (s.key === key) return total
+  }
+  return total
+}
+
 /** URL-safe id for a section anchor, e.g. "section-the-north". */
 export const sectionId = (key: string): string => `section-${key.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other'}`

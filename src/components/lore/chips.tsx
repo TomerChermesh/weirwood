@@ -43,8 +43,8 @@ export const CharacterChip: React.FC<CharacterChipProps> = ({ character, note, c
   >
     <Portrait character={character} size="sm" transitionName={morph ? transitionName('portrait', character.slug) : undefined} />
     <span className="min-w-0">
-      <span className="block truncate font-display font-semibold text-ink group-hover:text-primary">{character.name}</span>
-      <span className="block truncate text-sm text-muted-foreground">
+      <span className="block font-display font-semibold text-ink group-hover:text-primary">{character.name}</span>
+      <span className="block text-sm text-muted-foreground">
         {note ??
           lifespanLabel(character.birth_year, character.death_year, {
             birthApprox: character.birth_year_approx,

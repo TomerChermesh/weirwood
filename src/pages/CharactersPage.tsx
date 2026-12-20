@@ -13,7 +13,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
 import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useCharacters, useEras, useHouses } from '@/hooks/use-lore'
-import { limitSections } from '@/lib/arrange'
+import { countThrough, limitSections } from '@/lib/arrange'
 import { CHARACTER_ARRANGEMENTS, type CharacterArrangement, type CharacterScope, arrangeCharacters, filterCharacters } from '@/lib/characters'
 import { transitionName } from '@/lib/navigation'
 import { lifespanLabel } from '@/lib/years'
@@ -113,6 +113,7 @@ export const CharactersPage: React.FC = () => {
         <>
           {sectioned && (
             <SectionJumpBar
+              onJump={(key) => setLimit((l) => Math.max(l, countThrough(sections, key) + PAGE))}
               sections={sections}
               className={arrangement === 'house' ? 'mt-6 max-h-28 overflow-y-auto' : 'sticky top-16 z-20 mt-6 -mx-1 bg-background/85 py-2 backdrop-blur'}
             />
@@ -130,13 +131,13 @@ export const CharactersPage: React.FC = () => {
                   <Card className="flex h-full items-center gap-4 p-4 transition-transform group-hover:-translate-y-0.5">
                     <Portrait character={c} size="md" className="w-16" transitionName={transitionName('portrait', c.slug)} />
                     <div className="min-w-0 flex-1">
-                      <h3 className="truncate text-lg leading-tight group-hover:text-primary" style={{ viewTransitionName: transitionName('character-name', c.slug) }}>
+                      <h3 className="text-lg leading-tight group-hover:text-primary" style={{ viewTransitionName: transitionName('character-name', c.slug) }}>
                         {c.name}
                       </h3>
                       <p className="text-sm text-muted-foreground">
                         {lifespanLabel(c.birth_year, c.death_year, { birthApprox: c.birth_year_approx, deathApprox: c.death_year_approx })}
                       </p>
-                      {c.titles[0] && <p className="mt-0.5 truncate text-sm italic">{c.titles[0]}</p>}
+                      {c.titles[0] && <p className="mt-0.5 text-sm italic">{c.titles[0]}</p>}
                       <div className="mt-1.5 flex flex-wrap gap-1">
                         {c.is_pov && <Badge variant="gold">POV</Badge>}
                         {c.is_westeros_monarch && <Badge>Monarch</Badge>}

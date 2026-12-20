@@ -21,7 +21,7 @@ export const SectionedList = <T,>({ sections, showHeadings, getKey, renderItem, 
   return (
     <div className="space-y-12">
       {sections.map((section) => (
-        <section key={section.key} id={sectionId(section.key)} aria-label={showHeadings ? section.label : undefined} className="scroll-mt-40">
+        <section key={section.key} id={sectionId(section.key)} aria-label={showHeadings ? section.label : undefined} tabIndex={-1} className="scroll-mt-40 outline-none">
           {showHeadings && (
             <motion.header
               initial={reduced ? false : { opacity: 0, x: -12 }}
@@ -45,15 +45,47 @@ export const SectionedList = <T,>({ sections, showHeadings, getKey, renderItem, 
   )
 }
 
+const scrollToSection = (id: string, bar: HTMLElement | null, smooth: boolean, tries = 30) => {
+  const target = document.getElementById(id)
+  if (!target) {
+    // The section may only render after the list grows (paging), so try again on the next frames.
+    if (tries > 0) requestAnimationFrame(() => scrollToSection(id, bar, smooth, tries - 1))
+    return
+  }
+  // Where the sticky bar will sit once scrolled, not where it is now (it may not be stuck yet).
+  const stuckTop = bar ? Number.parseFloat(getComputedStyle(bar).top) || 0 : 0
+  const offset = stuckTop + (bar?.offsetHeight ?? 0) + 16
+  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: smooth ? 'smooth' : 'auto' })
+  window.history.replaceState(window.history.state, '', `#${id}`)
+  target.focus({ preventScroll: true })
+}
+
+export interface SectionJumpBarProps<T> {
+  sections: Section<T>[]
+  className?: string
+  label?: string
+  /** Called before scrolling, so the page can show more items when the section is past the paging limit. */
+  onJump?: (key: string) => void
+}
+
 /** Sticky jump bar of section shortcuts (letters, regions…). Hidden when there is only one section. */
-export const SectionJumpBar = <T,>({ sections, className, label = 'Jump to' }: { sections: Section<T>[]; className?: string; label?: string }) => {
+export const SectionJumpBar = <T,>({ sections, className, label = 'Jump to', onJump }: SectionJumpBarProps<T>) => {
+  const reduced = usePrefersReducedMotion()
   if (sections.length < 2) return null
+  const jump = (event: React.MouseEvent<HTMLAnchorElement>, key: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    onJump?.(key)
+    const bar = event.currentTarget.closest('nav')
+    requestAnimationFrame(() => scrollToSection(sectionId(key), bar, !reduced))
+  }
   return (
     <nav aria-label={label} className={cn('flex flex-wrap gap-1', className)}>
       {sections.map((s) => (
         <a
           key={s.key}
           href={`#${sectionId(s.key)}`}
+          onClick={(e) => jump(e, s.key)}
           className={cn(
             'rounded-md border border-transparent px-2 py-1 font-display text-xs font-semibold text-muted-foreground transition-colors hover:border-gold/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none',
             s.label.length <= 1 && 'min-w-8 text-center text-sm',

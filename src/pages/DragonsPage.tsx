@@ -68,7 +68,7 @@ export const DragonsPage: React.FC = () => {
                     <div className="min-w-0">
                       <h3 className="text-xl group-hover:text-primary">{d.name}</h3>
                       <p className="text-sm text-muted-foreground">{formatSpan({ start: d.hatched_year, end: d.death_year })}</p>
-                      <p className="mt-1 line-clamp-2 text-sm italic">{d.colors ?? 'Colours not described in the books'}</p>
+                      <p className="mt-1 text-sm italic">{d.colors ?? 'Colours not described in the books'}</p>
                     </div>
                   </Card>
                 </Link>

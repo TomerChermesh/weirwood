@@ -112,7 +112,7 @@ export const HomePage: React.FC = () => {
                     {formatSpan({ start: era.start_year, end: era.end_year }, (era.start_year ?? 0) < -2000)}
                   </p>
                   <h3 className="mt-1 text-xl">{era.name}</h3>
-                  <p className="mt-2 line-clamp-3 text-muted-foreground">{era.summary}</p>
+                  <p className="mt-2 text-muted-foreground">{era.summary}</p>
                 </Card>
               </Link>
             </motion.li>

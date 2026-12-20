@@ -1,4 +1,4 @@
-import { alphabetSections, byName, initialOf, limitSections, sectionBy, sectionId, sortName } from './arrange'
+import { alphabetSections, byName, countThrough, initialOf, limitSections, sectionBy, sectionId, sortName } from './arrange'
 
 const named = (...names: string[]) => names.map((name, id) => ({ id, name }))
 
@@ -56,5 +56,21 @@ describe('sectionId', () => {
   it('slugifies keys', () => {
     expect(sectionId('The North')).toBe('section-the-north')
     expect(sectionId('#')).toBe('section-other')
+  })
+})
+
+describe('countThrough', () => {
+  const sections = [
+    { key: 'a', label: 'a', items: [1, 2] },
+    { key: 'b', label: 'b', items: [3, 4, 5] },
+    { key: 'c', label: 'c', items: [6] },
+  ]
+  it('counts every item up to the end of the section', () => {
+    expect(countThrough(sections, 'a')).toBe(2)
+    expect(countThrough(sections, 'b')).toBe(5)
+    expect(countThrough(sections, 'c')).toBe(6)
+  })
+  it('falls back to everything for an unknown key', () => {
+    expect(countThrough(sections, 'z')).toBe(6)
   })
 })
