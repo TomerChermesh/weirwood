@@ -28,7 +28,8 @@ const Brand: React.FC = () => (
       alt=""
       width={142}
       height={28}
-      className="wordmark hidden h-7 w-auto sm:block"
+      // The letters sit above the flourish, so nudge the image down to line the letters up with the emblem's centre.
+      className="wordmark hidden h-7 w-auto translate-y-[4px] sm:block"
     />
   </Link>
 )
