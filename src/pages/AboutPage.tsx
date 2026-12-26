@@ -1,9 +1,14 @@
+import { useEffect } from 'react'
 import type * as React from 'react'
+import { useLocation } from 'react-router-dom'
 import { SectionHeading } from '@/components/decor/Ornament'
+import { BuyMeACoffee } from '@/components/layout/BuyMeACoffee'
 import { PageContainer } from '@/components/lore/chips'
 import { Card } from '@/components/ui/misc'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useSources } from '@/hooks/use-lore'
+import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
+import { scrollToId } from '@/utils/scroll'
 
 const ExternalLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
@@ -14,10 +19,17 @@ const ExternalLink: React.FC<{ href: string; children: React.ReactNode }> = ({ h
 export const AboutPage: React.FC = () => {
   useDocumentTitle('About')
   const sources = useSources()
+  const { hash } = useLocation()
+  const reduced = usePrefersReducedMotion()
+
+  // Links such as /about#credits land on their section once the page has its content (DOM only, no state).
+  useEffect(() => {
+    if (hash && sources.isSuccess) scrollToId(hash.slice(1), { smooth: !reduced })
+  }, [hash, sources.isSuccess, reduced])
 
   return (
     <PageContainer className="max-w-3xl">
-      <SectionHeading as="h1" eyebrow="About this chronicle" title="Of Maesters and Sources" />
+      <SectionHeading as="h1" title="About Weirwood" />
 
       <div className="mt-10 space-y-6 text-lg">
         <p className="drop-cap">
@@ -30,8 +42,8 @@ export const AboutPage: React.FC = () => {
         <p>
           The books are the source of truth: the five novels of <i>A Song of Ice and Fire</i>, the Tales of Dunk and Egg,{' '}
           <i>Fire &amp; Blood</i>, <i>The World of Ice &amp; Fire</i> and the novellas. The TV series are a secondary source. Anything that
-          exists only on screen is marked <b>TV only</b> and kept apart from book facts. Where the maesters themselves disagree, dates are
-          marked &ldquo;c.&rdquo; (circa).
+          exists only on screen is marked <b>TV only</b> and kept apart from book facts. Where a date is uncertain, it is marked
+          &ldquo;c.&rdquo; (circa).
         </p>
 
         <h2 className="pt-4 text-2xl">The works</h2>
@@ -61,8 +73,8 @@ export const AboutPage: React.FC = () => {
             Baratheon), used under CC BY-SA 3.0. The full per-file list is in <code>public/sigils/ATTRIBUTION.md</code> in the source code.
           </li>
           <li>
-            Character portraits were painted for Weirwood with AI image tools, following the books&rsquo; descriptions rather than the
-            TV series, and belong to the project. Characters without one show a placeholder.
+            Character portraits are AI-generated for Weirwood. They follow the books&rsquo; descriptions, not the TV series, and belong to
+            the project. Characters without one show a placeholder.
           </li>
           <li>The Weirwood emblem belongs to the project. The sword and dragon drawings are original illustrations made for it.</li>
         </ul>
@@ -70,6 +82,14 @@ export const AboutPage: React.FC = () => {
           A Song of Ice and Fire and all related names are the property of George R. R. Martin. Game of Thrones and House of the Dragon are
           trademarks of Home Box Office, Inc. This site is not affiliated with either.
         </p>
+
+        <h2 id="support" className="scroll-mt-24 pt-4 text-2xl">
+          Support Weirwood
+        </h2>
+        <p>
+          Weirwood is made by Tomer Chermesh. It is free and has no ads. If you enjoy it, you can buy him a coffee.
+        </p>
+        <BuyMeACoffee />
       </div>
     </PageContainer>
   )

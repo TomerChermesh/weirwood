@@ -70,9 +70,8 @@ export const CharactersPage: React.FC = () => {
     <PageContainer>
       <SectionHeading
         as="h1"
-        eyebrow="The dramatis personae"
         title="Characters"
-        description="Kings and queens, knights and maesters, bastards and broken things - with their dates as the books record them."
+        description="The people of the books, with their birth and death years, families, titles and the books they appear in."
       />
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -108,7 +107,7 @@ export const CharactersPage: React.FC = () => {
       ) : characters.isPending ? (
         <LoadingState variant="grid" className="mt-10" />
       ) : list.length === 0 ? (
-        <EmptyState className="mt-10" title="No one by that name" message="Perhaps they were only ever a rumour in a tavern." />
+        <EmptyState className="mt-10" title="No characters match" message="Check the spelling, or search by title." />
       ) : (
         <>
           {sectioned && (

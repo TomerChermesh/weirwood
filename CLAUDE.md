@@ -42,6 +42,11 @@ These are Tomer's standards for every project. Follow them on every change.
 - Dark ("night") is the default theme: black stone, ivory `#D8C9AE` (`text-ivory` / `--ink`), weirwood red. The parchment
   theme is optional; the wordmark gets an ink filter there (`.wordmark`).
 - Punctuation: no em dashes (—) anywhere, in UI text, data or docs; use a plain hyphen with spaces (" - ").
+- Copy: plain English that says what is on the page and what to do next. No slogans, in-world riddles or quotes from the
+  books/show as headings; buttons name the action ("Open the timeline"); empty states give the smallest fix. Section
+  headings have no eyebrow label above them, and descriptions are not italic. Never claim numbers or facts without a source.
+- Footer (`SiteFooter`): explore links, project links, sources and art credits (portraits marked AI-generated), copyright
+  and the not-affiliated line. Support goes through `BuyMeACoffee` (`constants/support.ts`), in the footer and on About.
 - Section dividers use `Ornament` (the weirwood between two gold rules).
 - Facts with several values use `FactItems` (one per line, gold lozenge), never comma-joined strings.
 - House members open on `BloodlineExplorer` (key figures, then a chart around one person, `?member=`); the full tree

@@ -56,8 +56,7 @@ export const TimelinePage: React.FC = () => {
     <PageContainer>
       <SectionHeading
         as="h1"
-        eyebrow="The chronicle"
-        title="Timeline of the Known World"
+        title="Timeline"
         description={
           <>
             From the coming of the First Men to the War of the Five Kings.
@@ -105,7 +104,7 @@ export const TimelinePage: React.FC = () => {
       {eras.isPending || events.isPending ? (
         <LoadingState className="mt-10" />
       ) : grouped.length === 0 ? (
-        <EmptyState className="mt-10" title="The maesters have no record of that" message="Try a broader search, or show everything." />
+        <EmptyState className="mt-10" title="No events match" message="Try a shorter search or another house, or choose Everything." />
       ) : (
         <div className="mt-10 grid gap-10 lg:grid-cols-[13rem_1fr]">
           <EraNav variant="rail" eras={shownEras} active={active} onJump={pin} />

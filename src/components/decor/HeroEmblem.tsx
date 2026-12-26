@@ -34,18 +34,21 @@ export const HeroEmblem: React.FC<{ className?: string; leaves?: number }> = ({ 
   return (
     <div className={cn('relative aspect-square', className)}>
       <div className="absolute inset-[8%] rounded-full bg-primary/20 blur-3xl" aria-hidden />
-      <motion.img
-        src="/logo-640.webp"
-        srcSet="/logo-640.webp 640w, /logo-1024.webp 1024w"
-        sizes="(min-width: 1024px) 440px, 80vw"
-        alt="The Weirwood emblem: a pale tree with blood-red leaves inside a ring"
-        width={640}
-        height={640}
-        className="relative size-full drop-shadow-[0_24px_40px_rgb(0_0_0/0.45)]"
-        initial={reduced ? false : { opacity: 0, scale: 0.94, y: 12 }}
-        animate={reduced ? { opacity: 1 } : { opacity: 1, scale: [1, 1.015, 1], y: [0, -6, 0] }}
-        transition={reduced ? undefined : { opacity: { duration: 0.8 }, scale: { duration: 7, repeat: Infinity, ease: 'easeInOut' }, y: { duration: 7, repeat: Infinity, ease: 'easeInOut' } }}
-      />
+      {/* The light-theme filter sits on a wrapper: on the image it would clash with the drop shadow. */}
+      <div className="ornament-tree relative size-full">
+        <motion.img
+          src="/emblem-480.webp"
+          srcSet="/emblem-480.webp 480w, /emblem-900.webp 900w"
+          sizes="(min-width: 1024px) 440px, 80vw"
+          alt="The Weirwood emblem: a pale tree with blood-red leaves inside a ring"
+          width={480}
+          height={543}
+          className="size-full object-contain drop-shadow-[0_24px_40px_rgb(0_0_0/0.45)]"
+          initial={reduced ? false : { opacity: 0, scale: 0.94, y: 12 }}
+          animate={reduced ? { opacity: 1 } : { opacity: 1, scale: [1, 1.015, 1], y: [0, -6, 0] }}
+          transition={reduced ? undefined : { opacity: { duration: 0.8 }, scale: { duration: 7, repeat: Infinity, ease: 'easeInOut' }, y: { duration: 7, repeat: Infinity, ease: 'easeInOut' } }}
+        />
+      </div>
       {!reduced && (
         <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden>
           {drift.map((d) => (

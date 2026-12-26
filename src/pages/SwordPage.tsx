@@ -84,7 +84,7 @@ export const SwordPage: React.FC = () => {
               ))}
             </ol>
           ) : (
-            <p className="text-muted-foreground italic">No wielder is recorded in the chronicle yet.</p>
+            <p className="text-muted-foreground italic">No wielder is recorded.</p>
           )}
         </section>
       </div>

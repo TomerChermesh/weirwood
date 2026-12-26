@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type * as React from 'react'
 import { Outlet, ScrollRestoration, useLocation, useNavigation, useNavigationType } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import { SiteFooter } from '@/components/layout/SiteFooter'
 import { Link, NavLink } from '@/components/ui/link'
 import { NAV_ITEMS } from '@/constants/navigation'
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
@@ -151,29 +152,7 @@ export const AppLayout: React.FC = () => {
         </motion.div>
       </main>
 
-      <footer className="mt-24 border-t border-gold/30 bg-card/40 pb-[env(safe-area-inset-bottom)]">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 text-sm text-muted-foreground sm:px-6 md:grid-cols-[1fr_auto]">
-          <div className="space-y-2">
-            <img src="/wordmark-320.webp" srcSet="/wordmark-320.webp 1x, /wordmark-640.webp 2x" alt="Weirwood" width={160} height={32} className="wordmark mb-3 h-8 w-auto" loading="lazy" />
-            <p>
-              Weirwood is an unofficial fan chronicle of George R. R. Martin&rsquo;s{' '}
-              <i>A Song of Ice and Fire</i>. The books are the canon; material found only in the TV series is marked as such.
-            </p>
-            <p>
-              Facts are drawn from the books with help from{' '}
-              <a className="text-primary underline-offset-4 hover:underline" href="https://awoiaf.westeros.org" target="_blank" rel="noopener noreferrer">
-                A Wiki of Ice and Fire
-              </a>{' '}
-              (CC BY-SA). House arms are fan-drawn by the wiki&rsquo;s heraldry artists and used under CC BY-SA 3.0.{' '}
-              <Link to="/about" className="text-primary underline-offset-4 hover:underline">
-                Credits &amp; sources
-              </Link>
-              .
-            </p>
-          </div>
-          <p className="brand-caps self-end text-xs text-ivory/70">Winter is coming</p>
-        </div>
-      </footer>
+      <SiteFooter />
       <ScrollRestoration />
     </div>
   )

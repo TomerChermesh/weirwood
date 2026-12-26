@@ -109,13 +109,13 @@ export const CharacterPage: React.FC = () => {
             <PeopleList title="Siblings" people={c.siblings} />
             <PeopleList title="Children" people={c.children} />
             {!c.father && !c.mother && !c.spouses.length && !c.siblings.length && !c.children.length && (
-              <p className="text-muted-foreground italic">No family is recorded in the chronicle yet.</p>
+              <p className="text-muted-foreground italic">No family is recorded.</p>
             )}
           </section>
 
           {c.events.length > 0 && (
-            <section aria-label="In the chronicle">
-              <h2 className="mb-4 border-b border-gold/40 pb-2 text-2xl">In the chronicle</h2>
+            <section aria-label="Events">
+              <h2 className="mb-4 border-b border-gold/40 pb-2 text-2xl">Events</h2>
               <ol className="space-y-5">
                 {c.events.map((e) => (
                   <li key={e.id}>

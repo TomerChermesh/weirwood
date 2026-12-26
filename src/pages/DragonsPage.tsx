@@ -32,9 +32,8 @@ export const DragonsPage: React.FC = () => {
     <PageContainer>
       <SectionHeading
         as="h1"
-        eyebrow="Fire made flesh"
-        title="The Dragons"
-        description="From Balerion the Black Dread to Daenerys's three children - the great beasts of House Targaryen, in order of their hatching."
+        title="Dragons"
+        description="The dragons of the books, from Balerion the Black Dread to Daenerys's three, drawn in the colours the books give them, with their riders."
       />
       <div className="mt-10 flex justify-center">
         <Segmented

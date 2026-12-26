@@ -41,9 +41,8 @@ export const SwordsPage: React.FC = () => {
     <PageContainer>
       <SectionHeading
         as="h1"
-        eyebrow="Valyrian steel & storied blades"
-        title="Swords of Legend"
-        description="Fewer than three hundred Valyrian steel blades survive in Westeros. Each has a name, a house, and a history written in blood."
+        title="Swords"
+        description="Named swords from the books, most of them Valyrian steel, with the houses that held them and everyone who wielded them."
       />
       <div className="mt-10 flex justify-center">
         <Segmented
@@ -74,7 +73,7 @@ export const SwordsPage: React.FC = () => {
                     <SwordGlyph slug={s.slug} valyrian={s.is_valyrian_steel} className="rounded-xl bg-[radial-gradient(closest-side,rgb(216_201_174/0.16),transparent)] h-14 w-full" style={{ viewTransitionName: transitionName('sword', s.slug) }} />
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <h3 className="text-2xl group-hover:text-primary">{s.name}</h3>
-                      {s.is_valyrian_steel ? <Badge variant="gold">Valyrian steel</Badge> : <Badge variant="muted">Castle-forged / other</Badge>}
+                      {s.is_valyrian_steel ? <Badge variant="gold">Valyrian steel</Badge> : <Badge variant="muted">Not Valyrian steel</Badge>}
                       <CanonBadge canon={s.canon} />
                     </div>
                     {s.summary && <p className="mt-2 text-muted-foreground">{s.summary}</p>}

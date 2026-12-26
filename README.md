@@ -11,9 +11,9 @@
   <img src="https://img.shields.io/badge/Cloudflare-Pages-d8c9ae?style=flat-square&labelColor=0e0d0c" alt="Cloudflare Pages">
 </p>
 
-**Weirwood** is an illustrated, animated chronicle of George R. R. Martin's *A Song of Ice and Fire*. Twelve thousand years of
-Westeros on one timeline - from the Dawn Age to the War of the Five Kings - told through its great and minor houses,
-its people, its dragons and its Valyrian steel. The heart trees remember everything; so does this app.
+**Weirwood** is an illustrated guide to George R. R. Martin's *A Song of Ice and Fire*, based on the books. It puts twelve
+thousand years of Westeros on one timeline, from the Dawn Age to the War of the Five Kings, and lets you look up the houses,
+people, dragons and swords behind it.
 
 > Unofficial fan project. **The books are canon.** Anything that exists only in the HBO series is kept apart and labelled *TV only*.
 
@@ -107,8 +107,7 @@ Years are integers on the AC calendar (negative = BC). What is still missing is 
 - **House arms** are fan-drawn SVGs by the wiki's heraldry artists, used under CC BY-SA 3.0 - 
   see [public/sigils/ATTRIBUTION.md](public/sigils/ATTRIBUTION.md).
 - **Fonts**: Cinzel, Cinzel Decorative and EB Garamond (SIL Open Font License).
-- **Character portraits** were painted for Weirwood with AI image tools, from the books' descriptions, and belong to the
-  project. Characters without one show a placeholder.
+- **Character portraits** are AI-generated for Weirwood, from the books' descriptions, and belong to the project. Characters without one show a placeholder.
 - The Weirwood logo, wordmark and the dragon and sword illustrations belong to the project.
 
 *A Song of Ice and Fire* and everything in it belong to George R. R. Martin. Game of Thrones and House of the Dragon are

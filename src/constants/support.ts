@@ -1,0 +1,5 @@
+export const BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/tomerchermesh'
+export const SOURCE_CODE_URL = 'https://github.com/TomerChermesh/weirwood'
+export const LICENSE_URL = 'https://github.com/TomerChermesh/weirwood/blob/main/LICENSE'
+export const AWOIAF_URL = 'https://awoiaf.westeros.org'
+export const CC_BY_SA_URL = 'https://creativecommons.org/licenses/by-sa/3.0/'

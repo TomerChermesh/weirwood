@@ -67,7 +67,7 @@ export const DragonPage: React.FC = () => {
               ))}
             </ul>
           ) : (
-            <p className="text-muted-foreground italic">This dragon was never ridden, or its rider is lost to history.</p>
+            <p className="text-muted-foreground italic">No rider is recorded.</p>
           )}
         </section>
       </div>

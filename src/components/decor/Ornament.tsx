@@ -36,18 +36,16 @@ export const Ornament: React.FC<{ className?: string }> = ({ className }) => (
 )
 
 export interface SectionHeadingProps {
-  eyebrow?: string
   title: string
   description?: React.ReactNode
   className?: string
   as?: 'h1' | 'h2'
 }
 
-export const SectionHeading: React.FC<SectionHeadingProps> = ({ eyebrow, title, description, className, as: Tag = 'h2' }) => (
+export const SectionHeading: React.FC<SectionHeadingProps> = ({ title, description, className, as: Tag = 'h2' }) => (
   <header className={cn('mx-auto max-w-3xl text-center', className)}>
-    {eyebrow && <p className="brand-caps text-xs text-primary">{eyebrow}</p>}
-    <Tag className={cn('mt-1 tracking-[5px]', Tag === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl')}>{title}</Tag>
+    <Tag className={cn('tracking-[5px]', Tag === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl')}>{title}</Tag>
     <Ornament className="mt-4" />
-    {description && <p className="mt-4 text-lg text-balance text-muted-foreground italic">{description}</p>}
+    {description && <p className="mt-4 text-lg text-balance text-muted-foreground">{description}</p>}
   </header>
 )

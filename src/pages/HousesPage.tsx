@@ -59,9 +59,8 @@ export const HousesPage: React.FC = () => {
     <PageContainer>
       <SectionHeading
         as="h1"
-        eyebrow="The noble houses"
-        title="Houses of Westeros"
-        description="Every banner of the Seven Kingdoms and beyond, with its words, seat and liege lord."
+        title="Houses"
+        description="The noble houses of Westeros and beyond, with their arms, words, seats and liege lords."
       />
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -96,7 +95,7 @@ export const HousesPage: React.FC = () => {
       ) : houses.isPending ? (
         <LoadingState variant="grid" className="mt-10" />
       ) : list.length === 0 ? (
-        <EmptyState className="mt-10" title="No such house is recorded" message="Try another name or region." />
+        <EmptyState className="mt-10" title="No houses match" message="Check the spelling, or search by words, sigil or seat." />
       ) : (
         <>
           {sectioned && <SectionJumpBar sections={sections} onJump={(key) => setLimit((l) => Math.max(l, countThrough(sections, key) + PAGE))} className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-20 mt-6 -mx-1 bg-background/85 py-2 backdrop-blur" />}

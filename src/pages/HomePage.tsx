@@ -34,8 +34,8 @@ export const HomePage: React.FC = () => {
   const stats = [
     { label: 'Houses', value: houses.data?.length, to: '/houses' },
     { label: 'Characters', value: characters.data?.length, to: '/characters' },
-    { label: 'Chronicled events', value: events.data?.length, to: '/timeline' },
-    { label: 'Ages of history', value: eras.data?.length, to: '/timeline' },
+    { label: 'Events', value: events.data?.length, to: '/timeline' },
+    { label: 'Ages', value: eras.data?.length, to: '/timeline' },
   ]
 
   return (
@@ -43,8 +43,7 @@ export const HomePage: React.FC = () => {
       <section className="relative overflow-hidden">
         <PageContainer className="grid items-center gap-10 py-12 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <p className="brand-caps text-sm text-primary">A chronicle of ice and fire</p>
-            <h1 className="mt-4" style={{ viewTransitionName: 'site-title' }}>
+            <h1 style={{ viewTransitionName: 'site-title' }}>
               <img
                 src="/wordmark-640.webp"
                 srcSet="/wordmark-640.webp 640w, /wordmark-1200.webp 1200w"
@@ -56,17 +55,17 @@ export const HomePage: React.FC = () => {
               />
             </h1>
             <p className="mt-5 max-w-xl text-xl text-muted-foreground">
-              The heart trees remember everything. Walk twelve thousand years of Westeros - from the Dawn Age to the War of the
-              Five Kings - through its great houses, its people, its dragons and its blades.
+              An illustrated guide to the world of <i>A Song of Ice and Fire</i>, based on the books. Follow twelve thousand years of
+              history on one timeline, and look up the houses, people, dragons and swords of Westeros.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link to="/timeline">
-                  Enter the timeline <ArrowRightIcon aria-hidden />
+                  Open the timeline <ArrowRightIcon aria-hidden />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/houses">Meet the houses</Link>
+                <Link to="/houses">Browse the houses</Link>
               </Button>
             </div>
           </motion.div>
@@ -78,11 +77,11 @@ export const HomePage: React.FC = () => {
 
       <section aria-label="The great houses" className="border-y border-gold/30 bg-card/30 py-14">
         <SectionHeading
-          eyebrow="The great houses"
-          title="Banners of the realm"
-          description="The nine great houses whose quarrels shaped the realm from Aegon's Conquest to the War of the Five Kings."
+          title="The great houses"
+          description="The nine great houses of Westeros, with their arms and words. Pick one to see its people and history."
         />
-        <div className="mx-auto mt-10 flex max-w-7xl gap-6 overflow-x-auto px-6 pb-6 [scrollbar-width:thin] sm:justify-center sm:gap-8">
+        <div className="mx-auto mt-10 max-w-7xl overflow-x-auto pb-6 [scrollbar-width:thin]">
+          <div className="mx-auto flex w-max gap-6 px-6">
           {houses.isPending
             ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-60 w-28 shrink-0" />)
             : greatHouses.map((h, i) => (
@@ -92,11 +91,12 @@ export const HomePage: React.FC = () => {
                   {h.words && <p className="max-w-32 text-xs text-muted-foreground italic">&ldquo;{h.words}&rdquo;</p>}
                 </Link>
               ))}
+          </div>
         </div>
       </section>
 
       <PageContainer>
-        <SectionHeading eyebrow="The ages" title="Twelve thousand years" description="Each age of the chronicle, from the first men to the last war." />
+        <SectionHeading title="The ages" description="The timeline is split into ages, from the coming of the First Men to the War of the Five Kings. Pick one to open it." />
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(eras.data ?? []).map((era, i) => (
             <motion.li

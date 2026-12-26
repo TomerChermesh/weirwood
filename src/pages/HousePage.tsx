@@ -113,7 +113,7 @@ export const HousePage: React.FC = () => {
           )}
 
           {h.events.length > 0 && (
-            <Section title="In the chronicle">
+            <Section title="Events">
               <ol className="space-y-5">
                 {h.events.map((e) => (
                   <li key={e.id}>
