@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { type Plugin, defineConfig, loadEnv } from 'vite'
 import { type Env, handleDbProxy } from './server/db-proxy.ts'
+import { injectPreview, previewFor } from './server/link-preview.ts'
 
 // Serves /api/db/* during `npm run dev`; in production Cloudflare runs functions/api/db/[[path]].ts.
 const devApi = (env: Env): Plugin => ({
@@ -27,6 +28,11 @@ const devApi = (env: Env): Plugin => ({
           res.end()
         })
     })
+  },
+  // Same link-preview tags as the production middleware, so they can be checked locally.
+  async transformIndexHtml(html, ctx) {
+    const preview = await previewFor(new URL(ctx.originalUrl ?? ctx.path, 'http://localhost').pathname, env)
+    return preview ? injectPreview(html, preview) : html
   },
 })
 

@@ -51,6 +51,9 @@ These are Tomer's standards for every project. Follow them on every change.
 - Facts with several values use `FactItems` (one per line, gold lozenge), never comma-joined strings.
 - House members open on `BloodlineExplorer` (key figures, then a chart around one person, `?member=`); the full tree
   sits below in a collapsible section.
+- Link previews: `functions/_middleware.ts` + `server/link-preview.ts` write page-specific title, description and
+  image into the HTML (crawlers don't run JS). Cards live in `public/og/` and are built by `data-pipeline/og_cards.py`:
+  rerun it after adding a portrait or arms. New routes go in `STATIC_PAGES`/`matchRoute` and `public/_routes.json`.
 - Mobile and the installed web app: keep sticky bars and the header clear of the notch with `env(safe-area-inset-*)`.
 - Type: Cinzel for headings and labels (brand lettering: uppercase, `letter-spacing` 5–7px - `.brand-caps`),
   Cinzel Decorative for flourishes, EB Garamond for text.

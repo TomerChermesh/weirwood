@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/timeline",
+    "/houses",
+    "/houses/*",
+    "/characters",
+    "/characters/*",
+    "/dragons",
+    "/dragons/*",
+    "/swords",
+    "/swords/*",
+    "/about",
+    "/api/*"
+  ],
+  "exclude": []
+}
