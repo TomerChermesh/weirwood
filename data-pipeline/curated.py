@@ -231,19 +231,20 @@ PORTRAIT_FILE_ALIASES = {
     'brienne-of-tarth': 'brienne-tarth',
     'robert-baratheon': 'robert-i-baratheon',
 }
-# Face centre (x, y) in the 864x1152 original, used to crop head and shoulders for the small frames.
+# Face box in the original painting as (centre x, centre y, width), found with OpenCV's frontal-face detector
+# (data-pipeline/portraits.py --detect). Every crop scales and places the face the same way from these.
 PORTRAIT_FACES = {
-    'arya-stark': (317, 317),
-    'brienne-tarth': (418, 288),
-    'cersei-lannister': (418, 317),
-    'daenerys-targaryen': (418, 317),
-    'eddard-stark': (403, 317),
-    'jaime-lannister': (389, 331),
-    'oberyn-martell': (450, 288),
-    'renly-baratheon': (446, 288),
-    'robert-i-baratheon': (250, 331),
-    'sansa-stark': (317, 317),
-    'stannis-baratheon': (432, 259),
-    'tyrion-lannister': (302, 360),
-    'tywin-lannister': (346, 306),
+    'arya-stark': (440, 344, 141),
+    'brienne-tarth': (458, 342, 160),
+    'cersei-lannister': (456, 291, 155),
+    'daenerys-targaryen': (450, 316, 157),
+    'eddard-stark': (446, 299, 155),
+    'jaime-lannister': (431, 377, 131),
+    'oberyn-martell': (437, 333, 135),
+    'renly-baratheon': (437, 326, 127),
+    'robert-i-baratheon': (437, 328, 140),
+    'sansa-stark': (445, 317, 150),
+    'stannis-baratheon': (440, 320, 169),
+    'tyrion-lannister': (436, 448, 173),
+    'tywin-lannister': (430, 380, 132),
 }
