@@ -72,7 +72,8 @@ These are Tomer's standards for every project. Follow them on every change.
 - Summaries are written in our own words. Never paste prose from the wiki or the books.
 - Character art must look like the books, not the show (check eyes, hair and build against the books). Portraits are
   AI paintings made for the project: process them with `data-pipeline/portraits.py` (face box from
-  `portraits.py --detect` into `PORTRAIT_FACES` in `curated.py`; every crop puts the face at the same size and place) into `public/portraits/`; `portrait_url` stores the 384px crop. Others stay placeholders.
+  `portraits.py --detect` into `PORTRAIT_FACES` in `curated.py`; every crop puts the face at the same size and place); bump `PORTRAIT_VERSION`
+  in `lib/portraits.ts` when replacing or re-cropping into `public/portraits/`; `portrait_url` stores the 384px crop. Others stay placeholders.
 - House arms come from A Wiki of Ice and Fire under CC BY-SA 3.0. Any new sigil must be listed in
   `public/sigils/ATTRIBUTION.md` with artist and licence. Never add art with an unknown or non-free licence.
 
