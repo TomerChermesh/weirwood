@@ -393,6 +393,31 @@ export type Database = {
           },
         ]
       }
+      feedback: {
+        Row: {
+          created_at: string
+          id: number
+          message: string
+          page: string | null
+          sender: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: never
+          message: string
+          page?: string | null
+          sender: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          message?: string
+          page?: string | null
+          sender?: string
+        }
+        Relationships: []
+      }
       houses: {
         Row: {
           ancestral_weapon: string | null

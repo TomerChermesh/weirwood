@@ -1,5 +1,6 @@
 import type * as React from 'react'
 import { BuyMeACoffee } from '@/components/layout/BuyMeACoffee'
+import { FeedbackButton } from '@/components/layout/FeedbackButton'
 import { InstallButton } from '@/components/layout/InstallButton'
 import { Link } from '@/components/ui/link'
 import { NAV_ITEMS } from '@/constants/navigation'
@@ -37,6 +38,7 @@ export const SiteFooter: React.FC = () => (
         <p className="max-w-sm">Weirwood is free and has no ads. If you enjoy it, you can help keep it going.</p>
         <div className="flex flex-wrap gap-3">
           <BuyMeACoffee />
+          <FeedbackButton />
           <InstallButton />
         </div>
       </div>
