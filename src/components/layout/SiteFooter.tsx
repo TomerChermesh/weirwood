@@ -1,5 +1,6 @@
 import type * as React from 'react'
 import { BuyMeACoffee } from '@/components/layout/BuyMeACoffee'
+import { InstallButton } from '@/components/layout/InstallButton'
 import { Link } from '@/components/ui/link'
 import { NAV_ITEMS } from '@/constants/navigation'
 import { AWOIAF_URL, CC_BY_SA_URL, LICENSE_URL, SOURCE_CODE_URL } from '@/constants/support'
@@ -34,7 +35,10 @@ export const SiteFooter: React.FC = () => (
         />
         <p className="max-w-sm">An illustrated guide to George R. R. Martin&rsquo;s world of Ice and Fire, based on the books.</p>
         <p className="max-w-sm">Weirwood is free and has no ads. If you enjoy it, you can help keep it going.</p>
-        <BuyMeACoffee />
+        <div className="flex flex-wrap gap-3">
+          <BuyMeACoffee />
+          <InstallButton />
+        </div>
       </div>
 
       <nav aria-label="Footer">

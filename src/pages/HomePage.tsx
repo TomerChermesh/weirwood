@@ -5,6 +5,7 @@ import type * as React from 'react'
 import { Ornament, SectionHeading } from '@/components/decor/Ornament'
 import { HeroEmblem } from '@/components/decor/HeroEmblem'
 import { HouseBanner } from '@/components/heraldry/HouseBanner'
+import { InstallCard } from '@/components/layout/InstallCard'
 import { PageContainer } from '@/components/lore/chips'
 import { Button } from '@/components/ui/button'
 import { Card, Skeleton } from '@/components/ui/misc'
@@ -73,6 +74,7 @@ export const HomePage: React.FC = () => {
             <HeroEmblem />
           </div>
         </PageContainer>
+        <InstallCard />
       </section>
 
       <section aria-label="The great houses" className="border-y border-gold/30 bg-card/30 py-14">
