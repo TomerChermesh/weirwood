@@ -5,12 +5,19 @@ import react from '@vitejs/plugin-react'
 import { type Plugin, defineConfig, loadEnv } from 'vite'
 import { type Env, handleDbProxy } from './server/db-proxy.ts'
 import { injectPreview, previewFor } from './server/link-preview.ts'
+import { buildSitemap, fetchSlugs } from './server/sitemap.ts'
 
 // Serves /api/db/* during `npm run dev`; in production Cloudflare runs functions/api/db/[[path]].ts.
 const devApi = (env: Env): Plugin => ({
   name: 'dev-api',
   apply: 'serve',
   configureServer(server) {
+    server.middlewares.use('/sitemap.xml', (_req, res) => {
+      void fetchSlugs(env).then((slugs) => {
+        res.setHeader('content-type', 'application/xml; charset=utf-8')
+        res.end(buildSitemap(slugs))
+      })
+    })
     server.middlewares.use('/api/db', (req, res) => {
       const headers = new Headers()
       for (const [key, value] of Object.entries(req.headers)) {
