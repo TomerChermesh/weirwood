@@ -12,6 +12,7 @@
     "/swords",
     "/swords/*",
     "/about",
+    "/sitemap.xml",
     "/api/*"
   ],
   "exclude": []

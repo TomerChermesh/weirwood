@@ -1,4 +1,4 @@
-import { clip, detailPreview, injectPreview, matchRoute, previewFor } from './link-preview.ts'
+import { clip, detailPreview, injectPreview, matchRoute, previewFor, structuredData } from './link-preview.ts'
 
 const BASE_HTML = `<html><head>
     <title>Weirwood - A Chronicle of Ice and Fire</title>
@@ -90,5 +90,27 @@ describe('injectPreview', () => {
     expect(html).toContain('<meta property="og:image" content="https://weirwood.tomerchermesh.com/og/houses/stark.jpg" />')
     expect(html).toContain('<meta name="twitter:image:alt" content="The arms of House Stark" />')
     expect(html.match(/og:title/g)).toHaveLength(1)
+  })
+})
+
+describe('structuredData', () => {
+  const base = { description: 'd', image: 'i', imageAlt: 'a', type: 'website' as const }
+
+  it('describes the site on the home page', () => {
+    expect(structuredData({ ...base, title: 'Weirwood', url: 'https://weirwood.tomerchermesh.com/' })).toMatchObject({ '@type': 'WebSite', name: 'Weirwood' })
+  })
+
+  it('gives a detail page a three-step breadcrumb', () => {
+    const data = structuredData({ ...base, title: 'Jon Snow · Weirwood', url: 'https://weirwood.tomerchermesh.com/characters/jon-snow' })
+    expect(data['@type']).toBe('BreadcrumbList')
+    expect((data.itemListElement as { name: string }[]).map((c) => c.name)).toEqual(['Weirwood', 'Characters', 'Jon Snow'])
+  })
+
+  it('is written into the head once, with < escaped', () => {
+    const p = { ...base, title: '<b> · Weirwood', url: 'https://weirwood.tomerchermesh.com/houses/x' }
+    const once = injectPreview('<html><head><title>x</title></head></html>', p)
+    const twice = injectPreview(once, p)
+    expect(twice.match(/application\/ld\+json/g)).toHaveLength(1)
+    expect(twice).toContain('\\u003cb>')
   })
 })

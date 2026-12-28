@@ -163,6 +163,36 @@ export const previewFor = async (pathname: string, env: Env, fetcher: typeof fet
   }
 }
 
+const SECTION_NAMES: Record<string, string> = {
+  timeline: 'Timeline',
+  houses: 'Houses',
+  characters: 'Characters',
+  dragons: 'Dragons',
+  swords: 'Swords',
+  about: 'About',
+}
+
+/** schema.org data for search engines: the site itself on the home page, a breadcrumb trail everywhere else. */
+export const structuredData = (p: Preview): Record<string, unknown> => {
+  const parts = new URL(p.url).pathname.split('/').filter(Boolean)
+  if (parts.length === 0) {
+    return { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/`, description: p.description, inLanguage: 'en' }
+  }
+  const crumbs = [
+    { name: SITE_NAME, item: `${SITE_URL}/` },
+    { name: SECTION_NAMES[parts[0]] ?? parts[0], item: `${SITE_URL}/${parts[0]}` },
+    ...(parts[1] ? [{ name: p.title.replace(` · ${SITE_NAME}`, ''), item: p.url }] : []),
+  ]
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
+  }
+}
+
+/** JSON for a <script> tag: `<` is escaped so data can't close the tag. */
+const scriptJson = (data: unknown): string => JSON.stringify(data).replace(/</g, '\\u003c')
+
 const escape = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 /** Replaces the page's title, description, canonical link and Open Graph / Twitter tags with the preview's. */
@@ -188,5 +218,9 @@ export const injectPreview = (html: string, p: Preview): string => {
     ['name', 'twitter:image:alt', p.imageAlt],
   ]
   for (const [attr, key, value] of tags) out = set(out, attr, key, value)
+  const ld = `<script type="application/ld+json" id="structured-data">${scriptJson(structuredData(p))}</script>`
+  out = /<script type="application\/ld\+json" id="structured-data">[^<]*<\/script>/.test(out)
+    ? out.replace(/<script type="application\/ld\+json" id="structured-data">[^<]*<\/script>/, () => ld)
+    : out.replace('</head>', () => `    ${ld}\n  </head>`)
   return out
 }
