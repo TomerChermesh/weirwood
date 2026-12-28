@@ -3,6 +3,7 @@ import type * as React from 'react'
 import { useLocation } from 'react-router-dom'
 import { SectionHeading } from '@/components/decor/Ornament'
 import { BuyMeACoffee } from '@/components/layout/BuyMeACoffee'
+import { FeedbackButton } from '@/components/layout/FeedbackButton'
 import { PageContainer } from '@/components/lore/chips'
 import { Card } from '@/components/ui/misc'
 import { useDocumentTitle } from '@/hooks/use-document-title'
@@ -90,6 +91,12 @@ export const AboutPage: React.FC = () => {
           Weirwood is made by Tomer Chermesh. It is free and has no ads. If you enjoy it, you can buy him a coffee.
         </p>
         <BuyMeACoffee />
+
+        <h2 id="feedback" className="scroll-mt-24 pt-4 text-2xl">
+          Feedback
+        </h2>
+        <p>Spotted a wrong date, a missing character or something that doesn&rsquo;t work? Send a note and it will be looked at.</p>
+        <FeedbackButton />
       </div>
     </PageContainer>
   )
