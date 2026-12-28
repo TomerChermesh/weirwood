@@ -63,4 +63,27 @@ describe('handleFeedback', () => {
     expect((await handleFeedback(post({ message: '' }), env, upstream())).status).toBe(400)
     expect((await handleFeedback(post({ message: 'hi' }), {}, upstream())).status).toBe(503)
   })
+
+  it('emails the note when email is set up, and still succeeds if the email fails', async () => {
+    const mailEnv = { ...env, EMAIL_API_TOKEN: 'tok', CF_ACCOUNT_ID: 'acc', FEEDBACK_TO: 'me@example.com', FEEDBACK_FROM: 'site@example.com' }
+    const fetcher = vi.fn<typeof fetch>(async (url, init) => {
+      if (String(url).includes('/email/sending/')) return new Response('nope', { status: 500 })
+      return init?.method === 'POST' ? new Response(null, { status: 201 }) : new Response('[]', { status: 200 })
+    })
+    const res = await handleFeedback(post({ message: 'Wrong date for Robert', page: '/characters/robert' }), mailEnv, fetcher)
+    expect(res.status).toBe(200)
+    const [url, init] = fetcher.mock.calls[2]
+    expect(url).toBe('https://api.cloudflare.com/client/v4/accounts/acc/email/sending/send')
+    expect(new Headers(init?.headers).get('authorization')).toBe('Bearer tok')
+    const mail = JSON.parse(String(init?.body)) as { to: string; text: string }
+    expect(mail.to).toBe('me@example.com')
+    expect(mail.text).toContain('/characters/robert')
+    expect(mail.text).toContain('Wrong date for Robert')
+  })
+
+  it('sends no email when it is not set up', async () => {
+    const fetcher = upstream()
+    await handleFeedback(post({ message: 'hi' }), env, fetcher)
+    expect(fetcher).toHaveBeenCalledTimes(2)
+  })
 })
