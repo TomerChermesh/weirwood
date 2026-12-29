@@ -11,6 +11,11 @@ import type { Env as DbEnv } from './db-proxy.ts'
 export interface Env extends DbEnv {
   /** Optional random secret mixed into the sender hash; falls back to the Supabase key */
   FEEDBACK_SALT?: string
+  /** Email for each note (all four needed): a token that can send email, its account and the two addresses */
+  EMAIL_API_TOKEN?: string
+  CF_ACCOUNT_ID?: string
+  FEEDBACK_TO?: string
+  FEEDBACK_FROM?: string
 }
 
 export const MAX_MESSAGE = 1000
@@ -82,7 +87,27 @@ export const handleFeedback = async (request: Request, env: Env, fetcher: typeof
     body: JSON.stringify({ message: input.message, page: input.page, sender }),
   })
   if (!insert.ok) throw new Error(`feedback insert failed: HTTP ${insert.status} ${(await insert.text()).slice(0, 200)}`)
+  // The row in Supabase is the record; the email is a heads-up, so a failed send doesn't fail the note
+  await notify(env, input, fetcher).catch((error: unknown) => console.error('feedback email failed', error))
   return json(200, { ok: true })
+}
+
+/** Emails the note through Cloudflare Email Sending, when it's set up */
+export const notify = async (env: Env, input: FeedbackInput, fetcher: typeof fetch = fetch): Promise<void> => {
+  if (!env.EMAIL_API_TOKEN || !env.CF_ACCOUNT_ID || !env.FEEDBACK_TO || !env.FEEDBACK_FROM) return
+  const text = [`Page: ${input.page ?? 'unknown'}`, '', input.message].join('\n')
+  const response = await fetcher(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.EMAIL_API_TOKEN}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      from: env.FEEDBACK_FROM,
+      to: env.FEEDBACK_TO,
+      subject: `Weirwood feedback: ${input.message.slice(0, 60)}`,
+      text,
+    }),
+    signal: AbortSignal.timeout(8000),
+  })
+  if (!response.ok) throw new Error(`HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`)
 }
 
 /** Wraps handleFeedback so an upstream failure becomes a plain 500 */
