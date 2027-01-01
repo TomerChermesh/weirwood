@@ -19,6 +19,8 @@ const person = (id: number, name: string, birth: number | null, father: number |
   is_bastard: false,
   portrait_url: null,
   canon: 'books',
+  death_revealed_in: null,
+  story_until: 0,
 })
 
 describe('buildFamilyTrees', () => {

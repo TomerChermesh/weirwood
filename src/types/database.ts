@@ -25,6 +25,7 @@ export type Database = {
           canon: Database["public"]["Enums"]["canon_status"]
           culture: string | null
           death_place: string | null
+          death_revealed_in: number | null
           death_year: number | null
           death_year_approx: boolean
           father_id: number | null
@@ -44,6 +45,7 @@ export type Database = {
           portrait_url: string | null
           slug: string
           sources: string[]
+          story_until: number
           summary: string | null
           sword_id: number | null
           titles: string[]
@@ -61,6 +63,7 @@ export type Database = {
           canon?: Database["public"]["Enums"]["canon_status"]
           culture?: string | null
           death_place?: string | null
+          death_revealed_in?: number | null
           death_year?: number | null
           death_year_approx?: boolean
           father_id?: number | null
@@ -80,6 +83,7 @@ export type Database = {
           portrait_url?: string | null
           slug: string
           sources?: string[]
+          story_until?: number
           summary?: string | null
           sword_id?: number | null
           titles?: string[]
@@ -96,6 +100,7 @@ export type Database = {
           canon?: Database["public"]["Enums"]["canon_status"]
           culture?: string | null
           death_place?: string | null
+          death_revealed_in?: number | null
           death_year?: number | null
           death_year_approx?: boolean
           father_id?: number | null
@@ -115,6 +120,7 @@ export type Database = {
           portrait_url?: string | null
           slug?: string
           sources?: string[]
+          story_until?: number
           summary?: string | null
           sword_id?: number | null
           titles?: string[]
@@ -323,6 +329,7 @@ export type Database = {
           name: string
           outcome: string | null
           parent_event_id: number | null
+          revealed_in: number
           slug: string
           sources: string[]
           summary: string | null
@@ -343,6 +350,7 @@ export type Database = {
           name: string
           outcome?: string | null
           parent_event_id?: number | null
+          revealed_in?: number
           slug: string
           sources?: string[]
           summary?: string | null
@@ -362,6 +370,7 @@ export type Database = {
           name?: string
           outcome?: string | null
           parent_event_id?: number | null
+          revealed_in?: number
           slug?: string
           sources?: string[]
           summary?: string | null
@@ -443,6 +452,7 @@ export type Database = {
           sigil_image_url: string | null
           slug: string
           sources: string[]
+          story_until: number
           summary: string | null
           titles: string[]
           wiki_url: string | null
@@ -474,6 +484,7 @@ export type Database = {
           sigil_image_url?: string | null
           slug: string
           sources?: string[]
+          story_until?: number
           summary?: string | null
           titles?: string[]
           wiki_url?: string | null
@@ -504,6 +515,7 @@ export type Database = {
           sigil_image_url?: string | null
           slug?: string
           sources?: string[]
+          story_until?: number
           summary?: string | null
           titles?: string[]
           wiki_url?: string | null

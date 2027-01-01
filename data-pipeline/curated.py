@@ -248,3 +248,42 @@ PORTRAIT_FACES = {
     'tyrion-lannister': (436, 448, 173),
     'tywin-lannister': (430, 380, 132),
 }
+
+
+# Spoiler shield: the book (1 = A Game of Thrones ... 5 = A Dance with Dragons) in which a death in the main story is
+# first revealed. Deaths not listed here fall back to a cautious rule by year in spoilers.py (298 AC -> 1,
+# 299 AC -> 3, 300 AC and later -> 5), so an unlisted death may stay hidden longer than needed but never shows early.
+DEATH_REVEALED_IN = {
+    'jon-arryn': 1,
+    'robert-i-baratheon': 1,
+    'viserys-targaryen': 1,
+    'eddard-stark': 1,
+    'jory-cassel': 1,
+    'drogo': 1,
+    'rhaego': 1,
+    'benjen-stark': 1,  # vanishes beyond the Wall
+    'syrio-forel': 1,  # last seen facing the Kingsguard
+    'cressen': 2,
+    'renly-baratheon': 2,
+    'rodrik-cassel': 2,
+    'yoren': 2,
+    'jeor-mormont': 3,
+    'craster': 3,
+    'hoster-tully': 3,
+    'balon-greyjoy': 3,
+    'robb-stark': 3,
+    'catelyn-stark': 3,
+    'ygritte': 3,
+    'joffrey-baratheon': 3,
+    'oberyn-martell': 3,
+    'tywin-lannister': 3,
+    'lysa-arryn': 3,
+    'aemon-targaryen-son-of-maekar-i': 4,
+    'gregor-clegane': 4,
+    'sandor-clegane': 4,  # reported dead by the Elder Brother
+    'arys-oakheart': 4,
+    'janos-slynt': 5,
+    'quentyn-martell': 5,
+    'kevan-lannister': 5,
+    'pycelle': 5,
+}

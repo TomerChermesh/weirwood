@@ -23,7 +23,7 @@ export const DragonPage: React.FC = () => {
     return (
       <PageContainer>
         <ErrorState
-          title={isNotFound(dragon.error) ? 'No such dragon' : undefined}
+          title={isNotFound(dragon.error) ? 'Dragon not found' : undefined}
           message={isNotFound(dragon.error) ? 'This dragon is not in the chronicle.' : errorMessage(dragon.error)}
           action={<Link to="/dragons" className="text-primary underline">Back to the dragons</Link>}
         />
