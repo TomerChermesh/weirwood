@@ -2,8 +2,8 @@
 
 Book numbers: 0 = known before the story starts (always shown), 1 = A Game of Thrones ... 5 = A Dance with Dragons.
 
-- events.revealed_in: 0 for history before 298 AC; otherwise the latest main-series book among the event's sources
-  (its summary tells the outcome), falling back to a cautious rule by year.
+- events.revealed_in: 0 for history before 298 AC; otherwise the first main-series book with at least half as many citations as
+  the most-cited one (where the event is told), falling back to a cautious rule by year.
 - characters.death_revealed_in: DEATH_REVEALED_IN in curated.py, else a cautious rule by year of death.
 - characters.story_until: how far the character's summary and titles reach: the book that reveals their death,
   or 5 for anyone still alive in the story; 0 for people of earlier ages.
@@ -33,8 +33,14 @@ def event_revealed_in(event: dict) -> int:
     year = event.get('year')
     if year is not None and year < STORY_START:
         return 0
-    books = [MAIN.index(s) + 1 for s in event.get('sources') or [] if s in MAIN]
-    return max(books) if books else by_year(year)
+    # Sources look like "ACOK 32" or "ASOS". An event is told in the first book that carries a fair share of its citations:
+    # later books often look back on it, and a single citation in an earlier book is usually background.
+    codes = [src.split()[0].upper() for src in event.get('sources') or [] if src.strip()]
+    counts = {MAIN.index(c) + 1: codes.count(c) for c in set(codes) if c in MAIN}
+    if not counts:
+        return by_year(year)
+    most = max(counts.values())
+    return min(book for book, n in counts.items() if n * 2 >= most)
 
 
 def death_revealed_in(c: dict) -> int | None:
