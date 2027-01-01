@@ -54,6 +54,15 @@ describe('detailPreview', () => {
   })
 })
 
+describe('character fates', () => {
+  it('says missing or presumed dead instead of a plain death', () => {
+    const base = { name: 'X', birth_year: 264, birth_year_approx: false, death_year: 298, death_year_approx: false, portrait_url: null }
+    expect(detailPreview('characters', 'benjen-stark', { ...base, fate: 'missing' }).description).toBe('Born 264 AC. Missing since 298 AC.')
+    expect(detailPreview('characters', 'sandor-clegane', { ...base, fate: 'presumed_dead' }).description).toBe('264 AC - 298 AC (presumed dead).')
+    expect(detailPreview('characters', 'robb-stark', { ...base, fate: null }).description).toBe('264 AC - 298 AC.')
+  })
+})
+
 describe('previewFor', () => {
   const env = { SUPABASE_URL: 'https://db.example', SUPABASE_SECRET_KEY: 'secret' }
 

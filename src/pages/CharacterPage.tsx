@@ -17,7 +17,7 @@ import { useCharacter, useHouses } from '@/hooks/use-lore'
 import { useSpoilerShield } from '@/hooks/use-spoiler-shield'
 import { transitionName } from '@/lib/navigation'
 import { sourceName } from '@/lib/sources'
-import { isHidden, shieldedLifespan, visibleEvents } from '@/lib/spoilers'
+import { deathFactLabel, fateBadge, isHidden, shieldedLifespan, visibleEvents } from '@/lib/spoilers'
 import { formatYear } from '@/lib/years'
 import type { CharacterSummary, HouseSummary } from '@/types/lore'
 import { errorMessage, isNotFound } from '@/utils/error'
@@ -81,6 +81,7 @@ export const CharacterPage: React.FC = () => {
             {c.is_westeros_monarch && <Badge>Monarch of the Seven Kingdoms</Badge>}
             {c.is_local_monarch && <Badge>King or queen</Badge>}
             {c.is_bastard && <Badge variant="muted">Bastard born</Badge>}
+            {fateBadge(c) && !isHidden(c.death_revealed_in, readUpTo) && <Badge variant="muted">{fateBadge(c)}</Badge>}
             <CanonBadge canon={c.canon} />
           </div>
           <h1 className="mt-3 text-4xl sm:text-5xl" style={{ viewTransitionName: transitionName('character-name', c.slug) }}>
@@ -145,11 +146,12 @@ export const CharacterPage: React.FC = () => {
               facts={[
                 { label: 'Born', value: joinFacts(c.birth_year !== null ? formatYear(c.birth_year, c.birth_year_approx) : null, c.birth_place) },
                 {
-                  label: 'Died',
+                  label: deathFactLabel(c),
                   value:
                     c.death_year !== null || c.death_place ? (
                       <SpoilerGuard revealedIn={c.death_revealed_in} what="date of death" compact>
                         {joinFacts(c.death_year !== null ? formatYear(c.death_year, c.death_year_approx) : null, c.death_place)}
+                        {c.fate_note && <span className="mt-1 block text-sm text-muted-foreground">{c.fate_note}</span>}
                       </SpoilerGuard>
                     ) : null,
                 },

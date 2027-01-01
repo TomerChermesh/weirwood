@@ -43,6 +43,7 @@ export type CharacterSummary = Pick<
   | 'canon'
   | 'death_revealed_in'
   | 'story_until'
+  | 'fate'
 >
 
 export interface CharacterDetails extends Character {
