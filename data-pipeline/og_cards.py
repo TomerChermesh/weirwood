@@ -138,7 +138,10 @@ def lifespan(c: dict) -> str:
     born = year(c['birth_year'], c['birth_year_approx'])
     if c['death_year'] is None:
         return '' if c['birth_year'] is None else f'Born {born}'
-    return f"{born} - {year(c['death_year'], c['death_year_approx'])}"
+    died = year(c['death_year'], c['death_year_approx'])
+    if c.get('fate') == 'missing':
+        return f'Born {born}, missing since {died}' if c['birth_year'] is not None else f'Missing since {died}'
+    return f"{born} - {died}" + (' (presumed dead)' if c.get('fate') == 'presumed_dead' else '')
 
 
 def character_card(c: dict) -> Image.Image:

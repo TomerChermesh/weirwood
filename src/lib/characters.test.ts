@@ -21,6 +21,7 @@ const person = (over: Partial<CharacterSummary>): CharacterSummary => ({
   canon: 'books',
   death_revealed_in: null,
   story_until: 0,
+  fate: null,
   ...over,
 })
 

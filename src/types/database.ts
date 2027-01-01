@@ -28,6 +28,8 @@ export type Database = {
           death_revealed_in: number | null
           death_year: number | null
           death_year_approx: boolean
+          fate: string | null
+          fate_note: string | null
           father_id: number | null
           gender: Database["public"]["Enums"]["gender"]
           house_id: number | null
@@ -66,6 +68,8 @@ export type Database = {
           death_revealed_in?: number | null
           death_year?: number | null
           death_year_approx?: boolean
+          fate?: string | null
+          fate_note?: string | null
           father_id?: number | null
           gender?: Database["public"]["Enums"]["gender"]
           house_id?: number | null
@@ -103,6 +107,8 @@ export type Database = {
           death_revealed_in?: number | null
           death_year?: number | null
           death_year_approx?: boolean
+          fate?: string | null
+          fate_note?: string | null
           father_id?: number | null
           gender?: Database["public"]["Enums"]["gender"]
           house_id?: number | null

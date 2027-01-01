@@ -74,6 +74,9 @@ These are Tomer's standards for every project. Follow them on every change.
 - **The books are the source of truth** (ASOIAF, Dunk & Egg, Fire & Blood, TWOIAF, the novellas). The TV series are a
   secondary source: TV-only facts go in `tv_only_titles` / `canon = 'tv_only'` and are labelled in the UI, never merged.
 - Years are integers: positive = AC, negative = BC. Uncertain dates set the `*_approx` flag and display as "c.".
+- A death the books don't show is not a death: characters who vanished are `fate = 'missing'` (death_year = last seen)
+  and reported deaths are `'presumed_dead'`, each with a `fate_note`. Curate them in `FATES` (`curated.py`), run
+  `data-pipeline/fates.py` and load `supabase/seed/fates.sql`; the UI says "missing since" / "presumed dead".
 - Summaries are written in our own words. Never paste prose from the wiki or the books.
 - Character art must look like the books, not the show (check eyes, hair and build against the books). Portraits are
   AI paintings made for the project: process them with `data-pipeline/portraits.py` (face box from

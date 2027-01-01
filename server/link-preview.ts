@@ -90,11 +90,12 @@ interface Row {
   death_year_approx?: boolean | null
   colors?: string | null
   is_valyrian_steel?: boolean | null
+  fate?: string | null
 }
 
 const COLUMNS: Record<Kind, string> = {
   houses: 'name,summary,words,seat,sigil_image_url',
-  characters: 'name,summary,titles,portrait_url,birth_year,birth_year_approx,death_year,death_year_approx',
+  characters: 'name,summary,titles,portrait_url,birth_year,birth_year_approx,death_year,death_year_approx,fate',
   dragons: 'name,summary,colors',
   swords: 'name,summary,is_valyrian_steel',
 }
@@ -113,12 +114,15 @@ export const detailPreview = (kind: Kind, slug: string, row: Row): Preview => {
   if (kind === 'characters') {
     const born = row.birth_year ?? null
     const died = row.death_year ?? null
+    const bornText = born === null ? null : `Born ${year(born, !!row.birth_year_approx)}.`
     const dates =
       born === null && died === null
         ? null
         : died === null
-          ? `Born ${year(born as number, !!row.birth_year_approx)}.`
-          : `${born === null ? '?' : year(born, !!row.birth_year_approx)} - ${year(died, !!row.death_year_approx)}.`
+          ? bornText
+          : row.fate === 'missing'
+            ? [bornText, `Missing since ${year(died, !!row.death_year_approx)}.`].filter(Boolean).join(' ')
+            : `${born === null ? '?' : year(born, !!row.birth_year_approx)} - ${year(died, !!row.death_year_approx)}${row.fate === 'presumed_dead' ? ' (presumed dead)' : ''}.`
     const description =
       clip([dates, row.summary ?? (row.titles?.length ? `${row.titles[0]}.` : null)].filter(Boolean).join(' ')) ||
       `${row.name}, a character in A Song of Ice and Fire.`

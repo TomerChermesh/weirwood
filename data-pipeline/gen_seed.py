@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from curated import PORTRAIT_FACES
+from curated import FATES, PORTRAIT_FACES
 
 ROOT = Path(__file__).resolve().parent / 'work'
 OUT = ROOT / 'out'
@@ -62,7 +62,8 @@ write('characters', [{
     'is_bastard': c['is_bastard'], 'is_pov': c['is_pov'], 'titles': c['titles'], 'tv_only_titles': c['tv_only_titles'],
     'sword_slug': c['sword'], 'birth_year': c['birth_year'], 'birth_year_approx': c['birth_year_approx'], 'birth_place': c['birth_place'],
     'death_year': c['death_year'], 'death_year_approx': c['death_year_approx'], 'death_place': c['death_place'],
-    'is_alive_in_books': c['is_alive_in_books'], 'summary': c.get('summary'), 'portrait_url': f"/portraits/{c['slug']}-384.webp" if c['slug'] in PORTRAIT_FACES else None, 'wiki_url': c['wiki_url'],
+    'is_alive_in_books': None if c['slug'] in FATES else c['is_alive_in_books'],
+    'fate': FATES.get(c['slug'], (None, None))[0], 'fate_note': FATES.get(c['slug'], (None, None))[1], 'summary': c.get('summary'), 'portrait_url': f"/portraits/{c['slug']}-384.webp" if c['slug'] in PORTRAIT_FACES else None, 'wiki_url': c['wiki_url'],
     'book_appearances': c['book_appearances'], 'sources': c['sources'], 'canon': c['canon'], 'notes': c['notes'],
     'legacy_sheet_id': c['legacy_sheet_id'],
 } for c in chars.values()])

@@ -287,3 +287,19 @@ DEATH_REVEALED_IN = {
     'kevan-lannister': 5,
     'pycelle': 5,
 }
+
+
+# Characters whose "death" in the wiki data is a disappearance or a report rather than a death the books show.
+# fate: 'missing' (vanished; death_year is the year last seen) or 'presumed_dead'. Notes are in our own words.
+FATES = {
+    'benjen-stark': ('missing', 'Went missing on a ranging beyond the Wall. His fate is not known.'),
+    'syrio-forel': ('missing', 'Last seen facing Ser Meryn Trant with a wooden sword. The books do not say what became of him.'),
+    'tyrek-lannister': ('missing', "Vanished during the bread riot in King's Landing and was never found."),
+    'sandor-clegane': ('presumed_dead', 'Left badly wounded by the Trident and later said to have died. The books do not show his death.'),
+    'aegon-targaryen-son-of-rhaegar': ('presumed_dead', "Reported killed as an infant in the Sack of King's Landing. The books leave room for doubt."),
+    'duncan-the-tall': ('presumed_dead', 'Believed to have died in the fire at Summerhall.'),
+    'jarman-buckwell': ('presumed_dead', 'Reported dead. The books do not show his death.'),
+    'earl-harlaw': ('presumed_dead', 'Possibly killed at Deepwood Motte.'),
+    'robb-rivers': ('presumed_dead', 'Said to have died at Tumbleton.'),
+    'lord-westerling': ('presumed_dead', 'Possibly died in 59 AC. The record is uncertain.'),
+}

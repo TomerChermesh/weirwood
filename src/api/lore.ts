@@ -19,7 +19,7 @@ import { NotFoundError } from '@/utils/error'
 export const HOUSE_SUMMARY_COLUMNS =
   'id, slug, name, words, sigil, colors, seat, region_id, is_great, is_royal, is_extinct, sigil_image_url, overlord_house_id'
 export const CHARACTER_SUMMARY_COLUMNS =
-  'id, slug, name, house_id, father_id, mother_id, gender, birth_year, birth_year_approx, death_year, death_year_approx, titles, is_pov, is_westeros_monarch, is_bastard, portrait_url, canon, death_revealed_in, story_until'
+  'id, slug, name, house_id, father_id, mother_id, gender, birth_year, birth_year_approx, death_year, death_year_approx, titles, is_pov, is_westeros_monarch, is_bastard, portrait_url, canon, death_revealed_in, story_until, fate'
 const SWORD_SUMMARY_COLUMNS = 'id, slug, name, is_valyrian_steel'
 
 const PAGE_SIZE = 1000

@@ -1,4 +1,15 @@
-import { bookTitle, isHidden, parseReadUpTo, readUpToLabel, shieldedLifespan, visibleDeathYear, visibleEvents } from './spoilers'
+import {
+  bookTitle,
+  deathFactLabel,
+  fateBadge,
+  fateOf,
+  isHidden,
+  parseReadUpTo,
+  readUpToLabel,
+  shieldedLifespan,
+  visibleDeathYear,
+  visibleEvents,
+} from './spoilers'
 
 const robb = { birth_year: 283, birth_year_approx: false, death_year: 299, death_year_approx: false, death_revealed_in: 3 }
 
@@ -42,5 +53,34 @@ describe('settings', () => {
     expect(readUpToLabel(0)).toBe('No books read')
     expect(readUpToLabel(2)).toBe('Read up to book 2')
     expect(bookTitle(3)).toBe('A Storm of Swords')
+  })
+})
+
+describe('fates', () => {
+  const benjen = { birth_year: 264, birth_year_approx: false, death_year: 298, death_year_approx: false, death_revealed_in: 1, fate: 'missing' }
+  const sandor = { birth_year: 273, birth_year_approx: false, death_year: 300, death_year_approx: false, death_revealed_in: 4, fate: 'presumed_dead' }
+
+  it('says someone vanished instead of dying', () => {
+    expect(shieldedLifespan(benjen, null)).toBe('Born 264 AC · missing since 298 AC')
+    expect(shieldedLifespan({ ...benjen, birth_year: null }, null)).toBe('Missing since 298 AC')
+    expect(deathFactLabel(benjen)).toBe('Last seen')
+    expect(fateBadge(benjen)).toBe('Missing')
+  })
+
+  it('marks a reported death as presumed', () => {
+    expect(shieldedLifespan(sandor, null)).toMatch(/300 AC.* · presumed dead$/)
+    expect(deathFactLabel(sandor)).toBe('Presumed dead')
+  })
+
+  it('keeps the shield in charge', () => {
+    expect(shieldedLifespan(sandor, 3)).toBe('Born 273 AC')
+    expect(shieldedLifespan(benjen, 0)).toBe('Born 264 AC')
+  })
+
+  it('treats anything else as a plain death', () => {
+    expect(fateOf({ fate: null })).toBeNull()
+    expect(fateOf({ fate: 'odd' })).toBeNull()
+    expect(deathFactLabel({})).toBe('Died')
+    expect(fateBadge({})).toBeNull()
   })
 })
