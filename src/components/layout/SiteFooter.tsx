@@ -4,7 +4,7 @@ import { FeedbackButton } from '@/components/layout/FeedbackButton'
 import { InstallButton } from '@/components/layout/InstallButton'
 import { Link } from '@/components/ui/link'
 import { NAV_ITEMS } from '@/constants/navigation'
-import { AWOIAF_URL, CC_BY_SA_URL, LICENSE_URL, SOURCE_CODE_URL } from '@/constants/support'
+import { AWOIAF_URL, CC_BY_NC_SA_URL, CC_BY_SA_URL, LICENSE_URL, SOURCE_CODE_URL } from '@/constants/support'
 
 const linkClass = 'rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none'
 
@@ -80,6 +80,10 @@ export const SiteFooter: React.FC = () => (
           <External href={CC_BY_SA_URL}>CC BY-SA 3.0</External>)
         </li>
         <li>House arms by the wiki&rsquo;s heraldry artists (CC BY-SA 3.0)</li>
+        <li>
+          Map coasts from the wiki&rsquo;s Known World map by Abjiklam (CC BY-SA 3.0); places, rivers and roads from the
+          speculative world map by cadaei, theMountainGoat and Tear (<External href={CC_BY_NC_SA_URL}>CC BY-NC-SA 3.0</External>)
+        </li>
         <li>Character portraits are AI-generated for Weirwood</li>
         <li>Dragon and sword drawings are original to Weirwood</li>
       </Column>

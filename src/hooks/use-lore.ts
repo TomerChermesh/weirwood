@@ -9,6 +9,7 @@ export const useCharacters = () => useQuery(loreQueries.characters())
 export const useEvents = () => useQuery(loreQueries.events())
 export const useSwords = () => useQuery(loreQueries.swords())
 export const useDragons = () => useQuery(loreQueries.dragons())
+export const useJourneys = () => useQuery(loreQueries.journeys())
 
 export const useHouse = (slug: string) => useQuery({ ...loreQueries.house(slug), enabled: Boolean(slug) })
 export const useCharacter = (slug: string) => useQuery({ ...loreQueries.character(slug), enabled: Boolean(slug) })

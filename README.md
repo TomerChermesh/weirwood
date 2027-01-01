@@ -29,6 +29,7 @@ people, dragons and swords behind it.
 | **Houses** - 513 houses, 351 with their coat of arms. Featured, A–Z, Z–A or grouped by region. Each house has its words, seat, liege lord, sworn houses, cadet branches, an expandable family tree and its events. | <img src="docs/screenshots/houses-by-region.jpg" alt="Houses grouped by region"> |
 | **A house** - a hanging banner that sways, the house's story, and its members as a family tree. | <img src="docs/screenshots/house.jpg" alt="House Targaryen"> |
 | **Characters** - 839 people with book-sourced dates, titles (TV-only titles kept apart), parents, siblings, spouses, children, blades, dragons and the books they appear in. Arrange by name, by era or by house. | <img src="docs/screenshots/character.jpg" alt="Rhaenyra Targaryen"> |
+| **Map** - a zoomable map of Westeros and Essos with 236 places, rivers, roads and forests. Pick a place to see which houses are seated there, or follow the journeys of 13 main characters book by book; the spoiler shield hides stops from books you have not read. | <img src="docs/screenshots/map.jpg" alt="Map with Tyrion Lannister's journey"> |
 | **Dragons** - 32 dragons, each drawn in the colours the books give it, with riders across the centuries. | <img src="docs/screenshots/dragons.jpg" alt="Dragons page"> |
 | **Swords** - Valyrian steel and storied blades, each drawn from its book description, with wielders and reforgings (Ice → Oathkeeper & Widow's Wail). | <img src="docs/screenshots/swords.jpg" alt="Swords page"> |
 
@@ -97,7 +98,8 @@ docs/           Banner, screenshots, DATA_GAPS.md
 
 `eras`, `regions`, `locations`, `houses` (liege lord, cadet branch, founder), `characters` (father, mother, house, sword,
 `tv_only_titles`, `canon`), `marriages`, `swords` (reforged from) + `sword_wielders`, `dragons` + `dragon_riders`,
-`events` (era, parent war) + `event_participants` (houses and characters, with side), `sources`.
+`events` (era, parent war) + `event_participants` (houses and characters, with side), `journey_steps` (character, book,
+place and map position), `sources`. Map geometry is static GeoJSON in `public/map/`.
 Years are integers on the AC calendar (negative = BC). What is still missing is listed in [docs/DATA_GAPS.md](docs/DATA_GAPS.md).
 
 ## Credits
@@ -106,6 +108,9 @@ Years are integers on the AC calendar (negative = BC). What is still missing is 
   record links back to its wiki page. Summaries are written for Weirwood.
 - **House arms** are fan-drawn SVGs by the wiki's heraldry artists, used under CC BY-SA 3.0 - 
   see [public/sigils/ATTRIBUTION.md](public/sigils/ATTRIBUTION.md).
+- **Map**: coasts from the Known World map by Abjiklam on A Wiki of Ice and Fire (CC BY-SA 3.0); places, rivers, roads and
+  regions from the speculative world map by cadaei, theMountainGoat and Tear (CC BY-NC-SA 3.0), bent to fit those coasts -
+  see [public/map/ATTRIBUTION.md](public/map/ATTRIBUTION.md). Drawn with [Leaflet](https://leafletjs.com) (BSD-2-Clause).
 - **Fonts**: Cinzel, Cinzel Decorative and EB Garamond (SIL Open Font License).
 - **Character portraits** are AI-generated for Weirwood, from the books' descriptions, and belong to the project. Characters without one show a placeholder.
 - The Weirwood logo, wordmark and the dragon and sword illustrations belong to the project.

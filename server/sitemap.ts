@@ -5,7 +5,7 @@
 import type { Env } from './db-proxy.ts'
 import { SITE_URL } from './link-preview.ts'
 
-export const LIST_PAGES = ['/', '/timeline', '/houses', '/characters', '/dragons', '/swords', '/about'] as const
+export const LIST_PAGES = ['/', '/timeline', '/map', '/houses', '/characters', '/dragons', '/swords', '/about'] as const
 export const DETAIL_KINDS = ['houses', 'characters', 'dragons', 'swords'] as const
 export type DetailKind = (typeof DETAIL_KINDS)[number]
 

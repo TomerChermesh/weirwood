@@ -16,5 +16,8 @@
 /portraits/*
   Cache-Control: public, max-age=604800
 
+/map/*
+  Cache-Control: public, max-age=86400
+
 /og/*
   Cache-Control: public, max-age=86400

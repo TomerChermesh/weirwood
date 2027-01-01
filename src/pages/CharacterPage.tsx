@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, InfoIcon, TvIcon } from 'lucide-react'
+import { ArrowLeftIcon, InfoIcon, MapIcon, TvIcon } from 'lucide-react'
 import { useMemo } from 'react'
 import type * as React from 'react'
 import { useParams } from 'react-router-dom'
@@ -13,7 +13,7 @@ import { Badge, Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
 import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
-import { useCharacter, useHouses } from '@/hooks/use-lore'
+import { useCharacter, useHouses, useJourneys } from '@/hooks/use-lore'
 import { useSpoilerShield } from '@/hooks/use-spoiler-shield'
 import { transitionName } from '@/lib/navigation'
 import { sourceName } from '@/lib/sources'
@@ -44,6 +44,8 @@ const PeopleList: React.FC<{ title: string; people: (CharacterSummary | null)[];
 export const CharacterPage: React.FC = () => {
   const { slug = '' } = useParams()
   const character = useCharacter(slug)
+  const journeys = useJourneys()
+  const hasJourney = Boolean(journeys.data?.some((j) => j.character.slug === slug))
   const houses = useHouses()
   const { readUpTo } = useSpoilerShield()
   useDocumentTitle(character.data?.name ?? 'Character')
@@ -197,6 +199,15 @@ export const CharacterPage: React.FC = () => {
               ]}
             />
           </Card>
+          {hasJourney && (
+            <Link
+              to={`/map?journey=${c.slug}`}
+              className="flex items-center gap-2 font-display text-sm font-semibold text-ink hover:text-primary focus-visible:underline focus-visible:outline-none"
+            >
+              <MapIcon className="size-4 text-gold" aria-hidden />
+              Follow {c.name.split(' ')[0]}&rsquo;s journey on the map
+            </Link>
+          )}
           <SourceList sources={c.sources} wikiUrl={c.wiki_url} />
         </aside>
       </div>

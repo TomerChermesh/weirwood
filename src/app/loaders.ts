@@ -1,8 +1,9 @@
 import type { LoaderFunctionArgs } from 'react-router-dom'
+import { mapQueries } from '@/api/map'
 import { loreQueries } from '@/api/queries'
 import { queryClient } from './query-client'
 
-type Options = ReturnType<(typeof loreQueries)[keyof typeof loreQueries]>
+type Options = ReturnType<(typeof loreQueries)[keyof typeof loreQueries]> | ReturnType<typeof mapQueries.layers>
 
 /**
  * Route loaders fill the query cache before the screen changes, so the view transition captures the finished page
@@ -27,5 +28,6 @@ export const loaders = {
   dragon: (args: LoaderFunctionArgs) => preload(loreQueries.dragon(slugOf(args))),
   swords: () => preload(loreQueries.swords()),
   sword: (args: LoaderFunctionArgs) => preload(loreQueries.sword(slugOf(args))),
+  map: () => preload(mapQueries.layers(), loreQueries.journeys(), loreQueries.houses()),
   about: () => preload(loreQueries.sources()),
 }
