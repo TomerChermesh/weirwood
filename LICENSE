@@ -63,10 +63,20 @@ property of Tomer Chermesh and is protected by copyright.
       listed in public/sigils/ATTRIBUTION.md. These files may be reused under
       CC BY-SA 3.0 with the same attribution.
 
-   c. Fonts: Cinzel, Cinzel Decorative and EB Garamond, under the SIL Open
+   c. Map data in public/map/ and data-pipeline/map_source/.
+      Coasts and islands (public/map/land.geojson, data-pipeline/map_source/
+      known_world_land.txt) come from "Location map Known world.svg" by
+      Abjiklam on A Wiki of Ice and Fire, under CC BY-SA 3.0. All other map
+      layers come from "A Song of Ice and Fire Speculative World Map" by
+      cadaei, theMountainGoat and Tear, under Creative Commons
+      Attribution-NonCommercial-ShareAlike 3.0
+      (https://creativecommons.org/licenses/by-nc-sa/3.0/), and stay under
+      that licence with the changes listed in public/map/ATTRIBUTION.md.
+
+   d. Fonts: Cinzel, Cinzel Decorative and EB Garamond, under the SIL Open
       Font License 1.1, bundled through Fontsource.
 
-   d. Open-source libraries listed in package.json, under their own licences.
+   e. Open-source libraries listed in package.json, under their own licences.
 
 6. A Song of Ice and Fire
 

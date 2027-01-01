@@ -42,6 +42,11 @@ const STATIC_PAGES: Record<string, { title: string; description: string }> = {
     title: 'Swords',
     description: 'Named swords from the books, most of them Valyrian steel, with the houses that held them and everyone who wielded them.',
   },
+  '/map': {
+    title: 'Map',
+    description:
+      'A zoomable map of Westeros and Essos with the seats of the great houses and the journeys of the main characters, book by book.',
+  },
   '/about': {
     title: 'About Weirwood',
     description: 'Where the facts on Weirwood come from, how dates are counted, and who made the art.',

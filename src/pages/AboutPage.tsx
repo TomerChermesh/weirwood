@@ -6,6 +6,7 @@ import { BuyMeACoffee } from '@/components/layout/BuyMeACoffee'
 import { FeedbackButton } from '@/components/layout/FeedbackButton'
 import { PageContainer } from '@/components/lore/chips'
 import { Card } from '@/components/ui/misc'
+import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useSources } from '@/hooks/use-lore'
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
@@ -77,6 +78,15 @@ export const AboutPage: React.FC = () => {
             Character portraits are AI-generated for Weirwood. They follow the books&rsquo; descriptions, not the TV series, and belong to
             the project. Characters without one show a placeholder.
           </li>
+          <li>
+            The <Link to="/map" className="underline hover:text-primary">map</Link> combines two fan-made maps. Coasts and islands come from
+            the Known World map by Abjiklam on A Wiki of Ice and Fire (
+            <ExternalLink href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</ExternalLink>). Places, rivers, roads, forests,
+            mountains and region names come from &ldquo;A Song of Ice and Fire Speculative World Map&rdquo; by cadaei, theMountainGoat and
+            Tear (<ExternalLink href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</ExternalLink>). We bent the second
+            map to fit the coasts of the first, simplified both and moved a few places onto land; the map data in the source code stays
+            under those licences. Character journeys are written for Weirwood.
+          </li>
           <li>The Weirwood emblem belongs to the project. The sword and dragon drawings are original illustrations made for it.</li>
         </ul>
         <p className="text-base text-muted-foreground">
@@ -89,7 +99,7 @@ export const AboutPage: React.FC = () => {
         </h2>
         <p>
           Use the shield at the top of the page to choose the last book you have finished. Details first revealed in later books
-          are hidden on character and house pages and on the timeline: deaths, summaries, titles and events. You can still show any
+          are hidden on character and house pages, on the timeline and on the map&rsquo;s journeys: deaths, summaries, titles and events. You can still show any
           of them with one click.
         </p>
         <p>

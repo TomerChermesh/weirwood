@@ -273,3 +273,228 @@ html[data-nav='back']::view-transition-new(root) {
     animation: none !important;
   }
 }
+
+/* ---------- World map (components/map/WorldMap.tsx) ---------- */
+:root {
+  --map-sea: #c7d0c8;
+  --map-land: #efe4cc;
+  --map-coast: #8a744e;
+  --map-water: #6d8c98;
+  --map-forest: #b9c391;
+  --map-mountain: #cdb894;
+  --map-swamp: #a9b89a;
+  --map-border: #a08a66;
+  --map-road: #9a5b45;
+  --map-wall: #f8f4ec;
+  --map-label: #4a3c2c;
+  --map-sea-label: #3d5a66;
+  --map-halo: #efe4cc;
+}
+.dark {
+  --map-sea: #0b1215;
+  --map-land: #241e1b;
+  --map-coast: #75603f;
+  --map-water: #3e6170;
+  --map-forest: #2c3424;
+  --map-mountain: #3a3029;
+  --map-swamp: #2a3530;
+  --map-border: #5c4b3b;
+  --map-road: #8a4a3a;
+  --map-wall: #e9e3d6;
+  --map-label: #d8c9ae;
+  --map-sea-label: #7c9aa6;
+  --map-halo: #0b1215;
+}
+
+.world-map.leaflet-container {
+  background: var(--map-sea);
+  font-family: var(--font-display);
+  isolation: isolate;
+}
+.world-map:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.world-map .wm-land {
+  fill: var(--map-land);
+  fill-opacity: 1;
+  stroke: var(--map-coast);
+  stroke-width: 0.8px;
+}
+.world-map .wm-landscape {
+  stroke: none;
+  fill-opacity: 0.75;
+}
+.world-map .wm-landscape-forest {
+  fill: var(--map-forest);
+}
+.world-map .wm-landscape-mountain {
+  fill: var(--map-mountain);
+}
+.world-map .wm-landscape-swamp {
+  fill: var(--map-swamp);
+}
+.world-map .wm-border {
+  fill: none;
+  stroke: var(--map-border);
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+}
+.world-map .wm-lake {
+  fill: var(--map-water);
+  fill-opacity: 0.9;
+  stroke: none;
+}
+.world-map .wm-river {
+  fill: none;
+  stroke: var(--map-water);
+  stroke-width: 1px;
+}
+.world-map .wm-road {
+  fill: none;
+  stroke: var(--map-road);
+  stroke-width: 1px;
+  stroke-dasharray: 2 3;
+  opacity: 0.8;
+}
+.world-map .wm-wall {
+  fill: none;
+  stroke: var(--map-wall);
+  stroke-width: 3px;
+}
+
+.world-map .wm-label,
+.world-map .wm-place {
+  display: none;
+}
+.world-map .wm-label span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--map-label);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  text-shadow: 0 0 3px var(--map-halo), 0 0 3px var(--map-halo);
+  pointer-events: none;
+}
+.world-map .wm-label-water span {
+  color: var(--map-sea-label);
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  font-size: 13px;
+}
+.world-map .wm-place .wm-dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--map-label);
+  box-shadow: 0 0 0 1.5px var(--map-halo);
+}
+.world-map .wm-kind-city .wm-dot {
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+}
+.world-map .wm-kind-ruin .wm-dot {
+  background: transparent;
+  border: 1.5px solid var(--map-label);
+}
+.world-map .wm-place .wm-name {
+  position: absolute;
+  left: 7px;
+  top: -9px;
+  white-space: nowrap;
+  color: var(--map-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 18px;
+  text-shadow: 0 0 3px var(--map-halo), 0 0 3px var(--map-halo), 0 0 2px var(--map-halo);
+  cursor: pointer;
+}
+.world-map .wm-kind-city .wm-name {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.world-map .wm-place.wm-selected {
+  display: block !important;
+}
+.world-map .wm-place.wm-selected .wm-name {
+  color: var(--primary);
+}
+.world-map .wm-place.wm-selected .wm-dot {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--map-halo), 0 0 0 5px var(--primary);
+}
+
+/* A label shows once the map has reached its zoom step. */
+.wm-name[class*='wm-min-'] {
+  display: none;
+}
+.world-map.wm-at-2-5 .wm-min-2-5,
+.world-map.wm-at-3 .wm-min-3,
+.world-map.wm-at-3-5 .wm-min-3-5,
+.world-map.wm-at-4 .wm-min-4,
+.world-map.wm-at-4-5 .wm-min-4-5,
+.world-map.wm-at-5 .wm-min-5,
+.world-map.wm-at-5-5 .wm-min-5-5,
+.world-map.wm-at-6 .wm-min-6,
+.world-map .wm-place.wm-selected .wm-name {
+  display: block;
+}
+
+.world-map .wm-journey-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 8 6;
+  filter: drop-shadow(0 0 2px var(--map-halo));
+}
+.world-map .wm-stop span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 2px solid var(--map-halo);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.world-map .leaflet-control-zoom {
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.world-map .leaflet-control-zoom a {
+  background: var(--card);
+  color: var(--foreground);
+  border-color: var(--border);
+  font-family: var(--font-display);
+}
+.world-map .leaflet-control-zoom a:hover,
+.world-map .leaflet-control-zoom a:focus-visible {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.world-map .leaflet-control-zoom a.leaflet-disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}

@@ -27,6 +27,7 @@ export const READABLE_TABLES = new Set([
   'dragon_riders',
   'events',
   'event_participants',
+  'journey_steps',
 ])
 
 /** Request headers PostgREST needs for selects, ranges and single-row reads. Everything else is dropped. */

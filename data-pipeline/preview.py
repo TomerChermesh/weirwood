@@ -11,7 +11,8 @@ SEED = Path(__file__).resolve().parent.parent / 'supabase' / 'seed'
 load = lambda n: json.load(open(SEED / f'{n}.json'))  # noqa: E731
 
 T = {n: load(n) for n in ['sources', 'eras', 'regions', 'locations', 'houses', 'characters', 'marriages', 'swords',
-                          'sword_wielders', 'dragons', 'dragon_riders', 'events', 'event_participants']}
+                          'sword_wielders', 'dragons', 'dragon_riders', 'events', 'event_participants', 'journeys']}
+T['journey_steps'] = T.pop('journeys')
 for n in ['eras', 'regions', 'locations', 'houses', 'characters', 'swords', 'dragons', 'events', 'marriages']:
     for i, r in enumerate(T[n], 1):
         r['id'] = i
@@ -43,6 +44,8 @@ for r in T['dragon_riders']:
     fk(r, 'dragon_slug', 'dragons', 'dragon_id'); fk(r, 'character_slug', 'characters', 'character_id')
 for r in T['event_participants']:
     fk(r, 'event_slug', 'events', 'event_id'); fk(r, 'character_slug', 'characters', 'character_id'); fk(r, 'house_slug', 'houses', 'house_id')
+for r in T['journey_steps']:
+    fk(r, 'character_slug', 'characters', 'character_id')
 byid = {n: {r['id']: r for r in T[n] if 'id' in r} for n in T}
 
 

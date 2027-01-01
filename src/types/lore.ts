@@ -15,6 +15,7 @@ export type Character = Row<'characters'>
 export type Sword = Row<'swords'>
 export type Dragon = Row<'dragons'>
 export type LoreEvent = Row<'events'>
+export type JourneyStepRow = Row<'journey_steps'>
 
 /** The slim shape used in lists, grids and pickers. */
 export type HouseSummary = Pick<
@@ -100,4 +101,12 @@ export interface SwordDetails extends Sword {
 
 export interface DragonDetails extends Dragon {
   riders: { character: CharacterSummary; fromYear: number | null; toYear: number | null }[]
+}
+
+/** One stop on a character's journey (map units from public/map). */
+export type JourneyStep = Pick<JourneyStepRow, 'seq' | 'book' | 'place' | 'place_name' | 'x' | 'y' | 'note'>
+
+export interface Journey {
+  character: Pick<Character, 'id' | 'slug' | 'name' | 'house_id'>
+  steps: JourneyStep[]
 }

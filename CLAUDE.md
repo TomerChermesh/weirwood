@@ -59,6 +59,13 @@ These are Tomer's standards for every project. Follow them on every change.
   hides. Wrap new story text in `SpoilerGuard`, use `shieldedLifespan` for lifespans and `visibleEvents` + `HiddenNote`
   for event lists. Values come from `data-pipeline/spoilers.py` (curated deaths in `DEATH_REVEALED_IN`, cautious by
   year otherwise); rerun it and `supabase/seed/spoilers.sql` after data changes.
+- Map (`/map`, `MapPage`, `components/map/`, `lib/world-map.ts`): Leaflet with `CRS.Simple` over static GeoJSON in
+  `public/map/` (map units, [y, x] for Leaflet), styled only through `.wm-*` CSS variables so both themes apply. Built by
+  `data-pipeline/map_data.py`: coasts from AWOIAF (CC BY-SA, `land.geojson` only), everything else from cadaei's map
+  (CC BY-NC-SA) bent onto those coasts. Keep the two licences in separate files and credited (map page, footer, About,
+  LICENSE, `public/map/ATTRIBUTION.md`). Every place must stay reachable without a pointer (Find a place). Journeys live in
+  `journeys_curated.py` (book, place slug or `label:<name>`, note in our own words); run `journeys.py` and load
+  `supabase/seed/journeys.sql`. A step's book drives the spoiler shield (`visibleSteps`).
 - Mobile and the installed web app: keep sticky bars and the header clear of the notch with `env(safe-area-inset-*)`.
 - Type: Cinzel for headings and labels (brand lettering: uppercase, `letter-spacing` 5–7px - `.brand-caps`),
   Cinzel Decorative for flourishes, EB Garamond for text.

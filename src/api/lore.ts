@@ -8,6 +8,8 @@ import type {
   Era,
   HouseDetails,
   HouseSummary,
+  Journey,
+  JourneyStep,
   Region,
   Source,
   Sword,
@@ -296,4 +298,30 @@ export const getDragon = async (slug: string): Promise<DragonDetails> => {
     ...d,
     riders: (data ?? []).flatMap((r) => (r.character ? [{ character: r.character, fromYear: r.from_year, toYear: r.to_year }] : [])),
   }
+}
+
+// ---------- journeys ----------
+
+interface JourneyRow extends JourneyStep {
+  character: Journey['character'] | null
+}
+
+/** Every curated journey, steps in order, grouped by character (sorted by name). */
+export const listJourneys = async (): Promise<Journey[]> => {
+  const rows = unwrap(
+    await getSupabase()
+      .from('journey_steps')
+      .select('seq, book, place, place_name, x, y, note, character:characters(id, slug, name, house_id)')
+      .order('character_id')
+      .order('seq'),
+    'Journeys',
+  ) as unknown as JourneyRow[]
+  const byCharacter = new Map<number, Journey>()
+  for (const { character, ...step } of rows) {
+    if (!character) continue
+    const journey = byCharacter.get(character.id) ?? { character, steps: [] }
+    journey.steps.push(step)
+    byCharacter.set(character.id, journey)
+  }
+  return [...byCharacter.values()].sort((a, b) => a.character.name.localeCompare(b.character.name))
 }

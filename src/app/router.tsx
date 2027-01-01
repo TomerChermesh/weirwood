@@ -21,6 +21,7 @@ export const router = createBrowserRouter([
       { path: '/dragons/:slug', loader: loaders.dragon, lazy: async () => ({ Component: (await import('@/pages/DragonPage')).DragonPage }) },
       { path: '/swords', loader: loaders.swords, lazy: async () => ({ Component: (await import('@/pages/SwordsPage')).SwordsPage }) },
       { path: '/swords/:slug', loader: loaders.sword, lazy: async () => ({ Component: (await import('@/pages/SwordPage')).SwordPage }) },
+      { path: '/map', loader: loaders.map, lazy: async () => ({ Component: (await import('@/pages/MapPage')).MapPage }) },
       { path: '/about', loader: loaders.about, lazy: async () => ({ Component: (await import('@/pages/AboutPage')).AboutPage }) },
       { path: '*', element: <NotFoundPage /> },
     ],

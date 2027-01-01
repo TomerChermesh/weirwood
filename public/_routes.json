@@ -11,6 +11,7 @@
     "/dragons/*",
     "/swords",
     "/swords/*",
+    "/map",
     "/about",
     "/sitemap.xml",
     "/api/*"

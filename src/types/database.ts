@@ -566,6 +566,51 @@ export type Database = {
           },
         ]
       }
+      journey_steps: {
+        Row: {
+          book: number
+          character_id: number
+          id: number
+          note: string
+          place: string
+          place_name: string
+          seq: number
+          x: number
+          y: number
+        }
+        ComputedFields: never
+        Insert: {
+          book: number
+          character_id: number
+          id?: never
+          note: string
+          place: string
+          place_name: string
+          seq: number
+          x: number
+          y: number
+        }
+        Update: {
+          book?: number
+          character_id?: number
+          id?: never
+          note?: string
+          place?: string
+          place_name?: string
+          seq?: number
+          x?: number
+          y?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journey_steps_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       locations: {
         Row: {
           id: number
