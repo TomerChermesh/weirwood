@@ -6,15 +6,19 @@ import { Portrait } from '@/components/characters/Portrait'
 import { PortraitPainting } from '@/components/characters/PortraitPainting'
 import { Ornament } from '@/components/decor/Ornament'
 import { CanonBadge, CharacterChip, FactItems, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
+import { HiddenNote } from '@/components/spoilers/HiddenNote'
+import { SpoilerGuard } from '@/components/spoilers/SpoilerGuard'
 import { EventCard } from '@/components/timeline/EventCard'
 import { Badge, Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
 import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useCharacter, useHouses } from '@/hooks/use-lore'
+import { useSpoilerShield } from '@/hooks/use-spoiler-shield'
 import { transitionName } from '@/lib/navigation'
 import { sourceName } from '@/lib/sources'
-import { formatYear, lifespanLabel } from '@/lib/years'
+import { isHidden, shieldedLifespan, visibleEvents } from '@/lib/spoilers'
+import { formatYear } from '@/lib/years'
 import type { CharacterSummary, HouseSummary } from '@/types/lore'
 import { errorMessage, isNotFound } from '@/utils/error'
 
@@ -41,6 +45,7 @@ export const CharacterPage: React.FC = () => {
   const { slug = '' } = useParams()
   const character = useCharacter(slug)
   const houses = useHouses()
+  const { readUpTo } = useSpoilerShield()
   useDocumentTitle(character.data?.name ?? 'Character')
   const houseById = useMemo(() => new Map<number, HouseSummary>((houses.data ?? []).map((h) => [h.id, h])), [houses.data])
 
@@ -49,8 +54,8 @@ export const CharacterPage: React.FC = () => {
     return (
       <PageContainer>
         <ErrorState
-          title={isNotFound(character.error) ? 'Unknown to the maesters' : undefined}
-          message={isNotFound(character.error) ? 'No one of that name is recorded.' : errorMessage(character.error)}
+          title={isNotFound(character.error) ? 'Character not found' : undefined}
+          message={isNotFound(character.error) ? 'This address doesn\'t match any character. Check the spelling, or browse the list.' : errorMessage(character.error)}
           onRetry={isNotFound(character.error) ? undefined : () => void character.refetch()}
           action={<Link to="/characters" className="text-primary underline">Back to characters</Link>}
         />
@@ -59,7 +64,8 @@ export const CharacterPage: React.FC = () => {
   }
 
   const c = character.data
-  const lifespan = lifespanLabel(c.birth_year, c.death_year, { birthApprox: c.birth_year_approx, deathApprox: c.death_year_approx })
+  const lifespan = shieldedLifespan(c, readUpTo)
+  const events = visibleEvents(c.events, readUpTo)
 
   return (
     <PageContainer>
@@ -80,7 +86,7 @@ export const CharacterPage: React.FC = () => {
           <h1 className="mt-3 text-4xl sm:text-5xl" style={{ viewTransitionName: transitionName('character-name', c.slug) }}>
             {c.name}
           </h1>
-          {c.aliases.length > 0 && <p className="mt-2 text-lg text-muted-foreground italic">{c.aliases.slice(0, 4).join(' · ')}</p>}
+          {c.aliases.length > 0 && !isHidden(c.story_until, readUpTo) && <p className="mt-2 text-lg text-muted-foreground italic">{c.aliases.slice(0, 4).join(' · ')}</p>}
           <p className="mt-2 font-display text-primary">{lifespan}</p>
           {c.house && <HouseChip house={c.house} className="mt-3" />}
         </div>
@@ -90,7 +96,11 @@ export const CharacterPage: React.FC = () => {
 
       <div className="grid gap-12 lg:grid-cols-[1fr_22rem]">
         <div className="min-w-0 space-y-10">
-          {c.summary && <p className="drop-cap text-lg">{c.summary}</p>}
+          {c.summary && (
+            <SpoilerGuard revealedIn={c.story_until} what="summary">
+              <p className="drop-cap text-lg">{c.summary}</p>
+            </SpoilerGuard>
+          )}
           {c.notes && (
             <p className="flex gap-2 rounded-lg border border-gold/50 bg-accent/40 p-4 text-sm">
               <InfoIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
@@ -116,8 +126,9 @@ export const CharacterPage: React.FC = () => {
           {c.events.length > 0 && (
             <section aria-label="Events">
               <h2 className="mb-4 border-b border-gold/40 pb-2 text-2xl">Events</h2>
+              <HiddenNote count={events.hidden} noun="event" className="mb-4" />
               <ol className="space-y-5">
-                {c.events.map((e) => (
+                {events.shown.map((e) => (
                   <li key={e.id}>
                     <EventCard event={e} houses={houseById} />
                   </li>
@@ -133,20 +144,37 @@ export const CharacterPage: React.FC = () => {
             <FactList
               facts={[
                 { label: 'Born', value: joinFacts(c.birth_year !== null ? formatYear(c.birth_year, c.birth_year_approx) : null, c.birth_place) },
-                { label: 'Died', value: joinFacts(c.death_year !== null ? formatYear(c.death_year, c.death_year_approx) : null, c.death_place) },
+                {
+                  label: 'Died',
+                  value:
+                    c.death_year !== null || c.death_place ? (
+                      <SpoilerGuard revealedIn={c.death_revealed_in} what="date of death" compact>
+                        {joinFacts(c.death_year !== null ? formatYear(c.death_year, c.death_year_approx) : null, c.death_place)}
+                      </SpoilerGuard>
+                    ) : null,
+                },
                 { label: 'Culture', value: c.culture },
-                { label: 'Titles', value: c.titles.length ? <FactItems items={c.titles} /> : null },
+                {
+                  label: 'Titles',
+                  value: c.titles.length ? (
+                    <SpoilerGuard revealedIn={c.story_until} what="titles" compact>
+                      <FactItems items={c.titles} />
+                    </SpoilerGuard>
+                  ) : null,
+                },
                 {
                   label: 'TV-only titles',
                   value: c.tv_only_titles.length ? (
-                    <ul className="space-y-0.5 text-muted-foreground">
-                      {c.tv_only_titles.map((t) => (
-                        <li key={t} className="flex items-start gap-1.5">
-                          <TvIcon className="mt-1 size-3.5 shrink-0" aria-label="TV only" />
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
+                    <SpoilerGuard revealedIn={c.story_until} what="TV-only titles" compact>
+                      <ul className="space-y-0.5 text-muted-foreground">
+                        {c.tv_only_titles.map((t) => (
+                          <li key={t} className="flex items-start gap-1.5">
+                            <TvIcon className="mt-1 size-3.5 shrink-0" aria-label="TV only" />
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    </SpoilerGuard>
                   ) : null,
                 },
                 { label: 'Blade', value: c.sword && <Link to={`/swords/${c.sword.slug}`} className="font-display font-semibold hover:text-primary">{c.sword.name}</Link> },

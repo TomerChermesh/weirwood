@@ -19,7 +19,7 @@ import { NotFoundError } from '@/utils/error'
 export const HOUSE_SUMMARY_COLUMNS =
   'id, slug, name, words, sigil, colors, seat, region_id, is_great, is_royal, is_extinct, sigil_image_url, overlord_house_id'
 export const CHARACTER_SUMMARY_COLUMNS =
-  'id, slug, name, house_id, father_id, mother_id, gender, birth_year, birth_year_approx, death_year, death_year_approx, titles, is_pov, is_westeros_monarch, is_bastard, portrait_url, canon'
+  'id, slug, name, house_id, father_id, mother_id, gender, birth_year, birth_year_approx, death_year, death_year_approx, titles, is_pov, is_westeros_monarch, is_bastard, portrait_url, canon, death_revealed_in, story_until'
 const SWORD_SUMMARY_COLUMNS = 'id, slug, name, is_valyrian_steel'
 
 const PAGE_SIZE = 1000
@@ -193,11 +193,12 @@ interface EventRow {
   canon: TimelineEntry['canon']
   sources: string[]
   wiki_url: string | null
+  revealed_in: number
   event_participants: { house_id: number | null; character_id: number | null }[]
 }
 
 const EVENT_COLUMNS =
-  'id, slug, name, kind, year, end_year, year_approx, era_id, location, summary, outcome, importance, canon, sources, wiki_url, event_participants(house_id, character_id)'
+  'id, slug, name, kind, year, end_year, year_approx, era_id, location, summary, outcome, importance, canon, sources, wiki_url, revealed_in, event_participants(house_id, character_id)'
 
 export const toTimelineEntry = (e: EventRow): TimelineEntry => ({
   id: e.id,
@@ -215,6 +216,7 @@ export const toTimelineEntry = (e: EventRow): TimelineEntry => ({
   canon: e.canon,
   sources: e.sources,
   wikiUrl: e.wiki_url,
+  revealedIn: e.revealed_in,
   houseIds: [...new Set(e.event_participants.flatMap((p) => (p.house_id ? [p.house_id] : [])))],
   characterIds: [...new Set(e.event_participants.flatMap((p) => (p.character_id ? [p.character_id] : [])))],
 })

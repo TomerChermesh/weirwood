@@ -23,7 +23,7 @@ export const SwordPage: React.FC = () => {
     return (
       <PageContainer>
         <ErrorState
-          title={isNotFound(sword.error) ? 'No such blade' : undefined}
+          title={isNotFound(sword.error) ? 'Sword not found' : undefined}
           message={isNotFound(sword.error) ? 'This sword is not in the armoury.' : errorMessage(sword.error)}
           action={<Link to="/swords" className="text-primary underline">Back to the swords</Link>}
         />

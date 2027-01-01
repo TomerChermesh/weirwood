@@ -3,6 +3,7 @@ import { useDeferredValue, useMemo, useState } from 'react'
 import type * as React from 'react'
 import { SectionHeading } from '@/components/decor/Ornament'
 import { PageContainer } from '@/components/lore/chips'
+import { HiddenNote } from '@/components/spoilers/HiddenNote'
 import { EventCard } from '@/components/timeline/EventCard'
 import { EraNav } from '@/components/timeline/EraRail'
 import { Input, Segmented, Select } from '@/components/ui/misc'
@@ -10,6 +11,8 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
 import { useActiveSection } from '@/hooks/use-active-section'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useEras, useEvents, useHouses } from '@/hooks/use-lore'
+import { useSpoilerShield } from '@/hooks/use-spoiler-shield'
+import { visibleEvents } from '@/lib/spoilers'
 import { groupEventsByEra, type TimelineDepth, filterEvents } from '@/lib/timeline'
 import { formatSpan } from '@/lib/years'
 import type { HouseSummary } from '@/types/lore'
@@ -34,9 +37,11 @@ export const TimelinePage: React.FC = () => {
   const houseById = useMemo(() => new Map<number, HouseSummary>((houses.data ?? []).map((h) => [h.id, h])), [houses.data])
   const houseId = houses.data?.find((h) => h.slug === houseSlug)?.id ?? null
 
+  const { readUpTo } = useSpoilerShield()
+  const shielded = useMemo(() => visibleEvents(events.data ?? [], readUpTo), [events.data, readUpTo])
   const filtered = useMemo(
-    () => filterEvents(events.data ?? [], { depth, query: deferredQuery, houseId }),
-    [events.data, depth, deferredQuery, houseId],
+    () => filterEvents(shielded.shown, { depth, query: deferredQuery, houseId }),
+    [shielded.shown, depth, deferredQuery, houseId],
   )
   const grouped = useMemo(() => groupEventsByEra(filtered, eras.data ?? []), [filtered, eras.data])
   const shownEras = useMemo(() => grouped.map((g) => g.era), [grouped])
@@ -91,6 +96,7 @@ export const TimelinePage: React.FC = () => {
             {filtered.length} events
           </p>
         </div>
+        <HiddenNote count={shielded.hidden} noun="event" className="mt-3" />
       </div>
       {shownEras.length > 1 && (
         <div

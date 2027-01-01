@@ -13,10 +13,11 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states'
 import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useCharacters, useEras, useHouses } from '@/hooks/use-lore'
+import { useSpoilerShield } from '@/hooks/use-spoiler-shield'
 import { countThrough, limitSections } from '@/lib/arrange'
 import { CHARACTER_ARRANGEMENTS, type CharacterArrangement, type CharacterScope, arrangeCharacters, filterCharacters } from '@/lib/characters'
 import { transitionName } from '@/lib/navigation'
-import { lifespanLabel } from '@/lib/years'
+import { isHidden, shieldedLifespan } from '@/lib/spoilers'
 import type { HouseSummary } from '@/types/lore'
 import { errorMessage } from '@/utils/error'
 
@@ -30,6 +31,7 @@ const SCOPES: { value: CharacterScope; label: string }[] = [
 
 export const CharactersPage: React.FC = () => {
   useDocumentTitle('Characters')
+  const { readUpTo } = useSpoilerShield()
   const characters = useCharacters()
   const houses = useHouses()
   const [params, setParams] = useSearchParams()
@@ -134,9 +136,9 @@ export const CharactersPage: React.FC = () => {
                         {c.name}
                       </h3>
                       <p className="text-sm text-muted-foreground">
-                        {lifespanLabel(c.birth_year, c.death_year, { birthApprox: c.birth_year_approx, deathApprox: c.death_year_approx })}
+                        {shieldedLifespan(c, readUpTo)}
                       </p>
-                      {c.titles[0] && <p className="mt-0.5 text-sm italic">{c.titles[0]}</p>}
+                      {c.titles[0] && !isHidden(c.story_until, readUpTo) && <p className="mt-0.5 text-sm italic">{c.titles[0]}</p>}
                       <div className="mt-1.5 flex flex-wrap gap-1">
                         {c.is_pov && <Badge variant="gold">POV</Badge>}
                         {c.is_westeros_monarch && <Badge>Monarch</Badge>}

@@ -41,6 +41,8 @@ export type CharacterSummary = Pick<
   | 'is_bastard'
   | 'portrait_url'
   | 'canon'
+  | 'death_revealed_in'
+  | 'story_until'
 >
 
 export interface CharacterDetails extends Character {
@@ -84,6 +86,8 @@ export interface TimelineEntry {
   wikiUrl: string | null
   houseIds: number[]
   characterIds: number[]
+  /** Main-series book that reveals this event (0 = history before the story). */
+  revealedIn: number
 }
 
 export interface SwordDetails extends Sword {

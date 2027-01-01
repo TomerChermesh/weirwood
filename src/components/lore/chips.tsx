@@ -5,9 +5,10 @@ import { HouseSigil } from '@/components/heraldry/HouseSigil'
 import { Badge } from '@/components/ui/misc'
 import { Link } from '@/components/ui/link'
 import { CANON_DESCRIPTIONS, CANON_LABELS } from '@/constants/labels'
+import { useSpoilerShield } from '@/hooks/use-spoiler-shield'
 import { transitionName } from '@/lib/navigation'
 import { sourceName } from '@/lib/sources'
-import { lifespanLabel } from '@/lib/years'
+import { shieldedLifespan } from '@/lib/spoilers'
 import type { CanonStatus, CharacterSummary, HouseSummary } from '@/types/lore'
 import { cn } from '@/utils/cn'
 
@@ -33,27 +34,26 @@ export interface CharacterChipProps {
   morph?: boolean
 }
 
-export const CharacterChip: React.FC<CharacterChipProps> = ({ character, note, className, morph = false }) => (
-  <Link
-    to={`/characters/${character.slug}`}
-    className={cn(
-      'group flex items-center gap-3 rounded-md p-2 transition-colors hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none',
-      className,
-    )}
-  >
-    <Portrait character={character} size="sm" transitionName={morph ? transitionName('portrait', character.slug) : undefined} />
-    <span className="min-w-0">
-      <span className="block font-display font-semibold text-ink group-hover:text-primary">{character.name}</span>
-      <span className="block text-sm text-muted-foreground">
-        {note ??
-          lifespanLabel(character.birth_year, character.death_year, {
-            birthApprox: character.birth_year_approx,
-            deathApprox: character.death_year_approx,
-          })}
+export const CharacterChip: React.FC<CharacterChipProps> = ({ character, note, className, morph = false }) => {
+  const { readUpTo } = useSpoilerShield()
+  return (
+    <Link
+      to={`/characters/${character.slug}`}
+      className={cn(
+        'group flex items-center gap-3 rounded-md p-2 transition-colors hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none',
+        className,
+      )}
+    >
+      <Portrait character={character} size="sm" transitionName={morph ? transitionName('portrait', character.slug) : undefined} />
+      <span className="min-w-0">
+        <span className="block font-display font-semibold text-ink group-hover:text-primary">{character.name}</span>
+        <span className="block text-sm text-muted-foreground">
+          {note ?? shieldedLifespan(character, readUpTo)}
+        </span>
       </span>
-    </span>
-  </Link>
-)
+    </Link>
+  )
+}
 
 export const CanonBadge: React.FC<{ canon: CanonStatus; className?: string }> = ({ canon, className }) => {
   if (canon === 'books') return null

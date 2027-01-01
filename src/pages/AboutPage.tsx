@@ -84,6 +84,21 @@ export const AboutPage: React.FC = () => {
           trademarks of Home Box Office, Inc. This site is not affiliated with either.
         </p>
 
+        <h2 id="spoilers" className="scroll-mt-24 pt-4 text-2xl">
+          Spoiler shield
+        </h2>
+        <p>
+          Use the shield at the top of the page to choose the last book you have finished. Details first revealed in later books
+          are hidden on character and house pages and on the timeline: deaths, summaries, titles and events. You can still show any
+          of them with one click.
+        </p>
+        <p>
+          Events are dated by the books they come from. For the deaths of main characters we note the book that reveals them; for
+          everyone else a death in 299 AC stays hidden until <i>A Storm of Swords</i>, and a death in 300 AC until{' '}
+          <i>A Dance with Dragons</i>. So something may stay hidden a little longer than needed, but it should not show too early.
+          The setting is saved in your browser only.
+        </p>
+
         <h2 id="support" className="scroll-mt-24 pt-4 text-2xl">
           Support Weirwood
         </h2>

@@ -27,6 +27,7 @@ const event = (over: Partial<TimelineEntry>): TimelineEntry => ({
   canon: 'books',
   sources: [],
   wikiUrl: null,
+  revealedIn: 0,
   houseIds: [],
   characterIds: [],
   ...over,

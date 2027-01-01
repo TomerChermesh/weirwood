@@ -7,14 +7,12 @@ import { Portrait } from '@/components/characters/Portrait'
 import { Input } from '@/components/ui/misc'
 import { Link } from '@/components/ui/link'
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
+import { useSpoilerShield } from '@/hooks/use-spoiler-shield'
 import { bloodline, foldAncestors, keyFigures } from '@/lib/family-tree'
 import { transitionName } from '@/lib/navigation'
-import { lifespanLabel } from '@/lib/years'
+import { isHidden, shieldedLifespan } from '@/lib/spoilers'
 import type { CharacterSummary } from '@/types/lore'
 import { cn } from '@/utils/cn'
-
-const years = (c: CharacterSummary): string =>
-  lifespanLabel(c.birth_year, c.death_year, { birthApprox: c.birth_year_approx, deathApprox: c.death_year_approx })
 
 interface NodeProps {
   person: CharacterSummary
@@ -25,6 +23,7 @@ interface NodeProps {
 /** A relative in the chart: pressing it re-centres the chart on them. */
 const ChartNode: React.FC<NodeProps> = ({ person, onFocus, className }) => {
   const reduced = usePrefersReducedMotion()
+  const { readUpTo } = useSpoilerShield()
   return (
     <motion.button
       type="button"
@@ -39,7 +38,7 @@ const ChartNode: React.FC<NodeProps> = ({ person, onFocus, className }) => {
       <Portrait character={person} size="sm" className="w-9" />
       <span className="min-w-0">
         <span className="block font-display text-sm leading-tight font-semibold text-ink">{person.name}</span>
-        <span className="block text-xs text-muted-foreground">{years(person)}</span>
+        <span className="block text-xs text-muted-foreground">{shieldedLifespan(person, readUpTo)}</span>
       </span>
     </motion.button>
   )
@@ -66,6 +65,7 @@ export interface BloodlineProps {
  */
 export const BloodlineExplorer: React.FC<BloodlineProps> = ({ members, houseName }) => {
   const reduced = usePrefersReducedMotion()
+  const { readUpTo } = useSpoilerShield()
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
   const [unfoldedFor, setUnfoldedFor] = useState<number | null>(null)
@@ -191,8 +191,8 @@ export const BloodlineExplorer: React.FC<BloodlineProps> = ({ members, houseName
               <Portrait character={focus} size="lg" className="w-28" transitionName={transitionName('portrait', focus.slug)} />
               <div>
                 <p className="font-display text-lg leading-tight text-ink">{focus.name}</p>
-                <p className="text-sm text-muted-foreground">{years(focus)}</p>
-                {focus.titles[0] && <p className="mt-1 text-sm italic">{focus.titles[0]}</p>}
+                <p className="text-sm text-muted-foreground">{shieldedLifespan(focus, readUpTo)}</p>
+                {focus.titles[0] && !isHidden(focus.story_until, readUpTo) && <p className="mt-1 text-sm italic">{focus.titles[0]}</p>}
               </div>
               <Link
                 to={`/characters/${focus.slug}`}

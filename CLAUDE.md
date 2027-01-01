@@ -54,6 +54,11 @@ These are Tomer's standards for every project. Follow them on every change.
 - Link previews: `functions/_middleware.ts` + `server/link-preview.ts` write page-specific title, description and
   image into the HTML (crawlers don't run JS). Cards live in `public/og/` and are built by `data-pipeline/og_cards.py`:
   rerun it after adding a portrait or arms. New routes go in `STATIC_PAGES`/`matchRoute` and `public/_routes.json`.
+- Spoiler shield (`SpoilerMenu` in the header, `useSpoilerShield`, `lib/spoilers.ts`): readers pick the last book they
+  finished; `events.revealed_in`, `characters.death_revealed_in` / `story_until` and `houses.story_until` decide what
+  hides. Wrap new story text in `SpoilerGuard`, use `shieldedLifespan` for lifespans and `visibleEvents` + `HiddenNote`
+  for event lists. Values come from `data-pipeline/spoilers.py` (curated deaths in `DEATH_REVEALED_IN`, cautious by
+  year otherwise); rerun it and `supabase/seed/spoilers.sql` after data changes.
 - Mobile and the installed web app: keep sticky bars and the header clear of the notch with `env(safe-area-inset-*)`.
 - Type: Cinzel for headings and labels (brand lettering: uppercase, `letter-spacing` 5–7px - `.brand-caps`),
   Cinzel Decorative for flourishes, EB Garamond for text.

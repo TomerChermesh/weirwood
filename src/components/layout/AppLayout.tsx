@@ -5,6 +5,7 @@ import type * as React from 'react'
 import { Outlet, ScrollRestoration, useLocation, useNavigation, useNavigationType } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { SiteFooter } from '@/components/layout/SiteFooter'
+import { SpoilerMenu } from '@/components/spoilers/SpoilerMenu'
 import { Link, NavLink } from '@/components/ui/link'
 import { NAV_ITEMS } from '@/constants/navigation'
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion'
@@ -89,9 +90,11 @@ export const AppLayout: React.FC = () => {
                 )}
               </NavLink>
             ))}
+            <SpoilerMenu />
             <ThemeToggle />
           </nav>
           <div className="flex items-center md:hidden">
+            <SpoilerMenu />
             <ThemeToggle />
             <Button variant="ghost" size="icon" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)} aria-label={open ? 'Close menu' : 'Open menu'}>
               {open ? <XIcon aria-hidden /> : <MenuIcon aria-hidden />}

@@ -7,14 +7,18 @@ import { HouseBanner } from '@/components/heraldry/HouseBanner'
 import { BloodlineExplorer } from '@/components/houses/Bloodline'
 import { FamilyTree } from '@/components/houses/FamilyTree'
 import { CharacterChip, FactItems, FactList, HouseChip, PageContainer, SourceList } from '@/components/lore/chips'
+import { HiddenNote } from '@/components/spoilers/HiddenNote'
+import { SpoilerGuard } from '@/components/spoilers/SpoilerGuard'
 import { EventCard } from '@/components/timeline/EventCard'
 import { Badge, Card } from '@/components/ui/misc'
 import { ErrorState, LoadingState } from '@/components/ui/states'
 import { Link } from '@/components/ui/link'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useHouse, useHouses } from '@/hooks/use-lore'
+import { useSpoilerShield } from '@/hooks/use-spoiler-shield'
 import { buildFamilyTrees } from '@/lib/family-tree'
 import { transitionName } from '@/lib/navigation'
+import { visibleEvents } from '@/lib/spoilers'
 import type { HouseSummary } from '@/types/lore'
 import { errorMessage, isNotFound } from '@/utils/error'
 
@@ -29,6 +33,7 @@ export const HousePage: React.FC = () => {
   const { slug = '' } = useParams()
   const house = useHouse(slug)
   const allHouses = useHouses()
+  const { readUpTo } = useSpoilerShield()
   useDocumentTitle(house.data?.name ?? 'House')
 
   const houseById = useMemo(() => new Map<number, HouseSummary>((allHouses.data ?? []).map((h) => [h.id, h])), [allHouses.data])
@@ -39,8 +44,8 @@ export const HousePage: React.FC = () => {
     return (
       <PageContainer>
         <ErrorState
-          title={isNotFound(house.error) ? 'No such house' : undefined}
-          message={isNotFound(house.error) ? 'The maesters have no record of this house.' : errorMessage(house.error)}
+          title={isNotFound(house.error) ? 'House not found' : undefined}
+          message={isNotFound(house.error) ? 'This address doesn\'t match any house. Check the spelling, or browse the list.' : errorMessage(house.error)}
           onRetry={isNotFound(house.error) ? undefined : () => void house.refetch()}
           action={<Link to="/houses" className="text-primary underline">Back to the houses</Link>}
         />
@@ -49,6 +54,7 @@ export const HousePage: React.FC = () => {
   }
 
   const h = house.data
+  const events = visibleEvents(h.events, readUpTo)
 
   return (
     <PageContainer>
@@ -83,7 +89,11 @@ export const HousePage: React.FC = () => {
 
       <div className="grid gap-12 lg:grid-cols-[1fr_22rem]">
         <div className="min-w-0 space-y-12">
-          {h.summary && <p className="drop-cap text-lg">{h.summary}</p>}
+          {h.summary && (
+            <SpoilerGuard revealedIn={h.story_until} what="house history">
+              <p className="drop-cap text-lg">{h.summary}</p>
+            </SpoilerGuard>
+          )}
 
           {(family.trees.length > 0 || family.others.length > 0) && (
             <Section title={`Members (${h.members.length})`}>
@@ -114,8 +124,9 @@ export const HousePage: React.FC = () => {
 
           {h.events.length > 0 && (
             <Section title="Events">
+              <HiddenNote count={events.hidden} noun="event" className="mb-4" />
               <ol className="space-y-5">
-                {h.events.map((e) => (
+                {events.shown.map((e) => (
                   <li key={e.id}>
                     <EventCard event={e} houses={houseById} />
                   </li>
